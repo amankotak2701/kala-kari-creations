@@ -1,0 +1,11 @@
+window.makeS=function(){const t=10.0;abBg(t,0);abGrid(t,-99)};
+window.makeH=function(){const t=10.0;sky('#7DD3FC','#E0F2FE');
+  title3d('THE ALPHABET',255,165,60,'#93C5FD','#2563EB',18,'#1E3A8A');
+  title3d('SONG',255,300,120,'#FFE26B','#F59E0B',22,'#7C2D12');
+  g.save();g.translate(255,445);rr(-210,-42,420,84,42,'#16A34A');g.lineWidth=6;g.strokeStyle='#FDE047';g.stroke();txt('Learn A to Z!',0,2,44,'#fff',null);g.restore();
+  ['🍎','⚽','🐱','🐶','🐘','🦓'].forEach((e,i)=>{g.save();g.translate(45+i*84,570);ell(0,0,36,36,'#fff');g.lineWidth=5;g.strokeStyle='#2563EB';g.beginPath();g.arc(0,0,36,0,7);g.stroke();txt(e,0,3,40,null,null);g.restore()});
+  popcornLogo(70,665,.13,0)};
+window.makeV=function(){const t=10.0;abBg(t,0);
+  title3d('THE ALPHABET',540,255,104,'#93C5FD','#2563EB',24,'#1E3A8A');title3d('SONG',540,420,170,'#FFE26B','#F59E0B',26,'#7C2D12');
+  letterCard(0,t,-99,1060,.85);g.save();g.translate(540,590);rr(-230,-48,460,96,48,'#16A34A');g.lineWidth=7;g.strokeStyle='#FDE047';g.stroke();txt('Learn A to Z!',0,2,52,'#fff',null);g.restore();
+  abStrip(t,26,1540);abKids(t,1);popcornLogo(975,1830,.22,0)};
