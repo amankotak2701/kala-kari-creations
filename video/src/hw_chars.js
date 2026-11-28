@@ -40,5 +40,5 @@ function nightSkyH(t){const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0
   g.fillStyle='#3B0764';g.beginPath();g.moveTo(0,1500);for(let x=0;x<=W;x+=40)g.lineTo(x,1440+Math.sin(x*.01)*50);g.lineTo(W,H);g.lineTo(0,H);g.fill();
   g.fillStyle='#14532D';g.fillRect(0,1650,W,H-1650);for(let k=0;k<10;k++){g.strokeStyle='#166534';g.lineWidth=6;const xx=rnd(k)*W;g.beginPath();g.moveTo(xx,1700);g.lineTo(xx+8,1660);g.stroke()}}
 function costumeKid(i,x,y,s,t,o={}){kid(i,x,y-(o.hop||0),{s,t,happy:1,noHat:1,noScarf:1,trunk:o.cheer?1:.5,dir:o.dir||1});const hy=y-(o.hop||0)-245*s;
-  if(o.c==='witch')witchHat(x,hy-20*s,s*.75);else if(o.c==='pumpkin'){pumpkin(x,hy+60*s,s*.32,t,{face:0,rot:0})}else if(o.c==='cat'){g.fillStyle='#1F2937';[[-1],[1]].forEach(([d])=>{g.beginPath();g.moveTo(x+d*30*s,hy-30*s);g.lineTo(x+d*55*s,hy-85*s);g.lineTo(x+d*70*s,hy-20*s);g.fill()})}
+  if(o.c==='witch')witchHat(x,hy-62*s,s*.72);else if(o.c==='pumpkin'){pumpkin(x,hy+60*s,s*.32,t,{face:0,rot:0})}else if(o.c==='cat'){g.fillStyle='#1F2937';[[-1],[1]].forEach(([d])=>{g.beginPath();g.moveTo(x+d*30*s,hy-30*s);g.lineTo(x+d*55*s,hy-85*s);g.lineTo(x+d*70*s,hy-20*s);g.fill()})}
   else if(o.c==='ghost'){g.save();g.globalAlpha=.85;ghost(x,y-(o.hop||0)+10*s,s*1.15,t,{k:i});g.restore()}}
