@@ -284,3 +284,8 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Scenes: `hw_chars.js` (pumpkin, ghost, bat, witch hat, black cat, candy, haunted house, night sky, costume kids) + `hw_scenes.js`, concatenated to `hw_all.js`. Build: `build_hw.sh` → `hw.html`.
 - Timing: ~122 BPM, 3.936s lines, 15.74s sections from 0.4s (chorus / bat / chorus / bones / chorus / monster / chorus / bridge / final); end card 138.0s, end 148.4s.
 - Render: `PAGE=hw.html node render2.js video 148.4 hw_v.mp4`, then mux with `-af "atrim=0:148.4,afade=t=out:st=147.2:d=1.2"` (audio not committed).
+
+## School Days Song
+- Source track from the user's WeTransfer link (3:03 file; music fades out by ~157.4s, then a spoken "subscribe to my channel" promo from the original creator). Audio cut at 157.4s with a 1.2s fade.
+- Scenes: `sd_scenes.js` (own school building/classroom without holiday decor, backpack, books, lunchbox, bell, easels, slide, swings). Build: `build_sd.sh` → `sd.html` (needs bus, tw, bj scene files).
+- Timing: ~82 BPM (beat 0.7315s); verses (4×2.93s) at 10.70 / 48.73 / 92.61s, choruses (4×5.85s) at 22.40 / 60.43 / 104.31s, action bridge 129.2s, "Bye! Bye!" 145.6s; end card 150.2s, end 157.4s.
