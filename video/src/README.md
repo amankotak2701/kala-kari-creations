@@ -273,3 +273,8 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Scenes: `sb_chars.js` (drums, guitar, trumpet, xylophone, tambourine, spring garden) + `sb_scenes.js`, concatenated to `sb_all.js`. Build: `build_sb.sh` → `sb.html`.
 - Timing: ~97 BPM 4/4, 8-bar phrases of 19.79s from 0.58s; members join every half phrase; rain + rainbow in phrase 6; end card 131.6s, end 138.1s.
 - Render: `PAGE=sb.html node render2.js video 138.1 sb_v.mp4`, then mux the user's audio (not committed).
+
+## The Alphabet Song
+- Scenes: `sb_chars.js` (xylophone) + `jbthumb_extra.js` (title3d) + `ab_scenes.js`, concatenated to `ab_all.js`. Build: `build_ab.sh` → `ab.html`.
+- Timing: 140 BPM (beat 0.4285s); verses at 24.4 / 48.4 / 86.2 / 112.6s, letters on the Twinkle-tune beats (LMNO on half beats); ABC train in the long break; A–Z recap outro; end card 145.3s, end 150.5s.
+- Render: `PAGE=ab.html node render2.js video 150.5 ab_v.mp4`, then mux the user's audio (not committed).
