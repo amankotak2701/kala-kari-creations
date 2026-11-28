@@ -278,3 +278,9 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Scenes: `sb_chars.js` (xylophone) + `jbthumb_extra.js` (title3d) + `ab_scenes.js`, concatenated to `ab_all.js`. Build: `build_ab.sh` → `ab.html`.
 - Timing: 140 BPM (beat 0.4285s); verses at 24.4 / 48.4 / 86.2 / 112.6s, letters on the Twinkle-tune beats (LMNO on half beats); ABC train in the long break; A–Z recap outro; end card 145.3s, end 150.5s.
 - Render: `PAGE=ab.html node render2.js video 150.5 ab_v.mp4`, then mux the user's audio (not committed).
+
+## Spooky Dance Song (Halloween)
+- Source track downloaded from the user's WeTransfer link (3:02 file; music ends ~148s, then a spoken "subscribe to my channel" promo from the original creator, then silence). Audio is cut at 148.4s with a 1.2s fade so the promo is not included.
+- Scenes: `hw_chars.js` (pumpkin, ghost, bat, witch hat, black cat, candy, haunted house, night sky, costume kids) + `hw_scenes.js`, concatenated to `hw_all.js`. Build: `build_hw.sh` → `hw.html`.
+- Timing: ~122 BPM, 3.936s lines, 15.74s sections from 0.4s (chorus / bat / chorus / bones / chorus / monster / chorus / bridge / final); end card 138.0s, end 148.4s.
+- Render: `PAGE=hw.html node render2.js video 148.4 hw_v.mp4`, then mux with `-af "atrim=0:148.4,afade=t=out:st=147.2:d=1.2"` (audio not committed).
