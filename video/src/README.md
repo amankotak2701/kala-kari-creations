@@ -294,3 +294,9 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Source track from the user's WeTransfer link (3:01 file; song ends ~157s, then a spoken "subscribe to my channel" promo from the original creator). Audio cut at 157.8s with a 1.2s fade.
 - Scenes: `pw_chars.js` (monkey) + `rr_chars.js` (lion) + `sb_chars.js` (drums, birds) + `cl_chars.js` (fair tent, Ferris wheel, bunting, balloons, giraffe, bear, kangaroo, parrot, tiger, panda, peacock, hippo, fox) + `cl_scenes.js`, concatenated to `cl_all.js`. Build: `build_cl.sh` → `cl.html`.
 - Timing: ~95 BPM, 5.052s lines; chorus/verse sections every 20.21s from 9.7s (C, V1, C, V2, C, V3), goodbye section 133.49s; end card 154.4s, end 157.8s.
+
+## Healthy Food Song
+- Source track from the user's WeTransfer link (3:58 file, song ~3:12 + spoken promo). Too long for a Short, so the audio is edited:
+  `atrim=5.6:143.095` (intro shortened) + `atrim=162.295:202.0` (chicken/fish round removed, ends before the promo), 40ms crossfade at the seam, padded to 179.5s.
+- Scenes: `nx_scenes.js` (emoji foods, kitchen table chorus). Build: `build_nx.sh` → `nx.html`.
+- Timing (edited audio): 100 BPM, 2.4s lines, 19.2s rounds (4 verse + 4 chorus lines) starting 3.095s; end card 176.5s, end 179.5s.
