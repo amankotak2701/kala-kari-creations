@@ -300,3 +300,9 @@ public-domain text. All park scenes use a 1.35x camera zoom.
   `atrim=5.6:143.095` (intro shortened) + `atrim=162.295:202.0` (chicken/fish round removed, ends before the promo), 40ms crossfade at the seam, padded to 179.5s.
 - Scenes: `nx_scenes.js` (emoji foods, kitchen table chorus). Build: `build_nx.sh` → `nx.html`.
 - Timing (edited audio): 100 BPM, 2.4s lines, 19.2s rounds (4 verse + 4 chorus lines) starting 3.095s; end card 176.5s, end 179.5s.
+
+## Name of the Insects Song
+- Source track from the user's WeTransfer link (4:21 file, song ~3:50 + spoken promo). Shortened to fit a Short by removing 5 of the 9 identical chorus repeats (all 20 insects kept):
+  keep orig 3.9–38.825, 53.225–86.825, 101.225–110.825, 125.225–154.025, 168.425–178.025, 192.425–232.0 (40ms crossfades), padded to 159.0s.
+- Scenes: `gx_scenes.js` (20 hand-drawn cute insects with shared face, habitat backgrounds, explorer kid, 20-insect progress strip). Build: `build_gx.sh` → `gx.html`.
+- Timing (edited audio): 100 BPM, 2.4s lines; verses at 1.325, 25.325, 34.925, 58.925, 68.525, 78.125, 97.325, 106.925, 116.525, 135.725; final chorus 145.325; end card 155.3s, end 159.0s.
