@@ -306,3 +306,9 @@ public-domain text. All park scenes use a 1.35x camera zoom.
   keep orig 3.9–38.825, 53.225–86.825, 101.225–110.825, 125.225–154.025, 168.425–178.025, 192.425–232.0 (40ms crossfades), padded to 159.0s.
 - Scenes: `gx_scenes.js` (20 hand-drawn cute insects with shared face, habitat backgrounds, explorer kid, 20-insect progress strip). Build: `build_gx.sh` → `gx.html`.
 - Timing (edited audio): 100 BPM, 2.4s lines; verses at 1.325, 25.325, 34.925, 58.925, 68.525, 78.125, 97.325, 106.925, 116.525, 135.725; final chorus 145.325; end card 155.3s, end 159.0s.
+
+## Bedtime Lullabies compilation (long-form, 16:9)
+- 1920x1080, 11:01. Songs (each trimmed just before its own end card): Ninni Aa Gayi 0–140.0s, Twinkle Twinkle 0–132.4s, Rock-a-Bye Baby 0–116.4s, Hush Little Baby 0–147.6s, Row Row Row Your Boat 0–118.8s, then a 6s "Sweet Dreams" end card (Row's outro music).
+- Frame: `lull_frame.js` (night sky, title/logo left, "Now playing" playlist right). Build lull.html from anim.html (W=1920,H=1080) + nini_scenes.js + jbthumb_extra.js + lull_frame.js; render 12s seamless loops per song with `node lullrender.js <k|intro|outro> <secs> out.mp4`.
+- Compose: loop bg, overlay each vertical short scaled to 608x1080 at x=656, 0.5s fades, concat; final re-encode crf 24 `-tune animation` (74 MB).
+- Thumbnail: `lullthumb_extra.js` + `lullthumb.js` (1280x720).
