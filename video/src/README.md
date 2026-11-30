@@ -316,3 +316,7 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 ## Nursery Rhymes Collection (long-form, 16:9)
 - 1920x1080, 18:34. Songs (trimmed before their own end cards): Hickory Dickory Dock 122.8, Humpty Dumpty 130.6, Wheels on the Bus 121.9, Itsy Bitsy Spider 124.4, Old MacDonald 138.17, London Bridge 131.0, Muffin Man 103.2, Pop Goes the Weasel 116.6, Brother John 119.8; then a 6s "Great Singing!" end card.
 - Frame: `nr_frame.js` (daytime sky, 9-song playlist). Same pipeline as Bedtime Lullabies (`nrrender.js`), final re-encode crf 27 `-tune animation`, AAC 160k (90 MB, under GitHub's 100 MB limit).
+
+## Christmas Songs compilation (long-form, 16:9)
+- 1920x1080, 9:42. Jingle Bells 0–157.4 (music: "Jingle Bells" by Sascha Ende, ende.app, CC BY 4.0 — credit required), We Wish You A Merry Christmas 0–134.0, O Christmas Tree 0–154.6, Mary Had A Little Lamb (Christmas) 0–130.6, then a 6s "Merry Christmas!" end card.
+- Frame: `xm_frame.js` (snowy night, string lights, tree + Santa, 4-song playlist). Same pipeline (`xmrender.js`), final crf 25 `-tune animation`, AAC 160k (90 MB).
