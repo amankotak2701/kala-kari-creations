@@ -320,3 +320,7 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 ## Christmas Songs compilation (long-form, 16:9)
 - 1920x1080, 9:42. Jingle Bells 0–157.4 (music: "Jingle Bells" by Sascha Ende, ende.app, CC BY 4.0 — credit required), We Wish You A Merry Christmas 0–134.0, O Christmas Tree 0–154.6, Mary Had A Little Lamb (Christmas) 0–130.6, then a 6s "Merry Christmas!" end card.
 - Frame: `xm_frame.js` (snowy night, string lights, tree + Santa, 4-song playlist). Same pipeline (`xmrender.js`), final crf 25 `-tune animation`, AAC 160k (90 MB).
+
+## Learning Songs compilation (long-form, 16:9)
+- 1920x1080, 15:07. ABC Song 0–145.3, This Old Man 0–142.2, Insects Song 0–155.3, Healthy Food Song 0–176.5, Spring Time Family Band 0–131.6, School Days 0–150.2, then a 6s "Great Learning!" end card.
+- Frame: `ls_frame.js` (classroom theme, chalkboard title, 6-song playlist with subtitles). Same pipeline (`lsrender.js`), final crf 27 `-tune animation` (72 MB).
