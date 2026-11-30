@@ -312,3 +312,7 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Frame: `lull_frame.js` (night sky, title/logo left, "Now playing" playlist right). Build lull.html from anim.html (W=1920,H=1080) + nini_scenes.js + jbthumb_extra.js + lull_frame.js; render 12s seamless loops per song with `node lullrender.js <k|intro|outro> <secs> out.mp4`.
 - Compose: loop bg, overlay each vertical short scaled to 608x1080 at x=656, 0.5s fades, concat; final re-encode crf 24 `-tune animation` (74 MB).
 - Thumbnail: `lullthumb_extra.js` + `lullthumb.js` (1280x720).
+
+## Nursery Rhymes Collection (long-form, 16:9)
+- 1920x1080, 18:34. Songs (trimmed before their own end cards): Hickory Dickory Dock 122.8, Humpty Dumpty 130.6, Wheels on the Bus 121.9, Itsy Bitsy Spider 124.4, Old MacDonald 138.17, London Bridge 131.0, Muffin Man 103.2, Pop Goes the Weasel 116.6, Brother John 119.8; then a 6s "Great Singing!" end card.
+- Frame: `nr_frame.js` (daytime sky, 9-song playlist). Same pipeline as Bedtime Lullabies (`nrrender.js`), final re-encode crf 27 `-tune animation`, AAC 160k (90 MB, under GitHub's 100 MB limit).
