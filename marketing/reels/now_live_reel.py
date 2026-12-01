@@ -302,17 +302,14 @@ def main():
         mattes = os.path.join(src, "mattes")
 
         def birefnet_alpha(n, a):
-            """Her matte from BiRefNet (precomputed per frame into <photo-dir>/mattes; see make_mattes()), lightly
-            steadied with its neighbours, plus her shadow on the wall as a darkening factor."""
+            """Her matte from BiRefNet (precomputed per frame into <photo-dir>/mattes), plus her shadow on the wall
+            as a darkening factor."""
             def load(k):
                 p_ = os.path.join(mattes, f"{k:04d}.png")
                 return np.asarray(Image.open(p_).convert("L"), np.float32)[y0:y1, x0:x1] / 255 if os.path.exists(p_) \
                     else None
             m = load(n)
-            nb = [x for x in (load(n - 1), load(n + 1)) if x is not None]
-            if nb:                                               # steady the edge: 2/3 this frame, 1/3 neighbours
-                m = (2 * m + sum(nb) / len(nb)) / 3
-                m = np.where(load(n) > 0.98, 1.0, m)             # never thin her solid body
+            m = np.where(m < 0.06, 0.0, m)                       # no faint haze where she isn't
             I = a[y0:y1, x0:x1]
             B = plate
             k = np.clip((I * B).sum(2) / ((B * B).sum(2) + 1.0), 0.3, 1.0)
