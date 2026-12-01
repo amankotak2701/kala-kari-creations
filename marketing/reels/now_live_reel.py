@@ -35,7 +35,7 @@ INSTRUMENTAL = os.path.join(HERE, "music", "offer-is-live-instrumental.wav")
 FPS = 24
 POSTER = (71, 318, 659, 1163)          # the poster inside its thin frame, in the 720x1280 reference
 ON_FROM, ON_TO = 102, 200              # frames (1-based) with the poster on the wall
-PERSON_TO = 145                        # after this frame she has left the poster
+PERSON_TO = 147                        # after this frame she has left the poster
 K = 2                                  # the poster is drawn at 2x and scaled down
 CREAM = (246, 236, 222)
 ROSE = (214, 160, 156)
@@ -237,6 +237,31 @@ def main():
         from rembg import new_session, remove
         sess = new_session("u2net_human_seg")
 
+        import cv2
+        # clean plate: the original poster with nobody in front of it (she has left by frame 150)
+        plate = np.median(np.stack([np.asarray(Image.open(os.path.join(raw, f"{k:04d}.png")).convert("RGB"),
+                                               np.float32)[y0:y1, x0:x1] for k in range(160, ON_TO + 1, 4)]), 0)
+
+        def person_alpha(f, a):
+            """Her outline over the poster: rembg's mask (grown a little to keep hair edges), kept only where the
+            frame really differs from the clean plate, so no stray patch of the old poster shows through."""
+            full = np.asarray(remove(f, session=sess, only_mask=True), np.uint8)
+            # keep only her body: the largest connected shape in the whole frame (drops stray false patches)
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((full > 128).astype(np.uint8), 8)
+            body = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8) if n_ > 1 else full * 0
+            body = body[y0:y1, x0:x1]
+            r = full[y0:y1, x0:x1].astype(np.float32) / 255 * cv2.dilate(body, np.ones((15, 15), np.uint8))
+            # her confident interior always stays in front (dark hair over the old dark poster barely differs)
+            core = cv2.erode((r > 0.85).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+            core = cv2.GaussianBlur(core, (0, 0), 1.5)
+            # at her soft edges, keep only what really differs from the clean plate
+            grown = cv2.dilate((r * 255).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32) / 255
+            diff = np.abs(a[y0:y1, x0:x1] - plate).max(2)
+            dm = np.clip((diff - 14) / 22, 0, 1)
+            dm = cv2.morphologyEx(dm, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+            dm = cv2.GaussianBlur(dm, (0, 0), 1.0)
+            return np.maximum(core, grown * dm)[..., None]
+
         def render(n):
             f = Image.open(os.path.join(raw, f"{n:04d}.png")).convert("RGB")
             if not (ON_FROM <= n <= ON_TO):
@@ -246,9 +271,7 @@ def main():
             # match the footage's grain on the new poster
             region += np.random.default_rng(n).normal(0, 2.2, region.shape[:2])[..., None]
             if n <= PERSON_TO:                                  # keep her in front of the poster
-                alpha = np.asarray(remove(f, session=sess, only_mask=True), np.float32)[y0:y1, x0:x1] / 255
-                alpha = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1)),
-                                   np.float32)[..., None] / 255
+                alpha = person_alpha(f, a)
                 region = region * (1 - alpha) + a[y0:y1, x0:x1] * alpha
             a[y0:y1, x0:x1] = region
             return Image.fromarray(a.clip(0, 255).astype(np.uint8))
