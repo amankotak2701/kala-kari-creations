@@ -5,7 +5,7 @@ burnt-orange heavy sans type with italic accent words, light spaced caps subline
 bottom), with soft original music.
 
 Scenes (30 fps):
-  cover  0.0-3.0 s  the Cream Coral silk suit photo with a slow push-in, marigold strings swaying at the top,
+  cover  0.0-3.0 s  the Cream Jamdani Silk suit (zari dupatta) photo with a slow push-in, marigold strings swaying at the top,
                     "SHAADI SEASON" popping in, "RULES YOU NEED TO KNOW!" sliding up, two dhols swinging in
   rules  5 x 2.6 s  paper slide: the flowers bloom open behind the model (scale + turn), the model rises in,
                     the headline appears line by line, then the subline; marigold petals drift down
@@ -35,6 +35,7 @@ FONTS = os.environ.get("KK_FONTS", "/tmp/claude-0/-home-user-kala-kari-creations
                        "b594b16c-4df2-59b6-99e4-9ab0ec789fa6/scratchpad/fonts")
 LOGO = os.path.join(HERE, "..", "..", "brand", "logo", "kalakari-logo-horizontal-maroon-flat.png")
 RUPEE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+MUSIC = os.path.join(HERE, "music", "happy-indian-fusion.mp3")    # background track chosen by the brand
 ORANGE = (196, 98, 36)
 ORANGE_SOFT = (172, 104, 52)
 PAPER = (240, 234, 222)
@@ -288,7 +289,15 @@ class Reel:
         logo = Image.open(LOGO).convert("RGBA")
         self.logo = logo.resize((300, int(300 * logo.height / logo.width)), Image.LANCZOS)
         self.figs = [Image.open(os.path.join(src, "cutouts", r[0] + ".png")).convert("RGBA") for r in RULES]
-        cov = Image.open(os.path.join(src, "0-cover-cream-coral-silk.jpg")).convert("RGB")
+        cov = Image.open(os.path.join(src, "0-cover-cream-jamdani-zari.jpg")).convert("RGB")
+        import cv2                                          # inpaint the generator's sparkle mark (bottom right)
+        a = cv2.cvtColor(np.asarray(cov), cv2.COLOR_RGB2BGR)
+        ch, cw = a.shape[:2]
+        m = np.zeros((ch, cw), np.uint8)
+        r = int(cw * 0.05)
+        cx_, cy_ = int(cw * 0.935), int(ch * 0.962)
+        m[cy_ - r:cy_ + r, cx_ - r:cx_ + r] = 255
+        cov = Image.fromarray(cv2.cvtColor(cv2.inpaint(a, m, 21, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB))
         s = H / cov.height * 1.02
         cov = cov.resize((round(cov.width * s), round(cov.height * s)), Image.LANCZOS)
         x = (cov.width - W) // 2
@@ -497,8 +506,67 @@ class Reel:
         return img
 
 
+def felt_piano(f, dur=3.0):
+    """A soft felt-piano note: a few gently detuned partials with a quick attack and a long, muffled decay."""
+    n = int(dur * M.SR)
+    t = np.arange(n) / M.SR
+    x = sum(a * np.sin(2 * np.pi * f * k * t * (1 + 0.0004 * k)) * np.exp(-t * (1.2 + 0.9 * k))
+            for k, a in ((1, 1.0), (2, 0.35), (3, 0.12), (4, 0.05)))
+    return x * M.env(n, 0.008, 0.4)
+
+
+def flute(f, dur):
+    """A breathy, flute-like tone with slow vibrato that swells in and out."""
+    n = int(dur * M.SR)
+    t = np.arange(n) / M.SR
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(t / 0.6, 1)
+    ph = 2 * np.pi * f * np.cumsum(vib) / M.SR
+    x = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.05 * np.sin(3 * ph)
+    x += np.random.default_rng(int(f)).normal(0, 0.03, n)          # breath
+    return x * M.env(n, dur * 0.35, dur * 0.4)
+
+
 def write_music(path, seconds):
-    M.write_track(path, seconds, seed=11)
+    """Soft original track in G major at 66 bpm: felt-piano arpeggios over a warm pad, with a gentle bansuri-like
+    flute melody in the middle. No samples; royalty-free."""
+    import wave
+    SR, beat = M.SR, 60 / 66
+    n = int((seconds + 3) * SR)
+    piano, pad, mel = np.zeros(n), np.zeros(n), np.zeros(n)
+    G3 = 196.0
+    hzg = lambda s_: G3 * 2 ** (s_ / 12)
+    # I - vi - IV - V (G, Em, C, D), one bar each, as rolling arpeggios
+    chords = [[0, 4, 7, 12, 16], [-3, 4, 9, 12, 16], [-7, 5, 9, 12, 17], [-5, 2, 7, 11, 14]]
+    t, k = 0.0, 0
+    while t < seconds + 1:
+        ch = chords[k % 4]
+        for j, st in enumerate([0, 1, 2, 3, 4, 3, 2, 1]):
+            M.add(piano, felt_piano(hzg(ch[st])) * (0.9 if j == 0 else 0.6), t + j * beat / 2)
+        for s_ in ch[:3]:
+            M.add(pad, M.pad_note(hzg(s_ - 12), beat * 4 + 1.5), t)
+        t += beat * 4
+        k += 1
+    # flute melody: two short pentatonic phrases (G A B D E)
+    phrase = [(14, 1.5), (16, 0.5), (19, 2), (16, 1), (14, 1), (11, 2), (9, 1.5), (11, 0.5), (14, 3),
+              (16, 1.5), (19, 0.5), (21, 2), (19, 1), (16, 1), (14, 2), (11, 1), (14, 3)]
+    t = beat * 8
+    for s_, d_ in phrase:
+        if t > seconds - 2:
+            break
+        M.add(mel, flute(hzg(s_), d_ * beat + 0.3) * 0.5, t)
+        t += d_ * beat
+    mix = 0.55 * M.lowpass(piano, 3000) + 0.35 * M.lowpass(pad, 1200) + 0.35 * M.lowpass(mel, 4000)
+    mix = M.reverb(mix, seconds=2.8, mix=0.35, seed=5)[: int(seconds * SR)]
+    mix *= M.env(len(mix), 1.0, 2.5)
+    mix *= 10 ** (-3 / 20) / (np.max(np.abs(mix)) + 1e-9)
+    d = int(0.012 * SR)
+    right = np.concatenate([np.zeros(d), mix[:-d]]) * 0.95 + mix * 0.05
+    pcm = (np.stack([mix, right], axis=1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
 
 
 def main():
@@ -519,12 +587,18 @@ def main():
         n = int(r.dur * FPS)
         for k in range(n):
             r.frame(k / FPS).save(os.path.join(tmp, f"{k:04d}.png"), compress_level=1)
-        wav = os.path.join(tmp, "music.wav")
-        write_music(wav, r.dur)
+        if os.path.exists(MUSIC):                          # the chosen track: skip its silent first second,
+            audio_in = ["-ss", "1.0", "-i", MUSIC]          # soften it and fade it out at the end
+            af = f"volume=0.55,afade=t=in:st=0:d=0.6,afade=t=out:st={r.dur - 2:.2f}:d=2.0"
+        else:
+            wav = os.path.join(tmp, "music.wav")
+            write_music(wav, r.dur)
+            audio_in, af = ["-i", wav], "anull"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i",
-                        os.path.join(tmp, "%04d.png"), "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-                        out], check=True)
+                        os.path.join(tmp, "%04d.png")] + audio_in +
+                       ["-map", "0:v", "-map", "1:a", "-af", af, "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{r.dur:.2f}",
+                        "-movflags", "+faststart", out], check=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(out)
