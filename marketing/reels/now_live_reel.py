@@ -10,6 +10,9 @@ Cream Jamdani Silk Deer Motif 3-Piece Suit (the look, and the yoke close-up) on 
 
 While she walks in front of the poster, rembg finds her outline in each frame so she stays in front of ours.
 
+Her cut-out comes from BiRefNet mattes precomputed per frame (rembg "birefnet-portrait", one frame per process to
+fit in memory) into <photo-dir>/mattes/NNNN.png; frames without one fall back to the plate-difference matte.
+
 Usage:
     python3 now_live_reel.py <photo-dir> <ref.mp4> <out.mp4> [--preview dir f1,f2,...]
 """
@@ -296,6 +299,29 @@ def main():
             shade = np.clip(cv2.GaussianBlur(kk, (0, 0), 8), 0.45, 1.0)
             return cv2.GaussianBlur(alpha, (0, 0), 0.7)[..., None], shade[..., None]
 
+        mattes = os.path.join(src, "mattes")
+
+        def birefnet_alpha(n, a):
+            """Her matte from BiRefNet (precomputed per frame into <photo-dir>/mattes; see make_mattes()), lightly
+            steadied with its neighbours, plus her shadow on the wall as a darkening factor."""
+            def load(k):
+                p_ = os.path.join(mattes, f"{k:04d}.png")
+                return np.asarray(Image.open(p_).convert("L"), np.float32)[y0:y1, x0:x1] / 255 if os.path.exists(p_) \
+                    else None
+            m = load(n)
+            nb = [x for x in (load(n - 1), load(n + 1)) if x is not None]
+            if nb:                                               # steady the edge: 2/3 this frame, 1/3 neighbours
+                m = (2 * m + sum(nb) / len(nb)) / 3
+                m = np.where(load(n) > 0.98, 1.0, m)             # never thin her solid body
+            I = a[y0:y1, x0:x1]
+            B = plate
+            k = np.clip((I * B).sum(2) / ((B * B).sum(2) + 1.0), 0.3, 1.0)
+            kk = cv2.medianBlur((k * 255).astype(np.uint8), 15).astype(np.float32) / 255
+            shade = np.clip(cv2.GaussianBlur(kk, (0, 0), 8), 0.45, 1.0)
+            shade = np.where(m > 0.5, 1.0, shade)                # her own pixels aren't shadow
+            shade = cv2.GaussianBlur(shade.astype(np.float32), (0, 0), 3)
+            return m[..., None], shade[..., None]
+
         def render(n):
             f = Image.open(os.path.join(raw, f"{n:04d}.png")).convert("RGB")
             if not (ON_FROM <= n <= ON_TO):
@@ -305,7 +331,8 @@ def main():
             # match the footage's grain on the new poster
             region += np.random.default_rng(n).normal(0, 2.2, region.shape[:2])[..., None]
             if n <= PERSON_TO:                                  # keep her in front of the poster
-                alpha, shade = person_alpha(f, a)
+                alpha, shade = (birefnet_alpha(n, a) if os.path.exists(os.path.join(mattes, f"{n:04d}.png"))
+                                else person_alpha(f, a))
                 # swap only the background under her: subtract the (shadowed) old poster, add ours shadowed
                 # the same way, by (1 - coverage)
                 I = a[y0:y1, x0:x1]
