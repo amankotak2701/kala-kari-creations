@@ -243,24 +243,58 @@ def main():
                                                np.float32)[y0:y1, x0:x1] for k in range(160, ON_TO + 1, 4)]), 0)
 
         def person_alpha(f, a):
-            """Her outline over the poster: rembg's mask (grown a little to keep hair edges), kept only where the
-            frame really differs from the clean plate, so no stray patch of the old poster shows through."""
+            """Her matte over the poster, solved against the clean plate (the old poster, known exactly):
+            rembg gives the rough shape, then every edge pixel's coverage is measured along the line from the
+            plate colour to her local colour, so hair strands get partial coverage instead of a hard cut."""
             full = np.asarray(remove(f, session=sess, only_mask=True), np.uint8)
-            # keep only her body: the largest connected shape in the whole frame (drops stray false patches)
             n_, lab, st, _ = cv2.connectedComponentsWithStats((full > 128).astype(np.uint8), 8)
             body = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8) if n_ > 1 else full * 0
             body = body[y0:y1, x0:x1]
-            r = full[y0:y1, x0:x1].astype(np.float32) / 255 * cv2.dilate(body, np.ones((15, 15), np.uint8))
-            # her confident interior always stays in front (dark hair over the old dark poster barely differs)
-            core = cv2.erode((r > 0.85).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
-            core = cv2.GaussianBlur(core, (0, 0), 1.5)
-            # at her soft edges, keep only what really differs from the clean plate
-            grown = cv2.dilate((r * 255).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32) / 255
-            diff = np.abs(a[y0:y1, x0:x1] - plate).max(2)
-            dm = np.clip((diff - 14) / 22, 0, 1)
-            dm = cv2.morphologyEx(dm, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-            dm = cv2.GaussianBlur(dm, (0, 0), 1.0)
-            return np.maximum(core, grown * dm)[..., None]
+            r = full[y0:y1, x0:x1].astype(np.float32) / 255 * cv2.dilate(body, np.ones((21, 21), np.uint8))
+            I = a[y0:y1, x0:x1]
+            B = plate
+            k = np.clip((I * B).sum(2) / ((B * B).sum(2) + 1.0), 0.3, 1.6)
+            resid = np.sqrt(((I - k[..., None] * B) ** 2).sum(2))          # what a shadow can't explain
+            brighter = I.sum(2) / 3 - B.sum(2) / 3
+            ad = np.maximum(np.clip((resid - 18) / 24, 0, 1), np.clip((brighter - 24) / 24, 0, 1))
+            ad = cv2.morphologyEx(ad, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+            core = cv2.erode(((r > 0.9) & (ad > 0.5)).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32)
+            band = cv2.dilate(((r > 0.04) | (ad > 0.3)).astype(np.uint8), np.ones((13, 13), np.uint8)).astype(np.float32)
+            # her local colour: her confident pixels' colour, spread outwards into the edges
+            wsum = cv2.GaussianBlur(core, (0, 0), 12) + 1e-4
+            F = np.stack([cv2.GaussianBlur(I[..., c] * core, (0, 0), 12) for c in range(3)], -1) / wsum[..., None]
+            lone = (wsum < 0.03)                                            # nothing of her nearby (a fast arm)
+            F = np.where(lone[..., None], I, F)
+            # coverage: how far each pixel lies along the line from the old poster's colour to hers, which
+            # splits a blurred hair strand over a white letter into "hair" and "old letter" correctly
+            FB = F - B
+            denom = (FB ** 2).sum(2)
+            am = np.clip(((I - B) * FB).sum(2) / (denom + 1e-3), 0, 1)
+            w = np.clip((np.sqrt(denom) - 18) / 30, 0, 1)                   # can the colours be told apart?
+            # where the colours can't be told apart (white sleeve smeared over a white letter), keep only what
+            # the person model is sure of
+            # (fill those pixels from the coverage measured on their neighbours, so a solid sleeve stays solid
+            # where it crosses a letter, and fall back to the person model only where nothing was measured)
+            wb = (w * band).astype(np.float32)
+            num = cv2.GaussianBlur((am * wb).astype(np.float32), (0, 0), 5)
+            den = cv2.GaussianBlur(wb, (0, 0), 5)
+            r_sure = np.clip((r - 0.5) / 0.4, 0, 1)
+            fill = np.where(den > 0.05, num / np.maximum(den, 1e-4), r_sure)
+            alpha = (w * am + (1 - w) * fill) * band
+            alpha = np.where(lone, np.maximum(alpha, ad), alpha)
+            alpha = np.maximum(alpha, core)
+            # a pixel that is (up to her shadow) the old poster itself is background, whatever rembg says
+            same = np.clip(1 - (resid - 7) / 12, 0, 1) * np.clip(1 - (np.abs(brighter) - 10) / 14, 0, 1)
+            same = cv2.erode(same, np.ones((3, 3), np.uint8))
+            alpha = alpha * (1 - same)
+            # ...except deep inside her body, which is always her (dark jeans can match the old dark poster)
+            inside = cv2.erode((r > 0.95).astype(np.uint8), np.ones((11, 11), np.uint8)).astype(np.float32)
+            alpha = np.maximum(alpha, cv2.GaussianBlur(inside, (0, 0), 2))
+            # her shadow on the wall, as a darkening factor to carry onto the new poster
+            # (smoothed at a large scale so the old poster's text strokes can't print through it)
+            kk = cv2.medianBlur(np.clip(np.minimum(k, 1.0) * 255, 0, 255).astype(np.uint8), 15).astype(np.float32) / 255
+            shade = np.clip(cv2.GaussianBlur(kk, (0, 0), 8), 0.45, 1.0)
+            return cv2.GaussianBlur(alpha, (0, 0), 0.7)[..., None], shade[..., None]
 
         def render(n):
             f = Image.open(os.path.join(raw, f"{n:04d}.png")).convert("RGB")
@@ -271,8 +305,15 @@ def main():
             # match the footage's grain on the new poster
             region += np.random.default_rng(n).normal(0, 2.2, region.shape[:2])[..., None]
             if n <= PERSON_TO:                                  # keep her in front of the poster
-                alpha = person_alpha(f, a)
-                region = region * (1 - alpha) + a[y0:y1, x0:x1] * alpha
+                alpha, shade = person_alpha(f, a)
+                # swap only the background under her: subtract the (shadowed) old poster, add ours shadowed
+                # the same way, by (1 - coverage)
+                I = a[y0:y1, x0:x1]
+                bg = shade * region                                  # our poster under her shadow
+                # her own colour with the old poster's share taken out of the partly-covered edge pixels
+                fg = np.clip((I - (1 - alpha) * shade * plate) / np.maximum(alpha, 0.08), 0, 255)
+                fg = np.where(alpha > 0.97, I, fg)
+                region = alpha * fg + (1 - alpha) * bg
             a[y0:y1, x0:x1] = region
             return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
