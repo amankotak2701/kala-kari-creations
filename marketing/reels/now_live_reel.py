@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """9 s 9:16 "The Welcome Offer is live" reel, built on the reference reel (a woman flips a wall switch from OFF to ON,
-a poster appears on the wall, she walks off; then the wall is back to OFF). The reference footage and music are
-kept; their poster is replaced with a Kala Kari poster, and sound effects are added: a switch click as she flips it,
+a poster appears on the wall, she walks off; then the wall is back to OFF). The reference footage and music (vocals
+removed) are kept; their poster is replaced with a Kala Kari poster, and sound effects are added: a switch click as she flips it,
 a soft whoosh and shimmer as the poster appears, and a click when it switches back off.
 
 The poster (deep maroon, in the reference's layout): the logo; "OFFER / IS LIVE." in heavy capitals; a line about
@@ -29,6 +29,9 @@ FONTS = os.environ.get("KK_FONTS", "/tmp/claude-0/-home-user-kala-kari-creations
                        "b594b16c-4df2-59b6-99e4-9ab0ec789fa6/scratchpad/fonts")
 LOGO = os.path.join(HERE, "..", "..", "brand", "logo", "kalakari-logo-horizontal-inverse.png")
 RUPEE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+# the reference's music with its vocals removed (separated with Demucs htdemucs, two stems); used instead of the
+# reference audio when present
+INSTRUMENTAL = os.path.join(HERE, "music", "offer-is-live-instrumental.wav")
 FPS = 24
 POSTER = (71, 318, 659, 1163)          # the poster inside its thin frame, in the 720x1280 reference
 ON_FROM, ON_TO = 102, 200              # frames (1-based) with the poster on the wall
@@ -262,7 +265,8 @@ def main():
             fx = os.path.join(up, "sfx.wav")
             sfx(fx, nframes / FPS + 1)
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i",
-                            os.path.join(up, "%04d.png"), "-i", ref, "-i", fx, "-filter_complex",
+                            os.path.join(up, "%04d.png"), "-i", INSTRUMENTAL if os.path.exists(INSTRUMENTAL) else ref,
+                            "-i", fx, "-filter_complex",
                             "[1:a][2:a]amix=inputs=2:normalize=0:duration=first[a]", "-map", "0:v", "-map", "[a]",
                             "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
                             "-vf", "scale=1080:1920:flags=lanczos", "-c:a", "aac", "-b:a", "192k", "-shortest",
