@@ -7,8 +7,12 @@ The reference:
    beat (frames 3, 12, 23, 31, 41, 50, 59, 65, 69), then holds.
 2. Frames 148-374: 18 full-screen stills cut on the beat; mostly black-and-white first, colour later.
 
-Ours: the same grid and cuts with framings from the suit's four photos (full length, seated, yoke close-up, back
-view), each as a colour or black-and-white still, graded to one soft studio look. The welcome offer and website
+Its effects, copied exactly: grid tiles pop in black-and-white; during the hold they turn to colour one at a time
+(a 3-frame seep, then a snap; one tile stays black-and-white); full-screen shots are hard cuts with a still camera,
+mostly black-and-white first, then shots that bloom into colour or snap from colour to black-and-white mid-shot.
+
+Ours: the same grid, cuts and colour changes with framings from the suit's four photos (full length, seated, yoke
+close-up, back view), graded to one soft studio look. The welcome offer and website
 fade in at the bottom over the colour stills at the end, as the reference has no text of its own.
 
 Usage:
@@ -40,12 +44,18 @@ FRAMES = {"A": ("bp1", 0.50, 0.50, 1.00),     # full length
           "G": ("bp4", 0.50, 0.50, 1.00),     # back view
           "H": ("bp4", 0.50, 0.33, 0.60),     # back, closer
           "I": ("bp1", 0.50, 0.70, 0.55)}     # anarkali flare and dupatta
-# the grid tiles in reading order with the frame each appears on; "~" = black-and-white
-GRID = [("A~", 3), ("C~", 12), ("E~", 23), ("A", 31), ("H~", 41), ("G~", 50), ("B", 59), ("D~", 65), ("I", 69)]
-# the full-screen cuts
-CUTS = [(148, "B~"), (162, "F~"), (170, "C~"), (180, "H~"), (189, "A~"), (199, "D~"), (208, "G~"), (212, "E~"),
-        (223, "I"), (235, "B~"), (244, "A"), (254, "D~"), (272, "C"), (290, "F"), (309, "G"), (327, "H"),
-        (348, "E"), (364, "A")]
+# the grid tiles in reading order with the frame each pops in (always black-and-white) and the frame it turns to
+# colour during the hold (None = stays black-and-white), as in the reference
+GRID = [("A", 3, 74), ("C", 12, 133), ("E", 23, 96), ("A", 31, 105), ("H", 41, 114), ("G", 50, 143), ("B", 59, 124),
+        ("D", 65, None), ("I", 69, 138)]
+# the full-screen cuts: (first frame, framing, colour mode)
+#   "bw" / "col": the whole shot; ("bw>col", f): black-and-white that blooms into colour at frame f;
+#   ("col>bw", f): colour that snaps to black-and-white at frame f
+CUTS = [(148, "B", "bw"), (162, "F", "bw"), (170, "C", "bw"), (180, "H", "bw"), (189, "A", "bw"), (199, "D", "bw"),
+        (208, "G", "bw"), (212, "E", "bw"), (223, "I", "col"), (235, "B", "bw"), (244, "A", "col"),
+        (254, "D", ("bw>col", 263)), (272, "C", ("col>bw", 282)), (290, "F", ("col>bw", 300)),
+        (309, "G", ("col>bw", 319)), (327, "H", ("col>bw", 337)), (348, "E", ("col>bw", 355)),
+        (364, "A", ("col>bw", 370))]
 OFFER_FROM = 272
 
 
@@ -64,24 +74,43 @@ def unmark(a):
     return cv2.inpaint(a, m, 21, cv2.INPAINT_TELEA)
 
 
-def grade(a, bw):
-    """One soft studio look for every shot: lifted blacks and a gentle matte; black-and-white with a little punch."""
+def grade(a, sat):
+    """One soft studio look: lifted blacks and a gentle matte. sat = 0 is black-and-white (with a little punch),
+    1 is full colour; in between, colour seeps in, slightly cool, as in the reference's turn-on."""
     a = a.astype(np.float32)
-    if bw:
-        g = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
-        g = np.clip((g - 128) * 1.12 + 128, 0, 255)
-        a = np.repeat(g[..., None], 3, 2)
-    else:
-        hsv = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
-        hsv[..., 1] *= 0.88
-        a = cv2.cvtColor(hsv.clip(0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    g = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    g = np.clip((g - 128) * 1.12 + 128, 0, 255)
+    bw = np.repeat(g[..., None], 3, 2)
+    hsv = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv[..., 1] *= 0.88
+    col = cv2.cvtColor(hsv.clip(0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    a = bw * (1 - sat) + col * sat
+    if 0 < sat < 1:                                        # the faint greenish-cool cast mid-change
+        a = a + np.array([4, 6, -4], np.float32) * (1 - abs(2 * sat - 1))
     a = 14 + a * (236 / 255)
     return a.clip(0, 255).astype(np.uint8)
 
 
+def turn_on(n, f):
+    """Saturation for a black-and-white image turning colour at frame f: a 3-frame seep, then a snap."""
+    if f is None or n < f - 3:
+        return 0.0
+    return {f - 3: 0.08, f - 2: 0.18, f - 1: 0.32}.get(n, 1.0)
+
+
+def shot_sat(mode, n):
+    if mode == "bw":
+        return 0.0
+    if mode == "col":
+        return 1.0
+    kind, f = mode
+    if kind == "bw>col":
+        return turn_on(n, f)
+    return 1.0 if n < f - 1 else (0.92 if n == f - 1 else 0.0)        # colour snaps off
+
+
 def framing(photos, key, w, h):
-    bw = key.endswith("~")
-    name, cx, cy, hf = FRAMES[key.rstrip("~")]
+    name, cx, cy, hf = FRAMES[key]
     a = photos[name]
     ph, pw = a.shape[:2]
     ch = min(ph, int(ph * hf))
@@ -90,8 +119,7 @@ def framing(photos, key, w, h):
         cw, ch = pw, int(pw * 16 / 9)
     x = int(np.clip(pw * cx - cw / 2, 0, pw - cw))
     y = int(np.clip(ph * cy - ch / 2, 0, ph - ch))
-    crop = cv2.resize(a[y:y + ch, x:x + cw], (w, h), interpolation=cv2.INTER_AREA)
-    return grade(crop, bw)
+    return cv2.resize(a[y:y + ch, x:x + cw], (w, h), interpolation=cv2.INTER_AREA)
 
 
 def offer_layer():
@@ -126,24 +154,28 @@ def main():
                                   "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", ref],
                                  capture_output=True, text=True).stdout.strip())
     photos = {n: unmark(cv2.imread(os.path.join(src, n + ".jpg"))) for n in ("bp1", "bp2", "bp3", "bp4")}
-    tiles = [framing(photos, key, TW - 4, TH - 4) for key, _ in GRID]
-    full = {key: framing(photos, key, W, H) for _, key in CUTS}
+    tiles = [framing(photos, key, TW - 4, TH - 4) for key, _, _ in GRID]
+    full = {key: framing(photos, key, W, H) for _, key, _ in CUTS}
     offer = offer_layer()
     cache = {}
 
+    def graded(img, sat, tag):
+        k = (tag, round(sat, 3))
+        if k not in cache:
+            cache[k] = grade(img, sat)
+        return cache[k]
+
     def frame(n):
         if n < CUTS[0][0]:
-            on = sum(1 for _, at in GRID if n >= at)
-            key = ("grid", on)
-            if key not in cache:
-                a = np.zeros((H, W, 3), np.uint8)
-                for i in range(on):
+            a = np.zeros((H, W, 3), np.uint8)
+            for i, (key, at, col_at) in enumerate(GRID):
+                if n >= at:                                     # pops in black-and-white, turns colour later
                     r, c = divmod(i, 3)
-                    a[r * TH + 2:r * TH + TH - 2, c * TW + 2:c * TW + TW - 2] = tiles[i]
-                cache[key] = a
-            return cache[key]
-        key = [k for at, k in CUTS if n >= at][-1]
-        a = full[key]
+                    a[r * TH + 2:r * TH + TH - 2, c * TW + 2:c * TW + TW - 2] = graded(tiles[i], turn_on(n, col_at),
+                                                                                    ("t", i))
+            return a
+        at, key, mode = [c for c in CUTS if n >= c[0]][-1]
+        a = graded(full[key], shot_sat(mode, n), ("f", key))
         if n >= OFFER_FROM:
             t = min(1.0, (n - OFFER_FROM) / 9)
             img = Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)).convert("RGBA")
