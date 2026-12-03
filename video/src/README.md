@@ -324,3 +324,8 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 ## Learning Songs compilation (long-form, 16:9)
 - 1920x1080, 15:07. ABC Song 0–145.3, This Old Man 0–142.2, Insects Song 0–155.3, Healthy Food Song 0–176.5, Spring Time Family Band 0–131.6, School Days 0–150.2, then a 6s "Great Learning!" end card.
 - Frame: `ls_frame.js` (classroom theme, chalkboard title, 6-song playlist with subtitles). Same pipeline (`lsrender.js`), final crf 27 `-tune animation` (72 MB).
+
+## Baa Baa Black Sheep (Short, 66.5s)
+- Source: user's WeTransfer file "Baa Baa Black Sheep – No copyright free to use" (its video is Shaun the Sheep footage, not used; audio provenance unverified — user chose to use it; advised to check for Content ID claims while Private).
+- Audio edit (music gaps removed, cuts on bar lines): `atrim=2.9:20.9` + `30.836:48.9` + `58.836:88.0`, 80ms crossfades, padded to 66.5s.
+- Scenes: `bb_scenes.js` (sheepC with wool colours, wool bags, master/dame/recipient, lane cottage, sharing bridge). Build: `build_bb.sh` → `bb.html`.
