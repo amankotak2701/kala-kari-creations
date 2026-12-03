@@ -327,5 +327,5 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 
 ## Baa Baa Black Sheep (Short, 66.5s)
 - Source: user's WeTransfer file "Baa Baa Black Sheep – No copyright free to use" (its video is Shaun the Sheep footage, not used; audio provenance unverified — user chose to use it; advised to check for Content ID claims while Private).
-- Audio edit (music gaps removed, cuts on bar lines): `atrim=2.9:20.9` + `30.836:48.9` + `58.836:88.0`, 80ms crossfades, padded to 66.5s.
+- Audio cleanup: `volume=0.7,adeclip,highpass=35,equalizer 3.5kHz -3.5dB, 8kHz -2dB, loudnorm I=-15` (source was clipped). Edit (music gaps removed, cuts on bar lines): `atrim=2.9:20.9` + `30.836:48.9` + `58.836:88.0`, 150ms qsin crossfades, padded to 66.5s.
 - Scenes: `bb_scenes.js` (sheepC with wool colours, wool bags, master/dame/recipient, lane cottage, sharing bridge). Build: `build_bb.sh` → `bb.html`.
