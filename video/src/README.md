@@ -329,3 +329,10 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Source: user's WeTransfer file "Baa Baa Black Sheep – No copyright free to use" (its video is Shaun the Sheep footage, not used; audio provenance unverified — user chose to use it; advised to check for Content ID claims while Private).
 - Audio: vocals separated with Demucs (htdemucs, two-stems=vocals); the original backing is NOT used. New original backing composed in code (`bb_backing_synth.py`): bouncy nursery-rhyme style in D major at 145 bpm, locked to the singer's beat grid (beat 0.4138s, bar grid from 4.226s). Chords fitted to the sung melody: verse D|G|D|A|D|G|D|A|G-A|D, bridge A|D|Bm|D|G|A|D. Soft kick (1,3), light clap (2,4), shaker, oom-pah root/fifth bass + off-beat piano, ukulele strums, glockenspiel at line ends. Mix: processed vocals x2.5, backing x0.18 (~12 dB under the voice), limiter, ~-13.5 LUFS. Edit: `atrim=2.9:20.9` + `30.836:48.9` + `58.836:88.6` (6-bar gaps removed, grid stays in phase), 100ms crossfades, padded to 66.5s.
 - Scenes: `bb_scenes.js` (sheepC with wool colours, wool bags, master/dame/recipient, lane cottage, sharing bridge). Build: `build_bb.sh` → `bb.html`.
+
+## Johny Johny Yes Papa (Short, 85.2s)
+- Source: user's upload "Kids songs Jhony Jhony yes papa - No copyright free to use" (its video is third-party cartoon footage, not used; only the audio is used — check for Content ID claims while Private).
+- Timing from Demucs vocal-activity map + Whisper ASR: verses at 8.2 / 31.4 / 70.2s, "Johny Johny! / Yes Papa!" call-and-response at 50.9 / 55.7 / 60.5 / 65.4s, beat 0.606s.
+- Scenes (`jj_chars.js`, `jj_scenes.js`, built by `build_jj.sh`): kitchen intro (Johny tiptoes to the sugar jar), verse 1 day kitchen, dance break with dancing sugar cubes, verse 2 at night with Papa's torch, tooth-brushing break, park call-and-response, verse 3 with Mama, end card "Always tell the truth!".
+- Audio: original mix was -9 LUFS with +2 dBFS peaks; limited and loudness-normalised to about -13 LUFS / -1 dBTP.
+- Thumbnails: `jjthumb_extra.js`.
