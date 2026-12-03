@@ -751,3 +751,7 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 ## SEO re-check (26 Nov 2026)
 - Products, collections and posts changed since 22 Nov (3 cotton tunics, Chocolate grid co-ord set, Festive & Wedding collection, Ajrakh post, care guide, 2 scheduled posts): all have SEO titles, descriptions and image alt text. No change needed.
 - All 18 products named in the 6 Dec gift guide still have the same prices and are in stock and active.
+
+## SKU fix (3 Dec 2026)
+- Chocolate Hand-Embroidered Grid Co-Ord Set: the XL size added on 23 Nov had copied the 3XL SKU. Changed it to KK-HC-2PC-007-XL. Both sizes now have their own SKU, 1 in stock each, weight 0.6 kg.
+- Inventory snapshot: 61 products, 187 SKUs (174 in stock, 13 sold out), 177 pieces.
