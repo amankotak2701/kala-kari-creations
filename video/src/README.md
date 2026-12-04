@@ -336,3 +336,12 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Scenes (`jj_chars.js`, `jj_scenes.js`, built by `build_jj.sh`): kitchen intro (Johny tiptoes to the sugar jar), verse 1 day kitchen, dance break with dancing sugar cubes, verse 2 at night with Papa's torch, tooth-brushing break, park call-and-response, verse 3 with Mama, end card "Always tell the truth!".
 - Audio: original mix was -9 LUFS with +2 dBFS peaks; limited and loudness-normalised to about -13 LUFS / -1 dBTP.
 - Thumbnails: `jjthumb_extra.js`.
+
+## Bedtime Lullabies – 1 Hour (long-form, 16:9)
+- 1920x1080, 1:00:22, 231 MB (too large for a normal GitHub commit and the LFS host is blocked here, so the MP4 is not in the repo — rebuild with `hr_compose.sh`).
+- 0:00 intro (4s) → sung shorts in the lullaby frame (`hr_frame.js`, playlist with "1 HOUR" badge): Ninni Aa Gayi 0–140.0, Twinkle 0–132.4, Rock-a-Bye 0–116.4, Hush Little Baby 0–147.6 (crf 27).
+- ~9:00 onward: five ~10-min original music-box arrangements synthesized with `mb.py` (music box + celesta + soft pad + bass, light reverb, auto-harmonised, 4-way variation cycle): Twinkle Twinkle (PD), Brahms' Lullaby (PD), Are You Sleeping (PD, 2-voice round), and two original tunes "Moonlight Lullaby" and "Little Star Dreams". Each normalised to -18 LUFS; full-screen sleepy cloud scene loops (mode `mb0..mb4`, crf 30).
+- 8s "Sweet Dreams" outro. Composed by `hr_compose.sh`. Thumbnail `hrthumb_extra.js`.
+
+## Learning Songs – new thumbnails (v2)
+- `learning-songs-thumbnail-v2-A.jpg` (blue sunburst, "ABC & 123") and `-v2-B.jpg` (pink, ABC/123 blocks + two kids), from `ls2_extra.js` — for YouTube Test & Compare against the original (0.96% CTR).
