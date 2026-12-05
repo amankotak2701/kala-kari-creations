@@ -345,3 +345,8 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 
 ## Learning Songs – new thumbnails (v2)
 - `learning-songs-thumbnail-v2-A.jpg` (blue sunburst, "ABC & 123") and `-v2-B.jpg` (pink, ABC/123 blocks + two kids), from `ls2_extra.js` — for YouTube Test & Compare against the original (0.96% CTR).
+
+## If You're Happy and You Know It (Short, 126.1s)
+- Source: user's upload "Kids songs happy happy - No copyright free to use" (its video is Madagascar film footage, not used; audio only — check for Content ID claims while Private). Original audio was -5.6 LUFS with clipping; limited/normalised to about -14 LUFS.
+- Structure (ASR): 4 verses x 2 rounds x 4 lines, line = 3.675s from 4.5s: clap (4.5–34), stomp (34–63), hooray (63–93), do all three (93–122), end card 122.3.
+- Scenes `hp_scenes.js` (build `build_hp.sh`): spring park, fair with monkey + panda, farm stomp + elephants, beach hooray, fair with giraffe + kangaroo, stage finale; two-line karaoke captions, verse badge, clap/stomp/hooray pops, dust + camera shake on stomps, confetti on hooray. Thumbnails `hpthumb_extra.js`.

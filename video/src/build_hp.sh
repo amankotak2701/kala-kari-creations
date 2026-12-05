@@ -1,0 +1,1 @@
+{ sed -n 1,189p anim.html; cat nini_scenes.js jb_scenes.js family_scenes.js mary_scenes.js bus_scenes.js farm_scenes.js pw_chars.js cl_chars.js sb_chars.js hp_scenes.js; echo "</script></body></html>"; } > hp.html
