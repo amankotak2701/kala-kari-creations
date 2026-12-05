@@ -72,13 +72,14 @@ def highlight(d, x, y, parts, size, anchor="m", fill=PINK):
 
 
 def slide1(src):
-    im = soft_shade(cover(load(os.path.join(src, "p1.jpg")), W, H, 0.5, 0.0), top=0.35).convert("RGBA")
+    """The title sits low over the lane (her face is near the top of the photo), on a soft bottom shade."""
+    im = soft_shade(cover(load(os.path.join(src, "p1.jpg")), W, H, 0.5, 0.0), bottom=0.5).convert("RGBA")
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    highlight(d, W / 2 + 30, 50, [("The ", False), ("pink", True), (" you've been", False)], 36)
-    fs = font("great-vibes", 400, 128)
-    d.text((W / 2 + 5, 134), "dreaming of", font=fs, fill=(70, 30, 40, 110), anchor="mm")
-    d.text((W / 2, 129), "dreaming of", font=fs, fill=(255, 255, 255, 255), anchor="mm")
+    highlight(d, W / 2, 1068, [("The ", False), ("pink", True), (" you've been", False)], 46)
+    fs = font("great-vibes", 400, 172)
+    d.text((W / 2 + 6, 1196), "dreaming of", font=fs, fill=(60, 25, 35, 120), anchor="mm")
+    d.text((W / 2, 1190), "dreaming of", font=fs, fill=(255, 255, 255, 255), anchor="mm")
     im.alpha_composite(lay)
     return im.convert("RGB")
 
@@ -171,23 +172,61 @@ def slide2(src, cut):
     return im.convert("RGB")
 
 
-def label(d, x, y, t, anchor="la"):
-    f = font("poppins", 500, 34)
-    for dx, dy in ((2, 2), (0, 2)):
-        d.text((x + dx, y + dy), t, font=f, fill=(30, 20, 20, 120), anchor=anchor)
-    d.text((x, y), t, font=f, fill=(255, 255, 255, 255), anchor=anchor)
+def grade(im):
+    """A soft, warm editorial grade with a gentle vignette."""
+    a = np.asarray(im, np.float32)
+    a = a * np.array([1.02, 1.0, 0.97]) + 4
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    v = 1 - 0.22 * (((x - W / 2) / (W * 0.75)) ** 2 + ((y - H * 0.45) / (H * 0.75)) ** 2)
+    return Image.fromarray(np.clip(a * v[..., None], 0, 255).astype(np.uint8))
+
+
+# (feature point, label anchor, side, title, line) on the twirl photo
+CALLOUTS = [((515, 392), (60, 300), "L", "HAND-STITCHED V-NECK", "with tiny sequins"),
+            ((832, 560), (1020, 455), "R", "SOFT JAIPURI COTTON", "breathable, all-day comfy"),
+            ((362, 600), (60, 700), "L", "SIDE TIE-UP DORI", "adjust the fit"),
+            ((770, 880), (1020, 790), "R", "WHITE FLORAL PRINT", "inspired by Jaipur"),
+            ((300, 1010), (60, 1150), "L", "EMPIRE YOKE, FLARED FIT", "made to twirl")]
+
+
+def callouts():
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    fc, fi = font("jost", 500, 26), font("cormorant-garamond", 500, 34, "italic")
+    for (fx, fy), (lx, ly), side, title, line in CALLOUTS:
+        # label block
+        tw = sum(d.textlength(c, font=fc) + 3 for c in title) - 3
+        x0 = lx if side == "L" else lx - tw
+        xx = x0
+        for c in title:
+            d.text((xx, ly), c, font=fc, fill=(255, 255, 255, 255), anchor="ls")
+            xx += d.textlength(c, font=fc) + 3
+        d.text((lx, ly + 54), line, font=fi, fill=(255, 240, 246, 255), anchor="ls" if side == "L" else "rs")
+        # leader: from under the label, along, then down/up to the feature
+        lw = max(tw, d.textlength(line, font=fi))
+        ux = lx + lw + 14 if side == "L" else lx - lw - 14
+        d.line([(lx, ly + 70), (ux, ly + 70), (fx, fy)], fill=(255, 255, 255, 230), width=2)   # under the label
+        d.ellipse((fx - 9, fy - 9, fx + 9, fy + 9), outline=(255, 255, 255, 255), width=3)
+        d.ellipse((fx - 3, fy - 3, fx + 3, fy + 3), fill=(255, 255, 255, 255))
+    # a small header
+    fh = font("jost", 500, 22)
+    t = "HANDCRAFTED IN JAIPUR"
+    xx = 60
+    for c in t:
+        d.text((xx, 120), c, font=fh, fill=(255, 255, 255, 230), anchor="ls")
+        xx += d.textlength(c, font=fh) + 6
+    d.line([(60, 136), (xx - 6, 136)], fill=(255, 255, 255, 160), width=1)
+    shadow = Image.new("RGBA", (W, H), (30, 15, 20, 0))
+    shadow.putalpha(lay.getchannel("A").filter(ImageFilter.GaussianBlur(5)).point(lambda v: int(v * 0.55)))
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(shadow, (0, 2))
+    out.alpha_composite(lay)
+    return out
 
 
 def slide3(src):
-    im = cover(load(os.path.join(src, "p4.jpg")), W, H, 0.5, 0.35).convert("RGBA")
-    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    label(d, 90, 200, "Handcrafted")
-    label(d, W - 90, 430, "Soft Jaipuri cotton", "ra")
-    label(d, 70, 560, "Hand-stitched V-neck")
-    label(d, W - 70, 760, "White floral print", "ra")
-    label(d, 70, 930, "Side tie-up dori")
-    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.3)))
+    im = grade(cover(load(os.path.join(src, "p4.jpg")), W, H, 0.5, 0.35)).convert("RGBA")
+    im.alpha_composite(callouts())
     return im.convert("RGB")
 
 
