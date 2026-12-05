@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""12 s 9:16 "ice cracking" reveal reel, in the style of the reference carousel: a frosted, pebbled glass pane with
+"""12 s 9:16 "Winter is here" ice-cracking reveal reel (icy blue), in the style of the reference carousel: a frosted, pebbled glass pane with
 ice-fern crystals over a hidden picture. The ice takes three hits, cracks spreading further each time, then
 shatters; the shards fall away to reveal the Kala Kari website.
 
@@ -37,14 +37,15 @@ N = 360
 FONTS = os.environ.get("KK_FONTS", "/tmp/claude-0/-home-user-kala-kari-creations/"
                        "b594b16c-4df2-59b6-99e4-9ab0ec789fa6/scratchpad/fonts")
 RUPEE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-BLUSH = (243, 214, 220)
-MAROON = (128, 36, 52)
+BLUSH = (214, 229, 244)                 # icy blue (name kept for the background colour)
+MAROON = (26, 52, 104)                  # deep winter navy for the type
 HITS = [42, 96, 150]                    # frames where the ice takes a hit and the cracks grow
 SHATTER = 204                           # the frost breaks into shards that fall away
 IMPACT = (560, 880)                     # where the cracks start
 OFFER_AT = 262
 STEPS = [(f, 0) for f in HITS] + [(SHATTER, 0)]               # sound cues
-STICKERS = ["shaadi-rules/cutouts/1-dusty-pink-chanderi.png", "moods-of-shaadi/cutouts/pj1.png"]
+STICKERS = ["welcome-grid/cutouts/11-denim-midi-dress.png", "everyday-favourite-2/cutouts/1-denim-balloon-sleeve-top.png"]
+MOBILE = "mobile-denim.png"             # the Denim Button-Front Midi Dress page
 
 
 def font(fam, w, size, style="normal"):
@@ -80,7 +81,7 @@ def rounded(im, r):
 
 
 def shadow_of(im, blur=18, alpha=0.28, off=(10, 16)):
-    sh = Image.new("RGBA", (im.width + 80, im.height + 80), (90, 40, 50, 0))
+    sh = Image.new("RGBA", (im.width + 80, im.height + 80), (30, 50, 90, 0))
     a = Image.new("L", sh.size, 0)
     a.paste(im.getchannel("A"), (40, 40))
     sh.putalpha(a.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * alpha)))
@@ -116,7 +117,7 @@ def clear_picture(assets, photos):
     desk = Image.open(os.path.join(assets, "desktop.png")).convert("RGB")
     desk = desk.resize((bw, round(desk.height * bw / desk.width)), Image.LANCZOS)
     bar = 46
-    win = Image.new("RGB", (bw, desk.height + bar), (250, 238, 241))
+    win = Image.new("RGB", (bw, desk.height + bar), (236, 243, 250))
     d = ImageDraw.Draw(win)
     for k, c in enumerate(((236, 120, 120), (240, 196, 110), (130, 200, 130))):
         d.ellipse((18 + 22 * k, 17, 30 + 22 * k, 29), fill=c)
@@ -129,7 +130,7 @@ def clear_picture(assets, photos):
     im.alpha_composite(sh, (wx + o[0], wy + o[1]))
     im.alpha_composite(win, (wx, wy))
     # phone with the product page, overlapping the window's bottom-left
-    mob = unmark_site(os.path.join(assets, "mobile.png"), (690, 1270, 775, 1360))
+    mob = unmark_site(os.path.join(assets, MOBILE), (690, 1270, 775, 1360))
     pw = 250
     scr = mob.resize((pw, round(mob.height * pw / mob.width)), Image.LANCZOS).crop((0, 0, pw, 470))
     phone = Image.new("RGB", (pw + 16, 486), (40, 30, 34))
@@ -146,18 +147,31 @@ def clear_picture(assets, photos):
         sh, o = shadow_of(st, 10, 0.25, (6, 10))
         im.alpha_composite(sh, (x - st.width // 2 + o[0], y + o[1]))
         im.alpha_composite(st, (x - st.width // 2, y))
-    # the line under it
+    # the heading above, and the line under it
     d = ImageDraw.Draw(im)
+    fh = font("cinzel", 600, 64)
+    t = "WINTER IS HERE"
+    tw = sum(d.textlength(c, font=fh) + 10 for c in t) - 10
+    x = W / 2 - tw / 2
+    for c in t:
+        d.text((x, 300), c, font=fh, fill=MAROON + (255,), anchor="lm")
+        x += d.textlength(c, font=fh) + 10
+    fe = font("cormorant-garamond", 500, 42, "italic")
+    d.text((W / 2, 364), "the denim edit", font=fe, fill=(70, 100, 150, 255), anchor="mm")
+    fs_ = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 30)       # Cormorant has no \u2744
+    half = d.textlength("the denim edit", font=fe) / 2 + 34
+    for sx in (-1, 1):
+        d.text((W / 2 + sx * half, 366), "\u2744", font=fs_, fill=(110, 140, 190, 255), anchor="mm")
     f = font("cormorant-garamond", 600, 66, "italic")
-    d.text((W / 2, 1372), "shopping handcrafted", font=f, fill=MAROON + (255,), anchor="mm")
-    d.text((W / 2, 1444), "has never been easier", font=f, fill=MAROON + (255,), anchor="mm")
+    d.text((W / 2, 1372), "layer up in handcrafted", font=f, fill=MAROON + (255,), anchor="mm")
+    d.text((W / 2, 1444), "denim this season", font=f, fill=MAROON + (255,), anchor="mm")
     return im
 
 
 def offer_layer():
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.rounded_rectangle((150, 1500, W - 150, 1642), radius=26, fill=(255, 250, 251, 235),
+    d.rounded_rectangle((150, 1500, W - 150, 1642), radius=26, fill=(248, 252, 255, 235),
                         outline=MAROON + (255,), width=2)
     d.text((W / 2, 1546), "NEW HERE?  FLAT 10% OFF", font=font("cinzel", 600, 40), fill=MAROON + (255,), anchor="mm")
     fj = font("jost", 500, 32)
@@ -166,10 +180,10 @@ def offer_layer():
     tw = sum(d.textlength(t, font=f) for t, f in parts)
     x = W / 2 - tw / 2
     for t, f in parts:
-        d.text((x, 1604), t, font=f, fill=(110, 60, 70, 255), anchor="lm")
+        d.text((x, 1604), t, font=f, fill=(60, 84, 130, 255), anchor="lm")
         x += d.textlength(t, font=f)
     d.text((W / 2, 1700), "www.kalakaricreations.com", font=font("jost", 500, 38), fill=MAROON + (255,), anchor="mm")
-    d.text((W / 2, 1758), "now live …", font=font("jost", 400, 30), fill=(150, 90, 100, 255), anchor="mm")
+    d.text((W / 2, 1758), "now live …", font=font("jost", 400, 30), fill=(90, 116, 160, 255), anchor="mm")
     return lay
 
 
@@ -230,7 +244,7 @@ def frosted(clear, level, fernm, peb):
         small = cv2.GaussianBlur(small, (0, 0), r / 4)
     b = cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR) if r > 0.5 else clear.copy()
     fog = 0.62 * (1 - level) ** 1.1
-    b = b * (1 - fog) + np.array([247, 222, 230], np.float32) * fog
+    b = b * (1 - fog) + np.array([226, 238, 250], np.float32) * fog
     tex = 22 * (1 - level)
     b = b + peb[..., None] * tex
     fa = fernm[..., None] * (0.95 * (1 - level) ** 0.8)
@@ -254,8 +268,29 @@ def droplets(level, n, seed=5):
     return lay
 
 
-SNOW = [(np.random.default_rng(k).uniform(0, W), np.random.default_rng(k + 99).uniform(0, H),
-         np.random.default_rng(k + 7).uniform(2, 6), np.random.default_rng(k + 3).uniform(1.2, 3.2)) for k in range(90)]
+def flake(r):
+    """A six-armed snowflake with small side branches."""
+    S = int(r * 4) + 4
+    im = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(im)
+    c = S / 2
+    for k in range(6):
+        a = math.pi / 3 * k
+        ex, ey = c + r * 1.8 * math.cos(a), c + r * 1.8 * math.sin(a)
+        d.line([(c, c), (ex, ey)], fill=255, width=max(1, int(r / 4)))
+        for t in (0.5, 0.75):
+            bx, by = c + r * 1.8 * t * math.cos(a), c + r * 1.8 * t * math.sin(a)
+            for s_ in (-1, 1):
+                b = a + s_ * 0.8
+                d.line([(bx, by), (bx + r * 0.5 * math.cos(b), by + r * 0.5 * math.sin(b))], fill=255,
+                       width=max(1, int(r / 6)))
+    return im.filter(ImageFilter.GaussianBlur(0.6))
+
+
+_rng = np.random.default_rng(31)
+SNOW = [(_rng.uniform(0, W), _rng.uniform(0, H), _rng.uniform(2, 6), _rng.uniform(1.2, 3.2)) for _ in range(80)]
+FLAKES = [(_rng.uniform(0, W), _rng.uniform(0, H), r, _rng.uniform(1.0, 2.4), _rng.uniform(0, 360), _rng.normal(0, 1.5),
+           flake(r)) for r in _rng.uniform(7, 20, 26)]
 
 
 def snow_layer(n):
@@ -265,7 +300,14 @@ def snow_layer(n):
         yy = (y + n * v * 2) % H
         xx = x + 18 * math.sin(n / 24 + x)
         d.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(255, 255, 255, 210))
-    return lay.filter(ImageFilter.GaussianBlur(0.8))
+    for x, y, r, v, a0, spin, fm in FLAKES:
+        yy = (y + n * v * 2) % (H + 80) - 40
+        xx = x + 26 * math.sin(n / 30 + y)
+        f = fm.rotate(a0 + spin * n, resample=Image.BILINEAR)
+        white = Image.new("RGBA", f.size, (255, 255, 255, 0))
+        white.putalpha(f.point(lambda v: int(v * 0.9)))
+        lay.alpha_composite(white, (int(xx - f.width / 2), int(yy - f.height / 2)))
+    return lay.filter(ImageFilter.GaussianBlur(0.5))
 
 
 def ease(t):
@@ -518,6 +560,14 @@ def main():
                 return cv2.warpAffine(img, M_, (W, H), borderMode=cv2.BORDER_REPLICATE)
         return img
 
+    title = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    td = ImageDraw.Draw(title)
+    ft = font("cormorant-garamond", 600, 118, "italic")
+    for dx, dy, col in ((0, 6, (40, 70, 120, 150)), (3, 4, (40, 70, 120, 150)), (0, 0, (255, 255, 255, 255))):
+        td.text((W / 2 + dx, 900 + dy), "Winter is here", font=ft, fill=col, anchor="mm")
+    td.text((W / 2, 1010), "\u2744", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 60),
+            fill=(255, 255, 255, 230), anchor="mm")
+
     def frame(n):
         if n < SHATTER:
             hit = max([-1] + [i for i, f0 in enumerate(HITS) if n >= f0])
@@ -531,6 +581,10 @@ def main():
                 base = frost if hit == 0 else with_cracks(frost, clear, layers[hit - 1])
                 a = base * (1 - grow) + with_cracks(frost, clear, layers[hit], 1.0, flash) * grow
             pil = Image.fromarray(np.clip(shake(a.astype(np.float32), n), 0, 255).astype(np.uint8)).convert("RGBA")
+            ta = min(1.0, n / 12) * (1.0 if n < HITS[1] else max(0.0, 1 - (n - HITS[1]) / 10))
+            if ta > 0:
+                pil.alpha_composite(title if ta >= 1 else Image.fromarray(
+                    (np.asarray(title, np.float32) * [1, 1, 1, ta]).astype(np.uint8)))
         else:
             pil = draw_shards(behind(n - SHATTER), pieces, n - SHATTER)
             if n - SHATTER < 7:
