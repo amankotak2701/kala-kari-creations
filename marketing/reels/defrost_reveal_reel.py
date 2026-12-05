@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""12 s 9:16 "swipe to defrost" reel, in the style of the reference carousel: a frosted, pebbled glass pane with
-ice-fern crystals over a hidden picture, which melts away in four swipes to reveal the Kala Kari website.
+"""12 s 9:16 "ice cracking" reveal reel, in the style of the reference carousel: a frosted, pebbled glass pane with
+ice-fern crystals over a hidden picture. The ice takes three hits, cracks spreading further each time, then
+shatters; the shards fall away to reveal the Kala Kari website.
 
 Timeline (30 fps):
-  0-2 s      fully frosted; "swipe to defrost" in the middle
-  2-8.5 s    four swipes, each a soft left-to-right wipe: less blur, less fog, fewer ferns, more droplets
-  8.5-12 s   clear: the website in a browser window, a product page on a phone, two looks as stickers,
+  0-1.4 s    fully frosted, light glinting through
+  1.4-6.8 s  three hits: a small shake and flash, cracks run out from the impact point, light seeps through them
+  6.8-8.7 s  the pane shatters into shards that tumble and fall away, the picture sharpening behind them
+  8.7-12 s   clear: the website in a browser window, a product page on a phone, two looks as stickers,
              "shopping handcrafted has never been easier", the welcome offer and the website
 Snow falls throughout. The music is an original soft winter track (music-box arpeggios, a warm pad and sleigh
-bells), with an icy shimmer on each swipe and a sparkle on the reveal.
+bells), with an ice-crack on each hit, a glassy shatter, and a sparkle on the reveal.
 
 Usage:
     python3 defrost_reveal_reel.py <assets-dir> <product-photos-dir> <out.mp4> [--preview dir f1,f2,...]
@@ -37,9 +39,11 @@ FONTS = os.environ.get("KK_FONTS", "/tmp/claude-0/-home-user-kala-kari-creations
 RUPEE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BLUSH = (243, 214, 220)
 MAROON = (128, 36, 52)
-STEPS = [(60, 0.30), (120, 0.55), (180, 0.80), (240, 1.0)]    # (frame the swipe starts, defrost level after it)
-SWIPE = 16                                                    # frames per swipe
-OFFER_AT = 268
+HITS = [42, 96, 150]                    # frames where the ice takes a hit and the cracks grow
+SHATTER = 204                           # the frost breaks into shards that fall away
+IMPACT = (560, 880)                     # where the cracks start
+OFFER_AT = 262
+STEPS = [(f, 0) for f in HITS] + [(SHATTER, 0)]               # sound cues
 STICKERS = ["shaadi-rules/cutouts/1-dusty-pink-chanderi.png", "moods-of-shaadi/cutouts/pj1.png"]
 
 
@@ -269,6 +273,147 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
+# ---------------- cracks and shards ----------------
+
+def crack_paths(seed=21):
+    """Cracks as polylines tagged with the hit (0, 1, 2) they appear on: jagged radial cracks from the impact,
+    branches off them, and jagged rings joining them."""
+    rng = np.random.default_rng(seed)
+    cx, cy = IMPACT
+    paths = []
+    rays = []
+    for k in range(11):
+        ang = 2 * math.pi * k / 11 + rng.normal(0, 0.12)
+        L = rng.uniform(900, 1500)
+        pts = [(cx, cy)]
+        a = ang
+        for j in range(1, 40):
+            a += rng.normal(0, 0.10)
+            r = L * j / 39
+            pts.append((cx + r * math.cos(a) + rng.normal(0, 3), cy + r * math.sin(a) + rng.normal(0, 3)))
+        rays.append(pts)
+        # hit 0: first 22% of each ray; hit 1: to 55%; hit 2: all
+        for hit, (a0, a1) in enumerate(((0, 0.22), (0.22, 0.55), (0.55, 1.0))):
+            i0, i1 = int(a0 * 39), int(a1 * 39) + 1
+            paths.append((hit, pts[i0:i1]))
+        for b in range(rng.integers(2, 4)):                                  # branches
+            j = int(rng.uniform(6, 34))
+            bx, by = pts[j]
+            ba = a + rng.choice([-1, 1]) * rng.uniform(0.4, 0.9)
+            bl = rng.uniform(80, 260)
+            bp = [(bx, by)]
+            for q in range(1, 10):
+                ba += rng.normal(0, 0.15)
+                bp.append((bx + bl * q / 9 * math.cos(ba), by + bl * q / 9 * math.sin(ba)))
+            paths.append((0 if j < 9 else (1 if j < 22 else 2), bp))
+    for hit, rad in ((0, 0.10), (1, 0.24), (2, 0.42)):                       # rings
+        idx = int(rad * 39)
+        for k in range(len(rays)):
+            if rng.random() < 0.25:
+                continue
+            p0, p1 = rays[k][idx], rays[(k + 1) % len(rays)][idx]
+            mid = ((p0[0] + p1[0]) / 2 + rng.normal(0, 14), (p0[1] + p1[1]) / 2 + rng.normal(0, 14))
+            paths.append((hit, [p0, mid, p1]))
+    return paths
+
+
+def crack_layers(paths):
+    """For each hit, the cracks drawn so far: a bright white line with a darker edge (an ice crack), and a mask of
+    where light seeps through."""
+    out = []
+    for hit in range(3):
+        lines = Image.new("L", (W, H), 0)
+        dark = Image.new("L", (W, H), 0)
+        dl, dd = ImageDraw.Draw(lines), ImageDraw.Draw(dark)
+        for h, pts in paths:
+            if h <= hit:
+                dd.line([(x + 2, y + 2) for x, y in pts], fill=255, width=4)
+                dl.line(pts, fill=255, width=4 if h == 0 else 3)
+        glow = lines.filter(ImageFilter.GaussianBlur(14))
+        out.append((np.asarray(lines, np.float32) / 255, np.asarray(dark.filter(ImageFilter.GaussianBlur(1.2)),
+                                                                     np.float32) / 255,
+                    np.clip(np.asarray(glow, np.float32) / 255 * 3, 0, 1)))
+    return out
+
+
+def with_cracks(frost, clear, layer, grow=1.0, flash=0.0):
+    lines, dark, glow = layer
+    a = frost.copy()
+    seep = glow[..., None] * 0.55 * grow                                   # the picture shows through the cracks
+    a = a * (1 - seep) + clear * seep
+    a = a * (1 - dark[..., None] * 0.22 * grow)
+    a = a * (1 - lines[..., None] * grow) + 255 * lines[..., None] * grow
+    if flash:
+        a = a + glow[..., None] * 120 * flash
+    return a
+
+
+def shards(img, seed=4):
+    """Voronoi shards (smaller near the impact) cut from the cracked pane, each with its own fall."""
+    rng = np.random.default_rng(seed)
+    sub = cv2.Subdiv2D((0, 0, W, H))
+    cx, cy = IMPACT
+    pts = []
+    for _ in range(46):
+        r = abs(rng.normal(0, 520))
+        a = rng.uniform(0, 2 * math.pi)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a) * 1.4
+        if 2 < x < W - 2 and 2 < y < H - 2:
+            pts.append((float(x), float(y)))
+    for x in (2, W / 3, 2 * W / 3, W - 3):                                  # make sure the edges are covered
+        for y in (2, H / 4, H / 2, 3 * H / 4, H - 3):
+            pts.append((float(x) + rng.normal(0, 8) if 2 < x < W - 3 else float(x), float(y)))
+    for p in pts:
+        sub.insert(p)
+    facets, centres = sub.getVoronoiFacetList([])
+    rgb = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    out = []
+    for poly, c in zip(facets, centres):
+        poly = [(float(np.clip(x, 0, W)), float(np.clip(y, 0, H))) for x, y in poly]
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        x0, y0, x1, y1 = int(min(xs)), int(min(ys)), int(math.ceil(max(xs))), int(math.ceil(max(ys)))
+        if x1 - x0 < 3 or y1 - y0 < 3:
+            continue
+        m = Image.new("L", (x1 - x0, y1 - y0), 0)
+        ImageDraw.Draw(m).polygon([(x - x0, y - y0) for x, y in poly], fill=255)
+        piece = rgb.crop((x0, y0, x1, y1)).convert("RGBA")
+        edge = m.filter(ImageFilter.MinFilter(3))
+        piece.putalpha(m)
+        # a bright bevel along each shard's edge
+        rim = Image.new("RGBA", piece.size, (255, 255, 255, 0))
+        rim.putalpha(Image.fromarray(np.clip(np.asarray(m, np.int16) - np.asarray(edge, np.int16), 0, 255)
+                                     .astype(np.uint8)).point(lambda v: int(v * 0.8)))
+        piece.alpha_composite(rim)
+        d = math.hypot(c[0] - cx, c[1] - cy)
+        out.append(dict(img=piece, x=x0, y=y0, delay=d / 95, vx=(c[0] - cx) / 60 + rng.normal(0, 2),
+                        vy=rng.uniform(-6, 1), spin=rng.normal(0, 4), cxy=(c[0] - x0, c[1] - y0)))
+    return out
+
+
+def draw_shards(base, pieces, t):
+    """t = frames since the shatter."""
+    im = base.copy()
+    for p in pieces:
+        tt = t - p["delay"]
+        if tt <= 0:
+            im.alpha_composite(p["img"], (p["x"], p["y"]))
+            continue
+        dx = p["vx"] * tt
+        dy = p["vy"] * tt + 1.6 * tt * tt
+        if p["y"] + dy > H + 50:
+            continue
+        a = max(0.0, 1 - tt / 34)
+        if a <= 0:
+            continue
+        rot = p["img"].rotate(p["spin"] * tt, resample=Image.BILINEAR, expand=True)
+        if a < 1:
+            rot.putalpha(rot.getchannel("A").point(lambda v: int(v * a)))
+        ox = p["x"] + dx - (rot.width - p["img"].width) / 2
+        oy = p["y"] + dy - (rot.height - p["img"].height) / 2
+        im.alpha_composite(rot, (int(ox), int(oy)))
+    return im
+
+
 # ---------------- music ----------------
 
 def music(path, seconds):
@@ -296,17 +441,30 @@ def music(path, seconds):
         jingle += rng.normal(0, 0.4, m) * np.exp(-tt / 0.02)
         M.add(bells, jingle * 0.05, t + beat / 2)
         t += beat
-    for f0, _ in STEPS:                                                     # icy shimmer on each swipe
-        t0 = f0 / FPS
-        m = int(0.7 * SR)
+    def crack(level):
+        m = int(0.45 * SR)
         tt = np.arange(m) / SR
-        x = rng.normal(0, 1, m)
-        x = np.convolve(x, np.ones(6) / 6, mode="same") * np.sin(np.pi * tt / 0.7) ** 2 * 0.25
-        x += sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.25) for f in (2637, 3136, 3951)) * 0.06
-        M.add(fx, x, t0)
-    t0 = STEPS[-1][0] / FPS + SWIPE / FPS                                    # sparkle on the reveal
+        x = rng.normal(0, 1, m) * np.exp(-tt / 0.012)                    # the snap
+        for f in (1900, 3100, 4700):                                     # the ice's ring
+            x += np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.09) * 0.35
+        x += np.sin(2 * np.pi * 90 * tt) * np.exp(-tt / 0.08) * 0.8      # a low thud
+        for _ in range(5):                                               # small creaks after
+            st = rng.uniform(0.04, 0.3)
+            i = int(st * SR)
+            k = int(0.01 * SR)
+            x[i:i + k] += rng.normal(0, 0.5, k) * np.exp(-np.arange(k) / SR / 0.003)
+        return x * level
+
+    for j, f0 in enumerate(HITS):
+        M.add(fx, crack(0.35 + 0.12 * j), f0 / FPS)
+    t0 = SHATTER / FPS                                                      # the shatter: a crack, then tinkles
+    M.add(fx, crack(0.7), t0)
+    for _ in range(26):
+        f = rng.uniform(2600, 7200)
+        M.add(fx, M.bell(f, 0.6) * rng.uniform(0.03, 0.07), t0 + rng.uniform(0.05, 1.0))
+    t1 = OFFER_AT / FPS - 0.3                                               # sparkle on the reveal
     for j, f in enumerate((2093, 2637, 3136, 4186, 5274)):
-        M.add(fx, M.bell(f, 1.2) * 0.12, t0 + 0.06 * j)
+        M.add(fx, M.bell(f, 1.2) * 0.12, t1 + 0.06 * j)
     mix = 0.42 * box + 0.35 * M.lowpass(pad, 1500) + bells + 0.9 * fx
     mix = M.reverb(mix, seconds=2.6, mix=0.32, seed=2)[: int(seconds * SR)]
     mix *= M.env(len(mix), 0.4, 2.0)
@@ -331,33 +489,53 @@ def main():
     clear_im = clear_picture(assets, photos)
     clear = np.asarray(clear_im.convert("RGB"), np.float32)
     fernm, peb = frost_ferns(), pebbled()
-    levels = [0.0] + [lv for _, lv in STEPS]
-    plates = {lv: frosted(clear, lv, fernm, peb) for lv in levels}
+    frost = frosted(clear, 0.0, fernm, peb)
+    layers = crack_layers(crack_paths())
+    cracked = with_cracks(frost, clear, layers[2])
+    pieces = shards(cracked)
     offer = offer_layer()
-    title = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    td = ImageDraw.Draw(title)
-    td.text((W / 2 + 2, 963), "swipe to defrost", font=font("poppins", 600, 74), fill=(160, 110, 120, 90), anchor="mm")
-    td.text((W / 2, 960), "swipe to defrost", font=font("poppins", 600, 74), fill=(255, 255, 255, 255), anchor="mm")
-    xx = np.linspace(0, 1, W)[None, :]
+    blur_cache = {}
+
+    def behind(k):
+        """The picture behind the falling shards: soft and bright at first, sharpening over 20 frames."""
+        k = min(20, k)
+        if k not in blur_cache:
+            p = ease(k / 20)
+            r = 18 * (1 - p)
+            a = cv2.GaussianBlur(clear, (0, 0), r) if r > 0.4 else clear
+            a = a + (1 - p) * 40
+            blur_cache[k] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+        return blur_cache[k]
+
+    def shake(img, n):
+        """A small jolt for a few frames after each hit."""
+        for f0 in HITS + [SHATTER]:
+            if 0 <= n - f0 < 7:
+                k = n - f0
+                amp = 10 * (1 - k / 7)
+                dx, dy = amp * math.sin(k * 2.7), amp * math.cos(k * 3.3)
+                M_ = np.float32([[1.02, 0, -W * 0.01 + dx], [0, 1.02, -H * 0.01 + dy]])
+                return cv2.warpAffine(img, M_, (W, H), borderMode=cv2.BORDER_REPLICATE)
+        return img
 
     def frame(n):
-        lv_prev, img = 0.0, plates[0.0]
-        for f0, lv in STEPS:
-            if n >= f0 + SWIPE:
-                lv_prev, img = lv, plates[lv]
-            elif n >= f0:                                       # a soft wipe from left to right
-                p = ease((n - f0) / SWIPE)
-                edge = -0.25 + 1.5 * p
-                mask = np.clip((edge - xx) / 0.25, 0, 1)[..., None]
-                img = plates[lv_prev] * (1 - mask) + plates[lv] * mask
-                break
-        pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA")
-        if n < STEPS[0][0] + SWIPE // 2:
-            a = 1.0 if n < STEPS[0][0] else max(0.0, 1 - (n - STEPS[0][0]) / (SWIPE / 2))
-            pil.alpha_composite(title if a >= 1 else Image.fromarray(
-                (np.asarray(title, np.float32) * [1, 1, 1, a]).astype(np.uint8)))
-        lvl = lv_prev
-        pil.alpha_composite(droplets(lvl, n))
+        if n < SHATTER:
+            hit = max([-1] + [i for i, f0 in enumerate(HITS) if n >= f0])
+            if hit < 0:
+                g = 0.04 * (0.5 + 0.5 * math.sin(n / 6))                   # light glinting through the frost
+                a = frost * (1 - g) + 255 * g
+            else:
+                k = n - HITS[hit]
+                grow = ease(k / 6)
+                flash = max(0.0, 1 - k / 8)
+                base = frost if hit == 0 else with_cracks(frost, clear, layers[hit - 1])
+                a = base * (1 - grow) + with_cracks(frost, clear, layers[hit], 1.0, flash) * grow
+            pil = Image.fromarray(np.clip(shake(a.astype(np.float32), n), 0, 255).astype(np.uint8)).convert("RGBA")
+        else:
+            pil = draw_shards(behind(n - SHATTER), pieces, n - SHATTER)
+            if n - SHATTER < 7:
+                pil = Image.fromarray(shake(np.asarray(pil.convert("RGB"), np.float32), n).clip(0, 255)
+                                      .astype(np.uint8)).convert("RGBA")
         if n >= OFFER_AT:
             a = ease((n - OFFER_AT) / 12)
             lay = offer if a >= 1 else Image.fromarray((np.asarray(offer, np.float32) * [1, 1, 1, a]).astype(np.uint8))
