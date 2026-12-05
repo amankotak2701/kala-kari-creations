@@ -15,7 +15,7 @@ def xjoin(parts,X):
 tr=load('bs/src.wav');tr=norm(tr)
 loop=lambda k:xjoin([tr]*k,4.0)
 mb=lambda n:norm(load(f'hr/mb_{n}.wav'))
-secs=[('bs0',loop(4)),('bsmb0',mb('brahms')),('bs1',loop(4)),('bsmb1',mb('twinkle')),('bs0',loop(4))]
+secs=[('bs0',loop(4)),('bsmb0',mb('firefly')),('bs1',loop(4)),('bsmb1',mb('ocean')),('bs0',loop(4))]
 X=6.0;starts=[];out=None;t=0
 for i,(m,a) in enumerate(secs):
   if out is None:out=a;starts.append(0.0)

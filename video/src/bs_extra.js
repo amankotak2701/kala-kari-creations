@@ -68,7 +68,7 @@ function balloonNight(t){bsSky(t,'#0C1236','#24306E','#3B4A8C');
   glow(1600,220,260,'rgba(254,240,138,.3)');crescent(1600,220,110,'#FEF08A',-.4);
   const b=Math.sin(ph(t))*18;balloon(820,330+b,1.5,'#93C5FD','#FBCFE8');g.save();g.translate(820,330+b);g.scale(1.5,1.5);sleepBunny(-25,150,.5);sleepLamb(40,180,.38);g.restore();zz(960,470+b,t,1.2);
   [[300,500],[1300,560],[200,250]].forEach(([x,y],i)=>{const a=.5+.5*Math.sin(ph(t,4)+i*2);g.save();g.globalAlpha=.4+.4*a;txt(i%2?'♪':'♫',x,y+Math.sin(ph(t,6)+i)*14,52,'#E0E7FF',null);g.restore()})}
-const BSMB={bsmb0:'🎶 Music Box: Brahms’ Lullaby',bsmb1:'🎶 Music Box: Twinkle Twinkle'};
+const BSMB={bsmb0:'🎶 Music Box: Firefly Forest Lullaby',bsmb1:'🎶 Music Box: Ocean Dreams Lullaby'};
 window.draw=function(t){g.setTransform(1,0,0,1,0,0);const m=window.LMODE;
   if(m==='bs0'){nursery(t);bsCorner();bsLabel('💤 Sleep, baby, sleep…')}
   else if(m==='bs1'){moonSea(t);bsCorner();bsLabel('🌙 Sweet dreams, little one')}
