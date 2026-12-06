@@ -369,3 +369,8 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Audio (`ay_compose_audio.py`): "Are You Sleeping" by The Green Orbs (YouTube Audio Library artist; sung, E major, ~63 bpm, 2:04) repeated back-to-back at its exact length (7 + 7 + 6 times) so karaoke stays in sync; between blocks two NEW original music-box tunes from `mb.py`: "Sleepy Sloth Lullaby" (3/4) and "Little Turtle Tide" (4/4). 6 s crossfades, -17 LUFS.
 - Lyric timing (Demucs vocal map + Whisper): verses at 16.7 / 49.8 / 83.0 / 99.6 s, 4.15 s per line, final "Ding, dang, dong" 116.2–121 s.
 - Scenes (`ay_song.js`, `ay_mb.js`): bear cub "Brother John" asleep while the village bell tower rings, raccoon in a hammock with wind chimes and drifting dandelion seeds, sloth in a moonlit jungle with glowing butterflies, baby turtle on an island with a turning lighthouse. Thumbnails `ay_thumb.js`.
+
+## Christmas Lullaby (1 hour)
+- Music: six **original** music-box tunes written for this video (`mb.py` names `xdeer`, `xtree`, `xsnow`, `xglobe`, `xginger`, `xsleigh`), with soft sleigh bells and glockenspiel. No carol melodies, to avoid Content ID composition claims.
+- Scenes (`xl_extra.js`, 12 s seamless loops; sleigh scene 36 s): reindeer by a log cabin, teddy under the Christmas tree, polar cub under northern lights, snow globe village, gingerbread cottage, sleigh across the moon.
+- Build: `bash build_xl.sh` (in a folder with hr.html), render loops with `xlrender.js`, `python xl_compose_audio.py`, `bash xl_compose.sh`.

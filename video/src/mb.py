@@ -1,4 +1,4 @@
-# Original music-box lullaby arrangements (public-domain tunes + two original tunes), fully synthesized.
+# Original music-box lullaby arrangements (public-domain tunes + original tunes), fully synthesized.
 import numpy as np,soundfile as sf,sys
 sr=44100;rng=np.random.default_rng(1)
 def mf(m):return 440*2**((m-69)/12)
@@ -32,7 +32,12 @@ def harmonize(mel,beats_per_bar,key,pick=0):
       if best is None or sc>best[0]:best=(sc,root)
     out.append(best[1])
   return out
-def piece(mel,bpb,key,beat,total,pick=0,canon=None,name=''):
+def sbell(d=.5):
+  t=tt(d);x=sum(np.sin(2*np.pi*f*t+rng.random()*6) for f in (5200,6100,7300,8350,9400));n=rng.standard_normal(len(t))
+  n=np.convolve(n,[1,-1],'same')*.3;return (x/5+n)*np.exp(-t*14)*np.minimum(1,t/.002)
+def glock(m,d=2.):
+  t=tt(d);f=mf(m);return (np.sin(2*np.pi*f*t)+.25*np.sin(2*np.pi*2.76*f*t)*np.exp(-t*8))*np.exp(-t*2.2)*np.minimum(1,t/.002)
+def piece(mel,bpb,key,beat,total,pick=0,canon=None,name='',xmas=0):
   L=np.zeros(int((total+6)*sr));R=np.zeros_like(L)
   def add(sig,t0,pan,g):
     i=int(t0*sr)
@@ -59,6 +64,13 @@ def piece(mel,bpb,key,beat,total,pick=0,canon=None,name=''):
       if var!=0:add(bass(36+(root%12),hu*beat*.95),tb,0,.18)
       if var==1 and bpb==3:
         for k in (1,2):add(mbox(60+((key+pcs[k])%12),1.2),tb+k*beat,.25,.08)
+    if xmas:
+      nb=int(round(theme/bpb))
+      for b in range(nb):
+        tb=t0-pick*beat+b*bpb*beat
+        if var in (1,3) or xmas==2:
+          for k in ((0,2) if bpb==4 else (0,)):add(sbell(),tb+k*beat,.5 if b%2 else -.5,.035 if xmas==2 else .025)
+      add(glock(key+24+7,2.5),t0,.2,.06);add(glock(key+24+12,3.),t0+bpb*beat,-.2,.05)
     t0+=tlen+ (beat if pick else 0)*0;rep+=1
   end=t0;mix=np.stack([L,R],1)[:int((end+3)*sr)]
   # gentle reverb (multi-tap)
@@ -91,5 +103,30 @@ SL=[(60,2),(64,1),(67,3),(65,2),(64,1),(62,3),(64,2),(65,1),(67,2),(69,1),(67,3)
 TI=[(64,1),(62,1),(60,1),(62,1),(64,2),(67,2),(65,1),(64,1),(62,1),(64,1),(60,4),(64,1),(65,1),(67,1),(69,1),(67,2),(64,2),(65,1),(64,1),(62,1),(59,1),(62,4),
     (64,1),(62,1),(60,1),(62,1),(64,2),(69,2),(67,1),(65,1),(64,1),(62,1),(64,4),(65,1),(64,1),(62,1),(60,1),(62,2),(67,2),(64,1),(62,1),(62,1),(59,1),(60,4)]
 P={'sloth':(SL,3,60,.7,0,None),'tide':(TI,4,60,.82,0,None),'firefly':(FF,3,60,.68,0,None),'ocean':(OD,4,60,.84,0,None),'cloud':(LC,3,60,.72,0,None),'boat':(SB,4,60,.82,0,None),'twinkle':(TW,4,60,.85,0,None),'brahms':(BR,3,60,.62,1,None),'jacques':(FJ,4,60,.8,0,8),'moon':(MO,3,65,.7,0,None),'dreams':(SD,4,67,.8,0,None)}
-name=sys.argv[1];total=float(sys.argv[2]);mel,bpb,key,beat,pick,can=P[name]
-mix=piece(mel,bpb,key,beat,total,pick,can,name);sf.write(f'mb_{name}.wav',mix,sr);print(name,round(len(mix)/sr,1))
+def tr(mel,k):return [(m+k,d) for m,d in mel]
+# ---- Christmas Lullaby (original tunes, written for Popcorn Productions) ----
+XA=[(72,2),(71,1),(69,2),(67,1),(64,3),(67,3),(65,2),(64,1),(62,2),(64,1),(65,3),(69,3),
+    (67,2),(69,1),(71,2),(72,1),(74,3),(71,3),(72,2),(67,1),(64,2),(62,1),(60,6)]
+XB=[(64,1),(67,1),(72,2),(71,1),(69,1),(67,2),(65,1),(67,1),(69,1),(65,1),(64,4),
+    (62,1),(64,1),(65,2),(69,1),(67,1),(64,2),(62,1),(60,1),(62,1),(64,1),(62,4),
+    (64,1),(67,1),(72,2),(74,1),(72,1),(71,2),(69,1),(71,1),(72,1),(69,1),(67,4),
+    (65,1),(64,1),(62,2),(67,1),(65,1),(64,2),(62,1),(64,1),(62,1),(59,1),(60,4)]
+XC=[(67,3),(64,2),(65,1),(67,2),(69,1),(67,3),(72,3),(71,2),(69,1),(67,6),
+    (65,3),(62,2),(64,1),(65,2),(67,1),(65,3),(69,3),(67,2),(65,1),(64,6),
+    (67,3),(64,2),(65,1),(67,2),(72,1),(74,3),(72,2),(71,1),(69,2),(67,1),(65,3),(64,3),
+    (62,2),(64,1),(65,2),(62,1),(60,6)]
+XD=[(60,1),(64,1),(67,1),(72,1),(71,2),(67,2),(69,1),(67,1),(66,1),(67,1),(64,4),
+    (65,1),(69,1),(72,1),(74,1),(72,2),(69,2),(67,1),(65,1),(64,1),(65,1),(62,4),
+    (60,1),(64,1),(67,1),(72,1),(76,2),(74,2),(72,1),(71,1),(69,1),(71,1),(72,4),
+    (69,1),(67,1),(65,1),(64,1),(62,2),(67,2),(64,1),(62,1),(61,1),(62,1),(60,4)]
+XE=[(64,1),(65,1),(67,1),(72,2),(67,1),(69,2),(65,1),(67,3),(64,1),(62,1),(60,1),(62,3),(67,6),
+    (64,1),(65,1),(67,1),(72,2),(74,1),(76,2),(72,1),(74,3),(71,1),(69,1),(67,1),(65,2),(62,1),(60,6)]
+XF=[(67,2),(72,1),(71,1),(69,2),(67,2),(65,1),(64,1),(65,1),(67,1),(64,4),
+    (62,2),(65,1),(64,1),(62,2),(69,2),(67,1),(65,1),(64,1),(62,1),(67,4),
+    (67,2),(72,1),(71,1),(69,2),(74,2),(72,1),(71,1),(69,1),(71,1),(72,4),
+    (69,2),(65,1),(67,1),(64,2),(62,2),(60,1),(62,1),(64,1),(62,1),(60,4)]
+P.update({'xsnow':(XA,3,60,.7,0,None,1),'xdeer':(tr(XB,2),4,62,.82,0,None,1),'xtree':(tr(XC,-7),3,65,.72,0,None,1),
+  'xglobe':(XD,4,60,.8,0,None,1),'xginger':(tr(XE,3),3,63,.68,0,None,1),'xsleigh':(tr(XF,-5),4,67,.84,0,None,2)})
+if __name__=='__main__':
+  name=sys.argv[1];total=float(sys.argv[2]);e=P[name];mel,bpb,key,beat,pick,can=e[:6];xm=e[6] if len(e)>6 else 0
+  mix=piece(mel,bpb,key,beat,total,pick,can,name,xm);  sf.write(f'mb_{name}.wav',mix,sr);print(name,round(len(mix)/sr,1))
