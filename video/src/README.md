@@ -374,3 +374,9 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Music: six **original** music-box tunes written for this video (`mb.py` names `xdeer`, `xtree`, `xsnow`, `xglobe`, `xginger`, `xsleigh`), with soft sleigh bells and glockenspiel. No carol melodies, to avoid Content ID composition claims.
 - Scenes (`xl_extra.js`, 12 s seamless loops; sleigh scene 36 s): reindeer by a log cabin, teddy under the Christmas tree, polar cub under northern lights, snow globe village, gingerbread cottage, sleigh across the moon.
 - Build: `bash build_xl.sh` (in a folder with hr.html), render loops with `xlrender.js`, `python xl_compose_audio.py`, `bash xl_compose.sh`.
+
+## Ninni Aa Gayi – Hindi Lullaby (1 hour)
+- Song blocks: "Nini Aa Gayi" by dkfilms (Pixabay ID 540557, Pixabay Content License), full 260.4 s track looped (3, 2, 2 times). The song repeats itself from 128.6 s, so the Hindi karaoke captions are the Short's `CAPS` plus the same list shifted by 128.6 s (`HNCAPS`).
+- Music-box blocks: three **original** lori tunes (`hn_mb.py`: `hchanda`, `hhaathi`, `htaare`) in Bhupali-style pentatonic with a bansuri-like flute, music box and soft tanpura drone.
+- Scenes (`hn_extra.js`): song scenes (cloth jhoola in a diya-lit courtyard; baby on a lotus leaf) render the full 260.4 s with every motion periodic in 260.4/20 s; music-box scenes (peacock on a palace jharokha, baby elephant under a banyan, parrots in a mango tree) are 12 s loops.
+- Build: `bash build_hn.sh`, render with `hnrender.js`, `python hn_compose_audio.py`, `bash hn_compose.sh`.
