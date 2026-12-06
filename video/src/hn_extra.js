@@ -12,7 +12,7 @@ const HNOFF=128.6,HNCAPS=HNC0.concat(HNC0.map(([a,b,s])=>[a+HNOFF,b+HNOFF,s]).fi
 function hnCaption(t){const c=HNCAPS.find(([a,b])=>t>=a&&t<b);if(!c)return;const [a,b,s]=c;const al=Math.min(clamp((t-a)/.35),clamp((b-t)/.35));
   g.save();g.globalAlpha=al;g.font='700 64px Baloo2, Fredoka';const w=g.measureText(s).width+120;g.translate(W/2,960);rr(-w/2,-58,w,116,58,'rgba(76,5,25,.72)');g.lineWidth=4;g.strokeStyle='#FBBF24';g.stroke();
   txt(s,0,4,64,'#FFF7ED',null,'center',700);g.restore()}
-function hnCorner(){g.save();g.globalAlpha=.9;popcornLogo(100,100,.2,0);txt('निन्नी आ गई · 1 Hour Lori 🌙',1610,64,34,'#FFF7ED',null);g.restore()}
+function hnCorner(){g.save();g.globalAlpha=.9;popcornLogo(100,100,.2,0);txt('हिंदी लोरी · 1 Hour 🌙',1650,64,34,'#FFF7ED',null);g.restore()}
 // mehndi-style arch label for the music-box sections
 function hnLabel(s){g.save();g.font='700 40px Baloo2, Fredoka';const w=g.measureText(s).width+120;g.translate(W/2,1006);
   g.fillStyle='rgba(124,45,18,.9)';g.beginPath();g.moveTo(-w/2,36);g.lineTo(-w/2,-14);g.quadraticCurveTo(-w/2,-38,-w/2+30,-38);g.lineTo(-30,-38);g.quadraticCurveTo(0,-62,30,-38);g.lineTo(w/2-30,-38);g.quadraticCurveTo(w/2,-38,w/2,-14);g.lineTo(w/2,36);g.closePath();g.fill();
@@ -109,18 +109,49 @@ function hnMango(t){const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,'
   ell(1210,700,110,130,'#3B2412');ell(1210,700,90,110,'#24160B');parrot(1170,720,.9,'#22C55E',t,1);parrot(1255,725,.85,'#4ADE80',t,-1);zz(1340,560,t,.9);
   g.fillStyle='#1E1B4B';g.beginPath();g.moveTo(0,H);g.lineTo(0,960);for(let x=0;x<=W;x+=40)g.lineTo(x,950+Math.sin(x/170)*20);g.lineTo(W,H);g.fill();
   for(let i=0;i<8;i++){const x=80+i*120;rr(x-3,900,6,80,2,'#1E1B4B');ell(x,895,18,12,'#1E1B4B')}}
-const HNMB={hnmb0:['♪ चंदा मामा लोरी · Chanda Mama Lori',hnPalace],hnmb1:['♪ नन्हा हाथी लोरी · Little Elephant Lori',hnBanyan],hnmb2:['♪ तारों की लोरी · Lori of the Stars',hnMango]};
+// MB D: river ghats at night, bunny asleep in a little boat, paper boats with diyas
+function hnRiver(t){const sk=g.createLinearGradient(0,0,0,600);sk.addColorStop(0,'#0F0A2E');sk.addColorStop(1,'#3B2A6B');g.fillStyle=sk;g.fillRect(0,0,W,600);stars(t,120,701,520);chandaMama(1500,190,90);
+  // ghats + temples on the far bank
+  g.fillStyle='#24184A';for(let k=0;k<6;k++)rr(0,470+k*22,1100-k*60,22,0,k%2?'#2A1C55':'#241848');
+  [[180,150],[420,110],[700,170],[950,120]].forEach(([x,w],i)=>{g.fillStyle='#1B1238';rr(x-w/2,330,w,140,0,'#1B1238');g.beginPath();g.moveTo(x-w/2,330);g.quadraticCurveTo(x,330-w*1.3,x+w/2,330);g.fill();rr(x-3,330-w*1.3-30,6,40,2,'#1B1238');
+    if(i%2==0){g.globalAlpha=.7+.3*Math.sin(ph(t,4)+i);glow(x,420,60,'rgba(253,186,116,.5)');rr(x-14,400,28,40,10,'#FCD34D');g.globalAlpha=1}});
+  const wt=g.createLinearGradient(0,600,0,H);wt.addColorStop(0,'#2A2160');wt.addColorStop(1,'#0B0A2A');g.fillStyle=wt;g.fillRect(0,600,W,480);
+  g.save();g.translate(1500,680);g.scale(1,.3);glow(0,0,260,'rgba(255,243,196,.35)');g.restore();
+  for(let r=0;r<7;r++)for(let i=0;i<10;i++){const x=(i*220+r*110+(t/LP)*220)%(W+220)-110;g.strokeStyle=`rgba(196,181,253,${.2-r*.025})`;g.lineWidth=2.5;g.beginPath();g.moveTo(x-40,640+r*60);g.quadraticCurveTo(x,632+r*60,x+40,640+r*60);g.stroke()}
+  for(let i=0;i<7;i++){const p=((t/LP)+i/7)%1,x=-120+p*(W+240),y=(i%2?690:1000)+Math.sin(ph(t,3)+i)*5;g.save();g.translate(x,y);const sc=i%2?.6:.9;g.scale(sc,sc);g.fillStyle='#F8FAFC';g.beginPath();g.moveTo(-50,0);g.lineTo(50,0);g.lineTo(30,22);g.lineTo(-30,22);g.fill();g.fillStyle='#E2E8F0';g.beginPath();g.moveTo(-20,0);g.lineTo(0,-34);g.lineTo(20,0);g.fill();diya(0,-30,.5,Math.sin(ph(t,1)+i)*.5+.5);g.restore()}
+  // little wooden boat with sleeping bunny
+  const by=Math.sin(ph(t,6))*6,rk=Math.sin(ph(t,6))*.03;g.save();g.translate(900,850+by);g.rotate(rk);g.fillStyle='#92400E';g.beginPath();g.moveTo(-280,-30);g.quadraticCurveTo(0,90,280,-30);g.lineTo(240,-40);g.lineTo(-240,-40);g.fill();rr(-250,-50,500,18,9,'#B45309');
+  rr(-120,-90,240,50,25,'#FBCFE8');sleepBunny(0,-90,.8);rr(150,-200,8,160,3,'#78350F');glow(154,-210,90,'rgba(253,186,116,.5)');rr(136,-236,36,46,10,'#F59E0B');g.restore();zz(1010,640,t,1)}
+// MB E: rooftop (chhat) under the stars, baby & cloth doll asleep on a charpai, kite on the railing
+function hnRooftop(t){const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#0A1033');sk.addColorStop(1,'#2D2A6E');g.fillStyle=sk;g.fillRect(0,0,W,H);stars(t,170,801,700);chandaMama(330,200,85);
+  // neighbouring rooftops
+  [[1100,520,260],[1380,470,220],[1640,540,300]].forEach(([x,y,w],i)=>{rr(x,y,w,400,0,i%2?'#1E1B4B':'#232058');for(let r=0;r<2;r++)for(let c=0;c<2;c++){if(rnd(i*5+r*2+c+90)<.4)continue;g.globalAlpha=.7+.3*Math.sin(ph(t,6)+i+r);rr(x+40+c*(w-110),y+50+r*90,34,44,6,'#FCD34D');g.globalAlpha=1}});
+  // string lights
+  g.strokeStyle='#4B5563';g.lineWidth=3;g.beginPath();g.moveTo(0,420);g.quadraticCurveTo(500,520,1000,420);g.stroke();lights(Array.from({length:16},(_,k)=>{const u=(k+.5)/16;return [u*1000,420+Math.sin(u*Math.PI)*76]}),t,8);
+  // roof floor + parapet
+  g.fillStyle='#B08968';g.fillRect(0,720,W,360);g.fillStyle='#9C7A5B';for(let x=0;x<W;x+=120)g.fillRect(x,720,4,360);rr(0,660,1000,70,0,'#C9A27E');for(let k=0;k<10;k++)rr(20+k*100,600,60,60,6,'#C9A27E');
+  // kite tied to the railing
+  const ks=Math.sin(ph(t,6))*.08;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.beginPath();g.moveTo(940,620);g.quadraticCurveTo(1000,400,820,230);g.stroke();g.save();g.translate(820,230);g.rotate(ks);g.fillStyle='#F43F5E';g.beginPath();g.moveTo(0,-60);g.lineTo(45,0);g.lineTo(0,60);g.lineTo(-45,0);g.fill();g.fillStyle='#FDE047';g.beginPath();g.moveTo(0,-60);g.lineTo(45,0);g.lineTo(0,0);g.fill();g.strokeStyle='#F43F5E';g.lineWidth=3;g.beginPath();g.moveTo(0,60);g.quadraticCurveTo(20,90,-5,120);g.stroke();g.restore();
+  // matka
+  ell(1700,880,70,64,'#C2410C');rr(1660,800,80,30,10,'#9A3412');ell(1680,860,20,10,'rgba(255,255,255,.2)');
+  // charpai with baby + doll
+  g.save();g.translate(1000,880);rr(-330,0,660,40,8,'#92400E');[-310,290].forEach(x=>rr(x,30,26,120,6,'#78350F'));g.strokeStyle='#FDE68A';g.lineWidth=3;for(let k=-300;k<300;k+=24){g.beginPath();g.moveTo(k,2);g.lineTo(k+24,38);g.stroke()}
+  rr(-300,-40,600,50,20,'#A78BFA');rr(-60,-50,340,60,26,'#F9A8D4');for(let k=0;k<6;k++)ell(-30+k*55,-20,9,9,'#FDE047');hnBaby(-150,-70,.85,t);
+  // rag doll
+  g.save();g.translate(-20,-70);ell(0,0,28,26,'#FCD9A8');g.fillStyle='#1F2937';ell(-26,10,8,24,'#1F2937');ell(26,10,8,24,'#1F2937');ell(0,-16,30,14,'#1F2937');closedEye(-10,2,5,'#1F2937');closedEye(10,2,5,'#1F2937');ell(0,16,5,3,'#E11D48');rr(-24,24,48,50,14,'#F97316');g.restore();
+  g.restore();zz(860,700,t,1)}
+const HNMB={hnmb0:['♪ चंदा मामा लोरी · Chanda Mama Lori',hnPalace],hnmb1:['♪ नन्हा हाथी लोरी · Little Elephant Lori',hnBanyan],hnmb2:['♪ तारों की लोरी · Lori of the Stars',hnMango],hnmb3:['♪ नदिया की लोरी · River Lori',hnRiver],hnmb4:['♪ गुड़िया की लोरी · Little Doll Lori',hnRooftop]};
 window.draw=function(t){g.setTransform(1,0,0,1,0,0);const m=window.LMODE;
   if(m==='hn0'){hnJhoola(t);hnCorner();hnCaption(t)}
   else if(m==='hn1'){hnLotus(t);hnCorner();hnCaption(t)}
   else if(HNMB[m]){HNMB[m][1](t);hnCorner();hnLabel(HNMB[m][0])}
   else if(m==='hnintro'||m==='hnoutro'){(m==='hnintro'?hnJhoola:hnMango)(m==='hnintro'?3+t:t);g.fillStyle='rgba(30,10,40,.55)';g.fillRect(0,0,W,H);const p=m==='hnintro'?backOut(clamp(t/1.0)):1;g.save();g.translate(W/2,H/2);g.scale(p,p);g.translate(-W/2,-H/2);popcornLogo(W/2,170,.4,0);
-    if(m==='hnintro'){title3d('निन्नी आ गई',W/2,420,170,'#FDE68A','#F59E0B',26,'#7C2D12');title3d('1 HOUR LORI',W/2,610,120,'#FBCFE8','#DB2777',22,'#500724');txt('Hindi lullaby for babies to sleep 🌙💤',W/2,770,54,'#fff',null)}
+    if(m==='hnintro'){title3d('हिंदी लोरी',W/2,420,180,'#FDE68A','#F59E0B',26,'#7C2D12');title3d('1 HOUR LORI',W/2,610,120,'#FBCFE8','#DB2777',22,'#500724');txt('Hindi lullabies for babies to sleep 🌙💤',W/2,770,54,'#fff',null)}
     else{title3d('शुभ रात्रि!',W/2,400,150,'#FDE68A','#F59E0B',26,'#7C2D12');title3d('GOOD NIGHT',W/2,560,110,'#FBCFE8','#DB2777',22,'#500724');const sp=backOut(clamp((t-.6)/.8));g.save();g.translate(W/2,750);g.scale(sp,sp);rr(-300,-70,600,140,70,'#E11D48');g.lineWidth=7;g.strokeStyle='#fff';g.stroke();txt('▶  SUBSCRIBE',0,2,66,'#fff',null);g.restore();txt('A Popcorn Productions video',W/2,910,48,'#FDE68A',null)}
     g.restore()}
   else if(m==='hnthumbA'||m==='hnthumbB')hnThumb(m)};
 function hnThumb(m){if(m==='hnthumbA'){g.save();g.translate(W/2,H/2);g.scale(1.15,1.15);g.translate(-W/2+120,-H/2+60);hnJhoola(1.5);g.restore();const sh=g.createLinearGradient(0,0,0,500);sh.addColorStop(0,'rgba(20,5,30,.85)');sh.addColorStop(1,'rgba(20,5,30,0)');g.fillStyle=sh;g.fillRect(0,0,W,500);
-    popcornLogo(150,130,.28,0);title3d('निन्नी आ गई',W/2+40,170,170,'#FDE68A','#F59E0B',26,'#7C2D12');g.save();g.translate(1640,900);g.rotate(-.08);rr(-220,-70,440,140,70,'#DB2777');g.lineWidth=6;g.strokeStyle='#fff';g.stroke();txt('1 HOUR 💤',0,4,80,'#fff',null);g.restore();
-    g.save();g.translate(300,900);g.rotate(.06);rr(-240,-56,480,112,56,'#FDE047');txt('Hindi Lori 🌙',0,4,64,'#7C2D12',null);g.restore()}
+    popcornLogo(150,130,.28,0);title3d('हिंदी लोरी',W/2+40,170,180,'#FDE68A','#F59E0B',26,'#7C2D12');g.save();g.translate(1640,900);g.rotate(-.08);rr(-220,-70,440,140,70,'#DB2777');g.lineWidth=6;g.strokeStyle='#fff';g.stroke();txt('1 HOUR 💤',0,4,80,'#fff',null);g.restore();
+    g.save();g.translate(300,900);g.rotate(.06);rr(-240,-56,480,112,56,'#FDE047');txt('Baby Sleep 🌙',0,4,64,'#7C2D12',null);g.restore()}
   else{hnLotus(4);const sh=g.createLinearGradient(1920,0,900,0);sh.addColorStop(0,'rgba(5,10,40,.85)');sh.addColorStop(1,'rgba(5,10,40,0)');g.fillStyle=sh;g.fillRect(900,0,1020,H);
     popcornLogo(150,130,.28,0);title3d('हिंदी लोरी',1430,330,150,'#FDE68A','#F59E0B',24,'#7C2D12');title3d('BABY SLEEP',1430,500,100,'#BFDBFE','#3B82F6',20,'#172554');g.save();g.translate(1430,660);rr(-200,-56,400,112,56,'#DB2777');g.lineWidth=6;g.strokeStyle='#fff';g.stroke();txt('1 HOUR 💤',0,4,64,'#fff',null);g.restore()}}

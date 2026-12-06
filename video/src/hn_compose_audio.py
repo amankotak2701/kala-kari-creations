@@ -1,4 +1,4 @@
-# Hindi Lullaby 1 hour: Ninni Aa Gayi (dkfilms, Pixabay) looped + three original lori tunes (hn_mb.py)
+# Hindi Lori 1 hour: Ninni Aa Gayi (dkfilms, Pixabay) twice + five original lori tunes (hn_mb.py)
 import numpy as np,soundfile as sf,subprocess,re
 sr=44100;HND=260.4
 def load(p):
@@ -13,7 +13,7 @@ song=load('hn/src.wav')[:int(round(HND*sr))];song=norm(song,-17)
 n=int(.02*sr);song[:n]*=np.linspace(0,1,n)[:,None];song[-n:]*=np.linspace(1,0,n)[:,None]
 blk=lambda k:np.concatenate([song]*k)
 mb=lambda nm:norm(load(f'hn/mb_{nm}.wav'))
-secs=[('hn0',blk(3)),('hnmb0',mb('hchanda')),('hn1',blk(2)),('hnmb1',mb('hhaathi')),('hn0',blk(2)),('hnmb2',mb('htaare'))]
+secs=[('hn0',blk(1)),('hnmb0',mb('hchanda')),('hnmb3',mb('hnadiya')),('hn1',blk(1)),('hnmb1',mb('hhaathi')),('hnmb4',mb('hgudiya')),('hnmb2',mb('htaare'))]
 X=6.0;starts=[];out=None
 for m,a in secs:
   if out is None:out=a;starts.append(0.0)

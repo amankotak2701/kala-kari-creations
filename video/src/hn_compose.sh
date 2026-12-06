@@ -14,5 +14,5 @@ for ((k=0;k<${#modes[@]};k++)); do m=${modes[$k]}; a=${cuts[$k]}; b=${cuts[$((k+
   ffmpeg -v error -y -stream_loop -1 -i $src -vf "trim=start=$off:duration=$d,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.8,fade=t=out:st=$fo:d=0.8" -t $d -crf 29 $ENC $O/v$(printf %02d $k).mp4
   echo "file 'v$(printf %02d $k).mp4'" >> $O/list.txt; done
 ffmpeg -v error -y -f concat -safe 0 -i $O/list.txt -c copy $O/video_only.mp4
-ffmpeg -v error -y -i $O/video_only.mp4 -i ../hn/full.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart ninni-aa-gayi-hindi-lullaby-1-hour.mp4
-ffprobe -v error -show_entries format=duration,size -of csv=p=0 ninni-aa-gayi-hindi-lullaby-1-hour.mp4
+ffmpeg -v error -y -i $O/video_only.mp4 -i ../hn/full.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart hindi-lori-1-hour.mp4
+ffprobe -v error -show_entries format=duration,size -of csv=p=0 hindi-lori-1-hour.mp4
