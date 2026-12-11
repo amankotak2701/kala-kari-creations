@@ -3,6 +3,7 @@
 {%- comment -%}
   Photo tiles linking to collections (used for "Shop by style" and "Shop by occasion").
   Desktop shows 3 tiles per row when there are 3, 5 or 6 tiles, otherwise 4. Phones show 2.
+  With 7 tiles the last one is shown double-width, so both rows end evenly.
   Each tile has an optional image focus (CSS object-position, default "top"), useful for tall photos.
 {%- endcomment -%}
 {%- liquid
@@ -27,7 +28,7 @@
           assign tile_alt = block.settings.image.alt | default: label
           assign focal = block.settings.focal | default: 'top' | prepend: 'object-position: '
         -%}
-        <a class="kk-styles__tile kk-rv" data-kk-delay="{{ forloop.index0 | times: 110 }}" href="{{ link }}" {{ block.shopify_attributes }}>
+        <a class="kk-styles__tile{% if section.blocks.size == 7 and forloop.last %} kk-styles__tile--wide{% endif %} kk-rv" data-kk-delay="{{ forloop.index0 | times: 110 }}" href="{{ link }}" {{ block.shopify_attributes }}>
           <span class="kk-styles__img">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(max-width: 800px) 50vw, 33vw', widths: '360, 540, 700', alt: tile_alt, style: focal }}
@@ -59,6 +60,7 @@
   .kk-styles { background: var(--kk-ivory-d); padding: 100px 0; }
   .kk-styles__grid { display: grid; grid-template-columns: repeat(var(--kk-cols, 4), 1fr); gap: 22px; margin-top: 56px; }
   .kk-styles__tile { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; background: var(--kk-ink); }
+  .kk-styles__tile--wide { grid-column: span 2; aspect-ratio: auto; }
   .kk-styles__img img, .kk-styles__img svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s ease, opacity .4s; }
   .kk-styles__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,18,15,0) 45%, rgba(26,18,15,.78) 100%); transition: background .4s; }
   .kk-styles__tile:hover img { transform: scale(1.06); }
@@ -75,6 +77,7 @@
     .kk-styles { padding: 70px 0; }
     .kk-styles__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
     .kk-styles__name { font-size: 22px; }
+    .kk-styles__tile--wide { aspect-ratio: 3 / 2; }
     .kk-styles__label { padding: 14px; }
     .kk-styles__prices-label { width: 100%; margin: 0 0 4px; }
   }

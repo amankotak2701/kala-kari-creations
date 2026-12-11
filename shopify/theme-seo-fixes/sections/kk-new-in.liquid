@@ -6,6 +6,9 @@
   photos with a slow zoom and a crossfade from the first photo to the second.
   Products are picked from the block's collection (default: new-arrivals), optionally limited
   to a comma-separated list of product types.
+  Speed: only the first piece of each reel loads with the page (lazily, as it scrolls near);
+  every later piece keeps its image in data-src / data-srcset (and its video poster in
+  data-poster) until the reel is about to show it. See hydrate() in the script.
 {%- endcomment -%}
 {%- liquid
   assign fallback = collections['new-arrivals']
@@ -26,7 +29,7 @@
 
   {%- if section.blocks.size > 0 -%}
     <div class="kk-wrap">
-      <div class="kk-ni__reels">
+      <div class="kk-ni__reels" style="--kk-reels: {{ section.blocks.size }};">
         {%- for block in section.blocks -%}
           {%- liquid
             assign source = block.settings.collection | default: fallback
@@ -68,21 +71,30 @@
                       endif
                     endfor
                   endif
+                  assign poster_attr = 'poster'
+                  if shown > 1
+                    assign poster_attr = 'data-poster'
+                  endif
                 -%}
                 <a class="kk-ni__frame{% if shown == 1 %} is-active{% endif %}" href="{{ product.url }}" data-frame aria-hidden="{% if shown == 1 %}false{% else %}true{% endif %}"{% if shown > 1 %} tabindex="-1"{% endif %}>
                   {%- if vsrc != blank -%}
-                    <video class="kk-ni__video" data-src="{{ vsrc }}" poster="{{ vid.preview_image | image_url: width: 720 }}" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+                    <video class="kk-ni__video" data-src="{{ vsrc }}" {{ poster_attr }}="{{ vid.preview_image | image_url: width: 720 }}" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
                   {%- else -%}
-                    {%- assign load = 'lazy' -%}
-                    {%- if shown == 1 -%}{%- assign load = 'eager' -%}{%- endif -%}
-                    {%- if imgs.size > 0 -%}
-                      {{ imgs[0] | image_url: width: 900 | image_tag: loading: load, sizes: '(max-width: 800px) 80vw, 33vw', widths: '450, 650, 900', alt: product.title, class: 'kk-ni__img kk-ni__img--a' }}
-                      {%- if imgs.size > 1 -%}
-                        {%- assign alt_b = product.title | append: ' - alternate view' -%}
-                        {{ imgs[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 800px) 80vw, 33vw', widths: '450, 650, 900', alt: alt_b, class: 'kk-ni__img kk-ni__img--b' }}
+                    {%- capture frame_imgs -%}
+                      {%- if imgs.size > 0 -%}
+                        {{ imgs[0] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 800px) 80vw, 33vw', widths: '450, 650, 900', alt: product.title, class: 'kk-ni__img kk-ni__img--a' }}
+                        {%- if imgs.size > 1 -%}
+                          {%- assign alt_b = product.title | append: ' - alternate view' -%}
+                          {{ imgs[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 800px) 80vw, 33vw', widths: '450, 650, 900', alt: alt_b, class: 'kk-ni__img kk-ni__img--b' }}
+                        {%- endif -%}
                       {%- endif -%}
-                    {%- else -%}
+                    {%- endcapture -%}
+                    {%- if imgs.size == 0 -%}
                       {{ 'product-1' | placeholder_svg_tag: 'kk-ni__img' }}
+                    {%- elsif shown == 1 -%}
+                      {{ frame_imgs }}
+                    {%- else -%}
+                      {{ frame_imgs | replace: ' srcset="', ' data-srcset="' | replace: ' src="', ' data-src="' }}
                     {%- endif -%}
                   {%- endif -%}
                   <span class="kk-ni__cap">
@@ -150,6 +162,14 @@
     var frameMs = parseInt(root.dataset.frameMs, 10) || 4500;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Give a frame its real image / video poster (held in data-* attributes until needed).
+    function hydrate(frame) {
+      if (!frame) return;
+      frame.querySelectorAll('img[data-srcset]').forEach(function (img) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); });
+      frame.querySelectorAll('img[data-src]').forEach(function (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+      frame.querySelectorAll('video[data-poster]').forEach(function (v) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
+    }
+
     root.querySelectorAll('[data-reel]').forEach(function (reel, r) {
       var frames = reel.querySelectorAll('[data-frame]');
       if (!frames.length) return;
@@ -203,6 +223,9 @@
         frames[i].setAttribute('aria-hidden', 'true');
         frames[i].tabIndex = -1;
         n = (n + frames.length) % frames.length;
+        // Load this piece now and the one after it, so the next crossfade never shows an empty frame.
+        hydrate(frames[n]);
+        hydrate(frames[(n + 1) % frames.length]);
         bars.forEach(function (b, k) { fill(k, k < n ? 100 : 0, 0); });
         i = n; left = frameMs;
         // Restart the zoom/crossfade animations from the beginning.
@@ -238,10 +261,10 @@
         new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             inView = e.isIntersecting;
-            if (inView) run(); else stop();
+            if (inView) { hydrate(frames[(i + 1) % frames.length]); run(); } else stop();
           });
         }, { threshold: 0.35 }).observe(reel);
-      } else { inView = true; run(); }
+      } else { inView = true; hydrate(frames[1]); run(); }
 
       document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else run(); });
       document.addEventListener('shopify:block:select', function (e) {
@@ -268,7 +291,7 @@
   .kk-ni { background: var(--kk-ivory); padding: 100px 0; }
   .kk .kk-ni__title em { color: var(--kk-maroon); }
   .kk-ni__text { max-width: 620px; margin: 18px auto 0; font-size: 16px; color: var(--kk-ink-soft); }
-  .kk-ni__reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 54px; }
+  .kk-ni__reels { display: grid; grid-template-columns: repeat(var(--kk-reels, 3), minmax(0, 1fr)); gap: 26px; margin-top: 54px; }
   .kk-ni__reel { position: relative; aspect-ratio: 9 / 14; overflow: hidden; background: var(--kk-ink); border: 1px solid var(--kk-gold); outline: 8px solid var(--kk-ivory-d); outline-offset: -9px; }
   .kk-ni__frame { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; color: var(--kk-ivory); }
   .kk-ni__frame.is-active { opacity: 1; visibility: visible; transition: opacity .8s ease; z-index: 1; }
@@ -352,7 +375,7 @@
       ]
     }
   ],
-  "max_blocks": 3,
+  "max_blocks": 4,
   "presets": [{ "name": "Kala Kari new arrivals", "blocks": [{ "type": "reel" }, { "type": "reel" }, { "type": "reel" }] }]
 }
 {% endschema %}
