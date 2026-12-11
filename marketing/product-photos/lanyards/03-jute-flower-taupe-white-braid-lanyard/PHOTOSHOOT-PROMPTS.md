@@ -23,8 +23,12 @@ How to use in Gemini:
 > - Each strand is a bundle of many fine, softly twisted threads (like embroidery floss), slightly fuzzy and
 >   handmade, with the loops varying very slightly.
 >
-> **2. Shape:** a single long closed loop, long enough to wear crossbody from one shoulder to the opposite hip. At the
-> bottom the braid turns in one smooth, continuous U-curve, with no join or knot.
+> **2. Length and shape (important):** this is a LONG lanyard. Laid flat, the loop measures about 55–60 cm from the
+> top of the jute flower to the bottom of the U, about 9–10 times the width of the flower (about 115–120 cm of braid
+> in total). The two sides of the loop run close together and almost parallel for most of the length, then meet in
+> one smooth, continuous U-curve at the bottom, with no join or knot. Worn crossbody, the phone hangs low, at the
+> opposite hip or the top of the thigh. Worn around the neck, the phone hangs at the waist / belly button. Never show
+> it as a short wrist strap, a choker-length loop or a phone that sits high on the chest.
 >
 > **3. The jute flower (top):** the two ends of the braid meet at the top and are hidden behind a handmade fabric
 > flower, about 6 cm across.
@@ -67,10 +71,11 @@ How to use in Gemini:
    on a wooden table. The jute flower sits right at the bottom of the phone, and the taupe-and-white braid falls
    down from it in a soft loop. The clear tab is faintly visible through the case. Soft daylight.
 
-5. **Catalogue flat-lay, full product (4:5).** A top-down view of the whole lanyard laid in a long, narrow loop on a
-   plain warm off-white seamless background. The jute flower and tab are at the top and the smooth U-turn at the
-   bottom, all in frame. The white candy-stripe is visible along both sides. Even, shadowless light, true colour,
-   e-commerce clean.
+5. **Catalogue flat-lay, full product (vertical 4:5 or 9:16).** A top-down view of the whole lanyard laid straight
+   down the frame in a long, very narrow loop on a plain warm off-white seamless background. The jute flower and tab
+   are at the top and the smooth U-turn at the bottom. The loop is about 9–10 times as long as the flower is wide,
+   with the two sides close together and almost parallel, filling the frame from top to bottom. The white
+   candy-stripe is visible along both sides. Even, shadowless light, true colour, e-commerce clean.
 
 6. **Rustic styled flat-lay (1:1).** A top-down view of the lanyard coiled loosely on natural jute sacking, with the
    flower at the centre. Styled with dried wheat stalks, cotton bolls, a small wooden comb and a kraft-paper gift
@@ -80,35 +85,44 @@ How to use in Gemini:
    between her fingers, with the braid draping down. This shows the flower's size and texture. Plain warm-beige
    background. Soft daylight.
 
-8. **Hanging, full length (4:5).** The lanyard hangs from a single wooden peg on a cream lime-plaster wall, the jute
-   flower at the top and a phone in a clear case attached, the braid falling in a long loop. A dried pampas stem
-   beside it. Gentle side light, soft shadow on the wall.
+8. **Hanging, full length (9:16).** The lanyard hangs from a single wooden peg on a cream lime-plaster wall, with the
+   phone in a clear case and the jute flower at the top. The braid falls in a long, narrow loop about 55–60 cm long,
+   about 3.5 phone-lengths, reaching far down the wall. A tall dried pampas stem beside it for scale. Gentle side
+   light, soft shadow on the wall.
 
 ## Lifestyle shots (the lanyard stays the hero)
 
-9. **Crossbody, close crop (4:5).** A waist-up shot of a young Indian woman in an ivory handloom cotton kurta with
-   a natural texture. The taupe-and-white braided lanyard runs crossbody from her left shoulder to her right hip, and
-   her phone in a clear case rests at her hip with the jute flower showing at its base. Frame from the chin to the
-   hip so the braid and flower fill the image. Warm, earthy daylight.
+9. **Crossbody, three-quarter (4:5).** A shot from the chin to mid-thigh of a young Indian woman in an ivory
+   handloom cotton kurta with a natural texture. The taupe-and-white braided lanyard runs crossbody from her left
+   shoulder down to her right side, long enough that her phone in a clear case hangs low at the top of her right
+   thigh, with the jute flower at its base. The long diagonal braid and the flower fill the image. Warm, earthy
+   daylight.
 
 10. **Phone in hand, flower visible (4:5).** A close-up of the model holding her phone (in a clear case) at chest
     height. The jute flower sits at the bottom of the phone, and the braid rises over her shoulder. Background: a
     softly blurred sunlit courtyard with clay pots. The flower's weave and rosette are sharp.
 
-11. **Farm-to-café walk (4:5).** A three-quarter-length shot of the model walking past a rustic café with cane
-    chairs and plants, in a beige linen co-ord set, with the lanyard crossbody and the phone at her hip. Focus is
-    locked on the braid and the jute flower. Golden-hour light.
+11. **Worn long around the neck (4:5).** A three-quarter-length shot of the model walking past a rustic café with
+    cane chairs and plants, in a beige linen co-ord set. She wears the lanyard around her neck like a long necklace,
+    so the two braid lengths fall straight down her front and the phone with the jute flower hangs at her waist. Focus
+    is locked on the braid and the flower. Golden-hour light.
 
-12. **Reel / story cover (9:16).** A vertical close crop from the shoulder to the hip of the model in a white cotton
-    shirt, with the taupe-and-white braided lanyard crossbody and the phone at her hip, the jute flower clearly at its
-    base, against a warm sand-coloured plaster wall. Keep the top third clean for text. Soft, warm light.
+12. **Reel / story cover (9:16).** A vertical crop from the shoulder to mid-thigh of the model in a white cotton
+    shirt and jeans. The taupe-and-white braided lanyard runs crossbody in a long diagonal, with the phone hanging low
+    at the top of her thigh and the jute flower clearly at its base, against a warm sand-coloured plaster wall. Keep
+    the top third clean for text. Soft, warm light.
 
 **If Gemini changes the lanyard**, reply:
 *"Match the reference exactly: an 8–9 mm 3-strand braid with two taupe / mocha-beige strands carrying a faint
-gold-copper shimmer and one matte white strand, so white diagonal dashes show on alternating sides. A single closed
-loop. At the top, a 6 cm flower with five puffy natural tan jute burlap petals (coarse open weave, stray fibres), a
+gold-copper shimmer and one matte white strand, so white diagonal dashes show on alternating sides. A LONG single
+closed loop, about 55–60 cm laid flat (9–10 times the flower's width), so crossbody the phone hangs at the hip or
+upper thigh. At the top, a 6 cm flower with five puffy natural tan jute burlap petals (coarse open weave, stray fibres), a
 small spiral oatmeal linen-jute rosette in the centre and jute twine wrapped at the base, then a small silver split
 ring and a square clear frosted phone tab. No beads, leaves, lace, ribbon or extra colours."*
+
+**If the lanyard comes out too short**, reply:
+*"Make the lanyard much longer: the loop is about 55–60 cm, 9–10 times the flower's width. Crossbody, the phone
+hangs at the opposite hip or upper thigh; around the neck, it hangs at the waist."*
 
 **If the textures look smooth or fake**, reply:
 *"Make it a true macro: show the jute's coarse open weave and loose fibres, the rosette's spiral yarn, and the
