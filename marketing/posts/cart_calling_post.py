@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""4:5 "Cart is calling" post for the Wine Lucknowi Chikankari Short Kurti, in the style of the reference ad: a deep
+"""4:5 "Cart is calling" post for a Lucknowi chikankari kurti (the Maroon Long Kurti with a diya, or the Wine Short
+Kurti with a coffee cup), in the style of the reference ad: a deep
 red wall, an ornate carved black mirror frame with the model inside it, her hand (with her coffee cup) breaking out
 over the frame's bottom edge, staggered white italic lines on both sides, "CART IS calling" bottom left, and a
 two-tone offer badge "WELCOME OFFER | FLAT 10% off / IS LIVE" bottom right.
@@ -9,7 +10,7 @@ normals so it reads as carved wood. Inside the frame is the real product photo, 
 reference's warm ochre; her hands and cup (cut out with a BiRefNet mask) lean out in front of the frame.
 
 Usage:
-    python3 cart_calling_post.py <photo.jpg> <out.jpg> <birefnet-mask.png>
+    python3 cart_calling_post.py <photo.jpg> <out.jpg> <birefnet-mask.png> [wine|maroon]
 """
 import math
 import os
@@ -26,10 +27,20 @@ LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "bra
                     "kalakari-logo-stacked-gold-flat.png")
 # the frame's opening on the canvas, and the part of the photo shown in it (photo is 1664 x 2588)
 IX0, IY0, IX1, IY1 = 330, 230, 750, 790
-CROP = (350, 230, 1310, 1510)           # x0, y0, x1, y1 in the photo; its bottom edge is the frame's bottom rail
-# the hand and the cup in the photo: an outline drawn around them (the kurta behind is dropped by brightness)
-HAND = [(528, 1492), (600, 1460), (700, 1468), (722, 1520), (724, 1650), (640, 1664), (560, 1646), (526, 1560)]
-CUP_E = (696, 1472, 930, 1670)
+# per product: the part of the photo shown in the frame (its bottom edge is the frame's bottom rail), and the
+# outline of what breaks out over the rail (polygons and ellipses), with the rule that drops the kurta behind it
+PRESETS = {
+    "wine": dict(crop=(350, 230, 1310, 1510), keep="light",
+                 polys=[[(528, 1492), (600, 1460), (700, 1468), (722, 1520), (724, 1650), (640, 1664), (560, 1646),
+                         (526, 1560)],
+                        [(660, 1500), (700, 1490), (705, 1600), (662, 1590)]],
+                 ellipses=[(696, 1472, 930, 1670)]),
+    "maroon": dict(crop=(866, 0, 1395, 705), keep="not_red",
+                   polys=[[(990, 672), (1040, 652), (1092, 660), (1132, 670), (1146, 652), (1162, 670), (1226, 652),
+                           (1268, 668), (1272, 712), (1242, 744), (1180, 756), (1108, 756), (1056, 746), (1008, 734),
+                           (988, 702)]],
+                   ellipses=[]),
+}
 RAIL = 56                               # frame width
 
 
@@ -265,8 +276,10 @@ def typography(lay):
 
 def main():
     src, out = sys.argv[1:3]
-    global MASK
+    global MASK, CROP
     MASK = sys.argv[3]
+    P = PRESETS[sys.argv[4] if len(sys.argv) > 4 else "wine"]
+    CROP = P["crop"]
     photo = unmark(cv2.imread(src))
     canvas = wall()
     # the photo inside the frame, its café background toned towards warm ochre
@@ -283,6 +296,12 @@ def main():
     gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None] / 255
     toned = ochre * (0.55 + 0.6 * gray)
     toned = cv2.GaussianBlur(toned, (0, 0), 3)
+    if crop.shape[0] != ih:                                             # rounding: match the opening exactly
+        crop = cv2.resize(crop, (iw, ih))
+    if bgm.shape[0] != ih:
+        bgm = cv2.resize(bgm[..., 0], (iw, ih))[..., None]
+        gray = cv2.resize(gray[..., 0], (iw, ih))[..., None]
+        toned = cv2.GaussianBlur(ochre * (0.55 + 0.6 * gray), (0, 0), 3)
     inner = crop.astype(np.float32) * (1 - bgm * 0.85) + toned * bgm * 0.85
     # vignette inside the frame
     yy, xx = np.mgrid[0:ih, 0:iw].astype(np.float32)
@@ -304,11 +323,16 @@ def main():
     # her hand and cup lean out over the bottom rail
     outline = Image.new("L", (photo.shape[1], photo.shape[0]), 0)
     od = ImageDraw.Draw(outline)
-    od.polygon(HAND, fill=255)
-    od.ellipse(CUP_E, fill=255)
-    od.polygon([(660, 1500), (700, 1490), (705, 1600), (662, 1590)], fill=255)          # the cup's handle
+    for poly in P["polys"]:
+        od.polygon(poly, fill=255)
+    for e in P["ellipses"]:
+        od.ellipse(e, fill=255)
     hsv = cv2.cvtColor(photo, cv2.COLOR_BGR2HSV).astype(np.float32)
-    light = np.clip((hsv[..., 2] - 105) / 35, 0, 1)                    # skin and ceramic, not the wine kurta
+    if P["keep"] == "light":                                            # skin and ceramic, not the wine kurta
+        light = np.clip((hsv[..., 2] - 105) / 35, 0, 1)
+    else:                                                               # everything but the red kurta fabric
+        red = ((hsv[..., 0] < 7) | (hsv[..., 0] > 172)) & (hsv[..., 1] > 110)
+        light = 1 - cv2.GaussianBlur(red.astype(np.float32), (0, 0), 1.5)
     light = cv2.morphologyEx(light, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
     pop = np.asarray(outline, np.float32) / 255 * light
     pop = cv2.GaussianBlur(pop, (0, 0), 1.2)
