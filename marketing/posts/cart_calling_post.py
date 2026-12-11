@@ -25,6 +25,7 @@ FONTS = os.environ.get("KK_FONTS", "/tmp/claude-0/s/859702147752/scratchpad/font
 RUPEE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "brand", "logo",
                     "kalakari-logo-stacked-gold-flat.png")
+LOGO_FULL = os.path.join(os.path.dirname(LOGO), "kalakari-logo-stacked.png")   # maroon wordmark, gold emblem
 # the frame's opening on the canvas, and the part of the photo shown in it (photo is 1664 x 2588)
 IX0, IY0, IX1, IY1 = 330, 230, 750, 790
 # per product: the part of the photo shown in the frame (its bottom edge is the frame's bottom rail), and the
@@ -215,27 +216,94 @@ def table_and_bag(canvas):
     d.rectangle((tx0 - 14, ty + 26, tx1 + 14, ty + 40), fill=(46, 28, 22, 255))
     d.line([(tx0, ty + 1), (tx1, ty + 1)], fill=(110, 72, 52, 255), width=2)
     img.alpha_composite(lay)
-    # the bag
-    bag = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    b = ImageDraw.Draw(bag)
-    bx0, bx1, by0, by1 = 420, 580, 1096, 1236
-    b.polygon([(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1)], fill=(110, 30, 44, 255))
-    b.polygon([(bx1, by0), (bx1 + 34, by0 + 10), (bx1 + 34, by1 - 4), (bx1, by1)], fill=(80, 20, 32, 255))
-    b.rectangle((bx0, by0, bx1, by0 + 12), fill=(130, 40, 56, 255))
-    for hx in (bx0 + 48, bx1 - 48):                                # rope handles
-        b.arc((hx - 30, by0 - 54, hx + 30, by0 + 10), 180, 360, fill=(212, 176, 110, 255), width=5)
-    logo = Image.open(LOGO).convert("RGBA")
-    lw = 120
-    logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
-    bag.alpha_composite(logo, (int((bx0 + bx1) / 2 - lw / 2), int((by0 + by1) / 2 - logo.height / 2)))
-    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shade).polygon([(bx0, by0), (bx0 + 40, by0), (bx0 + 10, by1), (bx0, by1)], fill=(255, 255, 255, 26))
-    bag.alpha_composite(shade)
-    bsh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(bsh).ellipse((bx0 - 10, by1 - 10, bx1 + 60, by1 + 14), fill=(0, 0, 0, 110))
-    img.alpha_composite(bsh.filter(ImageFilter.GaussianBlur(6)))
-    img.alpha_composite(bag)
+    img.alpha_composite(shopping_bag(ty), (0, 0))
     return cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2BGR).astype(np.float32)
+
+
+def shopping_bag(table_y):
+    """An ivory luxury paper bag standing on the table: front panel, folded side gusset, the dark inside at the
+    top with gold tissue peeking out, twisted maroon rope handles through brass eyelets, the full-colour logo,
+    soft shading and a contact shadow. Drawn at 2x and scaled down for smooth edges."""
+    S = 2
+    L = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    fx0, fx1 = 404 * S, 600 * S                      # front panel
+    top, bot = 1000 * S, table_y * S
+    gx = 46 * S                                      # gusset depth (to the right, receding)
+    rise = 12 * S                                    # perspective: the far edge sits a little higher
+    ivory, ivory_d, ivory_dd = (246, 238, 222), (222, 210, 190), (200, 186, 164)
+    # contact shadow on the table
+    sh = Image.new("RGBA", L.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((fx0 - 14 * S, bot - 12 * S, fx1 + gx + 30 * S, bot + 14 * S), fill=(10, 4, 2, 150))
+    L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7 * S)))
+    # back rope handle (behind, darker)
+    def rope(x0, x1, y, h, col, col2, w):
+        pts = []
+        for j in range(41):
+            t = j / 40
+            pts.append((x0 + (x1 - x0) * t, y - h * math.sin(math.pi * t) ** 0.85))
+        d.line(pts, fill=col, width=w, joint="curve")
+        for j in range(0, 40, 2):                      # the twist
+            px, py = pts[j]
+            d.line([(px - w * 0.3, py - w * 0.35), (px + w * 0.3, py + w * 0.35)], fill=col2, width=max(1, w // 3))
+    rope(fx0 + 66 * S + gx * 0.6, fx1 - 66 * S + gx * 0.6, top - rise + 6 * S, 64 * S, (92, 22, 34), (70, 14, 24), 6 * S)
+    # inside of the bag (seen over the front edge) and tissue paper
+    d.polygon([(fx0, top), (fx1, top), (fx1 + gx, top - rise), (fx0 + gx, top - rise)], fill=(60, 44, 36))
+    rng = np.random.default_rng(4)
+    for k in range(7):                                 # soft, crumpled gold and blush tissue
+        cx = fx0 + (22 + 26 * k) * S + rng.uniform(-6, 6) * S
+        hgt = rng.uniform(22, 40) * S
+        wd = rng.uniform(30, 40) * S
+        col = [(226, 190, 118), (242, 220, 170), (240, 200, 190)][k % 3]
+        pts = [(cx - wd, top + 2 * S)]
+        for j in range(1, 6):
+            t = j / 6
+            pts.append((cx - wd + 2 * wd * t + rng.uniform(-4, 4) * S,
+                        top - hgt * math.sin(math.pi * t) ** 0.6 + rng.uniform(-5, 5) * S))
+        pts.append((cx + wd, top + 2 * S))
+        d.polygon(pts, fill=col + (255,))
+        d.line(pts[1:-1], fill=tuple(min(255, c + 14) for c in col) + (255,), width=S)
+        mx = cx + rng.uniform(-8, 8) * S
+        d.line([(mx, top - hgt * 0.8), (mx + rng.uniform(-6, 6) * S, top)], fill=tuple(int(c * 0.86) for c in col) + (200,),
+               width=S)
+    # side gusset: two panels meeting at a centre fold (V at the top)
+    mid = fx1 + gx / 2
+    d.polygon([(fx1, top), (mid, top - rise / 2 + 26 * S), (mid, bot - rise / 2), (fx1, bot)], fill=ivory_d)
+    d.polygon([(mid, top - rise / 2 + 26 * S), (fx1 + gx, top - rise), (fx1 + gx, bot - rise), (mid, bot - rise / 2)],
+              fill=ivory_dd)
+    d.line([(mid, top - rise / 2 + 26 * S), (mid, bot - rise / 2)], fill=(180, 164, 140), width=S)
+    # front panel with a soft left-lit gradient
+    front = Image.new("RGBA", (fx1 - fx0, bot - top), ivory + (255,))
+    a = np.asarray(front, np.float32).copy()
+    xx = np.linspace(0, 1, front.width)[None, :, None]
+    yy = np.linspace(0, 1, front.height)[:, None, None]
+    a[..., :3] *= (1.02 - 0.08 * xx - 0.05 * yy)
+    a[..., :3] += rng.normal(0, 1.4, a.shape[:2])[..., None]          # paper texture
+    front = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    L.alpha_composite(front, (fx0, top))
+    # folded-over top band
+    d.rectangle((fx0, top, fx1, top + 22 * S), fill=(238, 228, 210))
+    d.line([(fx0, top + 22 * S), (fx1, top + 22 * S)], fill=(214, 200, 176), width=S)
+    # gold foil strip at the bottom
+    d.rectangle((fx0, bot - 16 * S, fx1, bot - 10 * S), fill=(196, 156, 82))
+    # the logo
+    logo = Image.open(LOGO_FULL).convert("RGBA")
+    lw = int(150 * S)
+    logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
+    L.alpha_composite(logo, (int((fx0 + fx1) / 2 - lw / 2), int(top + (bot - top) * 0.55 - logo.height / 2)))
+    # eyelets and the front rope handle
+    for ex in (fx0 + 66 * S, fx1 - 66 * S):
+        d.ellipse((ex - 7 * S, top + 30 * S, ex + 7 * S, top + 44 * S), fill=(176, 140, 70), outline=(120, 90, 40),
+                  width=S)
+        d.ellipse((ex - 3 * S, top + 34 * S, ex + 3 * S, top + 40 * S), fill=(40, 26, 20))
+    rope(fx0 + 66 * S, fx1 - 66 * S, top + 37 * S, 94 * S, (128, 32, 48), (96, 20, 34), 7 * S)
+    # a faint highlight down the front's left edge and a crease shadow at the right edge
+    hl = Image.new("RGBA", L.size, (0, 0, 0, 0))
+    hd = ImageDraw.Draw(hl)
+    hd.rectangle((fx0, top, fx0 + 5 * S, bot), fill=(255, 255, 255, 60))
+    hd.rectangle((fx1 - 6 * S, top, fx1, bot), fill=(120, 100, 80, 50))
+    L.alpha_composite(hl)
+    return L.resize((W, H), Image.LANCZOS)
 
 
 # ---------------- type ----------------
