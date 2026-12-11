@@ -1,84 +1,112 @@
-# Ivory hand-braided cotton phone lanyard: photoshoot prompts
+# Ivory hand-braided cotton phone lanyard: photoshoot prompts (detail-focused)
 
 How to use in Gemini:
-- Upload the product photo (the flat full-length one) as the reference.
+- Upload ALL three product photos as references (full length, the loop close-up, and the top end with the tab).
 - Paste the **base description**, then **one** shot prompt.
-- Use a new chat for each image. Choose 4:5 for posts, 9:16 for reels and stories.
+- Use a new chat for each image. Choose 4:5 for posts, 1:1 for the catalogue, 9:16 for stories.
 
 ## Base description (paste before every shot)
 
-> Create a photorealistic, high-end editorial product photo for Kala Kari Creations, an Indian handcrafted brand.
-> It features the EXACT phone lanyard from the reference photo. Reproduce every detail exactly.
+> Create a photorealistic, high-end product photo for Kala Kari Creations, an Indian handcrafted brand. The hero is
+> the EXACT handmade phone lanyard from the reference photos. Reproduce it with macro-level accuracy. The product
+> must be sharp, correctly coloured and clearly the focus of the image.
 >
-> **Material and colour:** soft, matte cotton thread in a warm natural ivory / off-white (like unbleached cotton,
-> NOT bright white, NOT grey, NOT beige). Each strand is a bundle of many fine, softly twisted cotton threads, so the
-> surface has a delicate thready, slightly fuzzy texture with no sheen.
+> **1. Colour:** a warm natural ivory / off-white, like unbleached cotton yarn, with a very faint creamy warmth. It
+> is NOT optic white, NOT grey, NOT beige, NOT yellow. The colour is even along the whole strap, with no dyed or
+> two-tone areas.
 >
-> **Construction:** one long, chunky hand-braided strap in a classic 3-strand plait, about 1 cm wide. It has plump,
-> rounded, slightly irregular handmade loops in a neat V / herringbone pattern along its whole length. The strap is
-> a single long closed loop (crossbody length).
+> **2. Fibre and texture:** each strand of the braid is a bundle of roughly 8–12 fine, soft, 2-ply cotton threads,
+> like embroidery floss, lying side by side with a gentle twist. The surface is completely matte, with no sheen and
+> no gloss. It is slightly fuzzy, with a few tiny loose fibres catching the light, as real handmade cotton does. Each
+> thread's individual twist is visible up close.
 >
-> **Top end:** the two ends of the braid are gathered side by side and bound together with a short, tight wrapped
-> knot of the same ivory cotton thread. From this knot hangs a small round silver-tone metal split ring. The ring
-> holds a small square transparent clear TPU phone tab (a flat clear patch with a tiny metal eyelet). This tab sits
-> inside a clear phone case, between the phone and the case, so the strap comes out from the bottom of the phone.
+> **3. Braid structure:** a classic 3-strand plait, about 1 cm wide and slightly flattened (soft oval cross-section,
+> not perfectly round). It forms plump, rounded, overlapping loops in a clear V / herringbone pattern, each loop about
+> as long as the strap is wide. The tension is firm but hand-done, so the loops vary very slightly in size and angle.
+> This is handmade character, not machine-perfect. The braid is uniform in width along its whole length.
 >
-> **Do not add:** beads, charms, tassels, colours, prints, logos, metal chains, a clip, a carabiner, or a second
-> strap. Keep the braid's colour and texture exactly as in the reference. No text, no watermark. True-to-life colour,
-> soft natural light, crisp detail on the braid. Make exactly one single photo, not a collage.
+> **4. Shape:** a single long closed loop, long enough to wear crossbody from one shoulder to the opposite hip. At the
+> bottom of the loop the braid turns in one smooth, continuous U-curve, with no join or knot there.
+>
+> **5. Top finish:** the two ends of the braid are laid side by side and bound together with a tight, neat wrapping
+> (whipping) of the same ivory cotton thread. The wrap is about 1.5–2 cm long and slightly bulbous, with fine
+> horizontal wraps of thread visible. Above the wrap is a small round silver-tone stainless-steel split ring (polished,
+> about 1 cm across).
+>
+> **6. Phone tab:** the split ring passes through a small metal eyelet near one edge of a flat, square, transparent
+> phone tab. The tab is about 3.5 cm square with softly rounded corners, made of thin clear TPU with a very slight
+> frosted matte finish. It goes inside a clear phone case, between the phone and the case, so the lanyard comes out
+> through the case's charging-port cut-out at the bottom of the phone.
+>
+> **Do NOT add or change:** no beads, charms, tassels, pearls, chains, clips, carabiners, slider beads, adjusters,
+> extra straps, colours, prints or logos. Do not make the braid thinner, shiny, rope-like, or a twisted cord instead of
+> a 3-strand plait. No text, no watermark. True-to-life colour, soft natural light, ultra-sharp detail on the braid,
+> the wrap and the ring. Make exactly one single photo, not a collage.
 
-## Shots
+## Product detail shots
 
-1. **Crossbody hero, haveli courtyard.** A young Indian woman stands in a sunlit whitewashed haveli courtyard with
-   carved arches and potted palms. She wears a soft pastel pink cotton kurta with white pants and oxidised silver
-   jhumkas. The ivory braided lanyard runs crossbody from her left shoulder to her right hip, where her phone (in a
-   clear case) hangs at hip level. She smiles and walks towards the camera. Warm morning light. Full length.
+1. **Macro, braid texture (hero detail).** An extreme macro of a 6–8 cm section of the braid lying in a gentle
+   S-curve on unbleached natural linen. Show the plump V-shaped plait, the 8–12 fine 2-ply threads in each strand,
+   their soft twist, and a few tiny loose fibres. Low raking light from the side throws soft micro-shadows between
+   the loops. Very shallow depth of field, the centre loops razor-sharp. 1:1.
 
-2. **Café, phone hanging.** The model sits at a small marble café table with cane chairs and plants, holding an iced
-   coffee and laughing. The lanyard is worn crossbody over a beige linen co-ord set, and the phone rests on her hip.
-   The braid texture shows clearly across her chest. Soft window light. Waist-up to knees.
+2. **Macro, top finish and hardware.** A close-up of the top end resting on a cream paper surface: the two braid
+   ends side by side, the neat 1.5–2 cm cotton wrapping with its fine horizontal threads, the polished silver split
+   ring, and the square clear frosted phone tab with its metal eyelet laid flat. Crisp studio light with a soft
+   highlight on the ring. Everything sharp. 1:1.
 
-3. **Street style, denim.** The model walks down a sunlit city lane in a crisp white tee, a light-wash denim jacket
-   and wide-leg jeans. The ivory lanyard is crossbody and the phone swings at her hip mid-step. She glances back over
-   her shoulder. Golden-hour light, candid fashion-editorial feel. Full length.
+3. **The tab inside the case.** A close-up of the back of a smartphone in a transparent clear case lying face-down
+   on warm ivory linen. The square clear tab is visible through the case near the bottom edge, the ring comes out
+   through the charging-port cut-out, and the wrapped braid ends trail away. This shows exactly how it attaches.
+   Soft daylight, sharp detail. 4:5.
 
-4. **Worn long around the neck.** The model, in a black sleeveless top, wears the lanyard around her neck like a
-   long necklace, with the phone hanging at her waist. The braid frames her neckline. Clean warm-grey studio
-   backdrop, soft beauty light. Waist-up.
+4. **Catalogue flat-lay, full product.** A top-down view of the whole lanyard laid in a long, straight, narrow loop on
+   a plain warm off-white seamless background. The clear tab and silver ring are at the top, the wrapped ends below
+   them, and the smooth U-turn at the bottom, all fully in frame. Even, shadowless light, true colour, e-commerce
+   clean. 4:5.
 
-5. **Hand and phone, dangling.** A close-up of a woman's hand with silver rings holding a phone in a clear case.
-   The ivory braided lanyard falls from the bottom of the phone and drapes down in a soft curve. You can see the
-   silver ring, the wrapped knot and the clear tab through the case. Blurred terracotta wall behind. Soft daylight.
+5. **Coiled spiral.** The lanyard coiled into a neat round spiral on a light oak tabletop, with the tab and ring
+   resting on top of the coil. Shot from directly above. Shows the braid's pattern repeating around the curve. Soft
+   window light. 1:1.
 
-6. **Macro, braid texture.** An extreme close-up of the 3-strand braid lying in a gentle S-curve on natural linen,
-   showing the plump V-shaped plait and the many fine, softly twisted cotton threads in each strand. Raking side
-   light brings out the texture. Shallow depth of field.
+6. **Scale in hand.** A close-up of a woman's hand (natural nails, a thin silver ring) holding a section of the
+   braid between thumb and fingers, the rest draping down. This shows the braid's width and softness against her
+   fingers. Plain warm-beige background. Soft daylight. 4:5.
 
-7. **Macro, hardware.** A close-up of the top end: two braid ends bound by the wrapped ivory cotton knot, the small
-   silver split ring, and the square clear phone tab with its metal eyelet, lying beside a phone in a clear case.
-   Crisp detail, soft daylight, cream background.
+7. **Hanging, full length.** The lanyard hangs from a single brass hook on a smooth cream lime-plaster wall, with a
+   phone in a clear case attached and hanging at the bottom of the loop. It shows the strap's full length and how it
+   falls. Gentle side light, soft shadow on the wall. Vertical 4:5.
 
-8. **Styled flat-lay.** A top-down flat-lay on a soft cream linen cloth. The lanyard is coiled in a loose loop around
-   a phone in a clear case. Styled with dried pampas grass, a small brass bowl, oxidised silver jhumkas, rose petals
-   and a pair of tan juttis at the edge. Even soft daylight, calm and minimal.
+8. **Texture pairing.** The braid laid across a folded ivory chikankari cotton fabric with fine white embroidery,
+   showing how the handmade braid matches handcrafted Indian textiles. A close crop with the braid sharp and the
+   fabric soft. Warm daylight. 4:5.
 
-9. **Clean catalogue flat-lay.** The full lanyard laid out straight in a long narrow loop on a plain warm off-white
-   paper background. The clear tab and silver ring are at the top, and the whole braid is visible end to end.
-   Perfectly even, shadowless light. E-commerce product shot.
+## Lifestyle shots (the lanyard stays the hero)
 
-10. **Hanging shot.** The lanyard hangs from a wooden peg on a cream lime-plaster wall, falling in a long loop with
-    the phone in a clear case attached at the bottom. A trailing plant at the side. Soft natural light. Vertical
-    composition.
+9. **Crossbody, close crop.** A waist-up shot of a young Indian woman in a plain sage-green cotton kurta, with the
+   ivory braided lanyard crossbody from her left shoulder to her right hip. Frame from the chin to the hip so the
+   braid across her chest and the phone at her hip fill the image. Her hand lightly touches the strap. Soft daylight,
+   the braid's texture sharp. 4:5.
 
-11. **Travel moment.** The model at a railway-station platform or an old fort viewpoint, in a mustard cotton kurta
-    and white pants, taking a photo with her phone. The ivory braided lanyard is crossbody, so her hands are free
-    and the phone stays secure. Warm afternoon light. Three-quarter length.
+10. **Phone in hand, strap visible.** A close-up of the model holding her phone (in a clear case) at chest height,
+    scrolling. The lanyard rises from the bottom of the phone up over her shoulder, and the wrapped ends, ring and
+    tab show clearly at the phone's base. Café background softly blurred. 4:5.
 
-12. **Reel / story cover (9:16).** The model walks towards the camera through a white arched corridor, in a soft
-    pastel outfit, with the ivory braided lanyard crossbody and the phone at her hip. Keep the top third clean and
-    softly blurred for text. Warm light.
+11. **Walking, candid.** A three-quarter-length shot of the model walking down a sunlit whitewashed lane in a white
+    linen shirt and light denim. The lanyard is crossbody and the phone swings at her hip. Focus is locked on the
+    braid and phone. Golden light. 4:5.
+
+12. **Reel / story cover (9:16).** A vertical close crop from the shoulder to the hip of the model in an ivory kurta,
+    with the braided lanyard crossbody and the phone at her hip, against a soft blush plaster wall. Keep the top third
+    clean for text. Warm, soft light.
 
 **If Gemini changes the lanyard**, reply:
-*"Keep the lanyard exactly like the reference: a chunky hand-braided 3-strand plait in soft matte natural ivory
-cotton (not bright white), made of many fine twisted threads. The two ends are bound with a wrapped cotton knot, then
-a small silver split ring and a square clear phone tab. No beads, charms, chain, clip or colour."*
+*"Match the reference exactly: a 1 cm wide, slightly flat 3-strand plait in matte warm natural ivory cotton (not
+white), each strand made of many fine 2-ply threads with visible twist and a few soft loose fibres. A single closed
+loop with a smooth U-turn at the bottom. The two ends are bound by a 1.5–2 cm wrap of the same thread, then a small
+polished silver split ring and a square clear frosted phone tab with a metal eyelet. No beads, charms, chain, clip,
+adjuster or colour."*
+
+**If the detail looks soft or plastic**, reply:
+*"Make it a true macro: show the individual cotton threads, their twist and tiny loose fibres, with matte texture and
+no sheen."*
