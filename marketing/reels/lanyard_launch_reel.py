@@ -690,7 +690,14 @@ def main():
         return
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, "music.wav")
-        music(wav)
+        track = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music", "fashion-upbeat.mp3")
+        dur = N / FPS
+        if os.path.exists(track):                      # the user's chosen track, softened and faded
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", track, "-t", str(dur),
+                            "-af", "volume=0.6,afade=t=in:d=0.3,afade=t=out:st=%.2f:d=2" % (dur - 2),
+                            "-ar", "44100", "-ac", "2", wav], check=True)
+        else:
+            music(wav)
         for n in range(N):
             frame(n).save(os.path.join(tmp, "%04d.png" % n))
         subprocess.run([
