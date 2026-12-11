@@ -771,3 +771,4 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 - **Product 3 created (11 Dec, DRAFT):** Taupe & White Braided Phone Lanyard with Jute Flower (/products/taupe-white-braided-phone-lanyard-with-jute-flower), Rs 350, SKU KK-AC-LNY-003, 0.08 kg, 3 photos.
 - **Product 4 created (11 Dec, DRAFT):** Classic Ivory Faux Pearl Phone Lanyard with Silver Clasp (/products/classic-ivory-faux-pearl-phone-lanyard-with-silver-clasp), Rs 350, SKU KK-AC-LNY-004, 0.06 kg, 4 photos.
 - Product 1 photo order fixed: crossbody photo moved to first position.
+- **Launch scheduled (11 Dec):** the 4 lanyards set to ACTIVE (still unpublished) and scheduled to publish on Online Store at 13 Dec 23:59 IST (18:29Z), together with the Jewellery & Accessories and Phone Lanyards collections (each now has 4 products). Reminder trig_014RpkKYKUPWZYWkUu3hzcR9 fires at launch to add the Accessories menu item and verify.
