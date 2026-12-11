@@ -7,7 +7,7 @@ Timeline (30 fps, 21 s):
   0.0-2.8   intro: "Introducing Phone Lanyards", four photo cards drop in
   2.8-17.2  one 3.6 s scene per lanyard (hero photo, two detail cards,
             script name, feature list, paper tag)
-  17.2-21   finale: all four, "Which one's yours?", launching on the
+  17.2-21   finale: all four, "Which one's yours?", now available on the
             website + WELCOME10 offer
 
 Music is an original cheerful acoustic loop (plucked strings, glockenspiel,
@@ -429,7 +429,7 @@ def build_assets():
         p["tag_im"] = shadowed(paper_tag(p["tag"]), blur=12, dy=10, alpha=0.25)[0]
         p["rows"] = [feature_row(i, t) for i, t in p["feats"]]
         p["title"] = text_layer([(p["name"], "ds700.ttf", 118, INK)])[0]
-        p["sub"] = text_layer([("handmade phone lanyard  ·  " + p["no"], "cv700.ttf", 50, BROWN)])[0]
+        p["sub"] = text_layer([("handmade phone lanyard", "cv700.ttf", 50, BROWN)])[0]
         # polaroid thumbnail for intro / finale
         thumb = crop_to(hero, p["hero_box"], 360, 430)
         pol = rounded_card(thumb, 14, 14, polaroid_bottom=64)
@@ -523,7 +523,7 @@ def scene_finale(f):
         bob = math.sin((f + i * 9) / 11) * 4
         place(im, p["polaroid"], x, y - 50 + bob, rot=rot, scale=0.72 + 0.14 * kk, alpha=min(1, (f + 1 - 3 * i) / 5))
     a1 = ease((f - 18) / 10)
-    place(im, text_layer([("launching soon on", "cv700.ttf", 62, BROWN)])[0], W / 2, 1385, alpha=a1)
+    place(im, text_layer([("now available on", "cv700.ttf", 62, BROWN)])[0], W / 2, 1385, alpha=a1)
     # website pill
     a2 = ease((f - 24) / 10)
     if a2 > 0:
