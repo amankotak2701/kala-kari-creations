@@ -759,3 +759,10 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 
 ## Featured collection (4 Dec 2026)
 - Moved the Handcrafted Rayon 2-Piece Suit (bestseller, in 3 of 4 orders) from position 14 to position 1 in the Featured collection. The homepage "Handpicked for you" Featured tab shows the first 12, so the suit now appears there. Sidekick's suggestions to re-enable the WELCOME10 homepage banner (the offer is already in the top bar and the Welcome Edit) and to add the suit to New In (it isn't new) were not followed.
+
+## Jewellery & Accessories category (11 Dec 2026)
+- Created 2 smart collections, **not published** (hidden until the 13 Dec launch):
+  - **Jewellery & Accessories** (/collections/jewellery-accessories): products tagged "Jewellery & Accessories". Main category for lanyards and future handmade/oxidised jewellery.
+  - **Phone Lanyards** (/collections/lanyards): product type "Lanyards". First sub-category; future ones (Earrings, Necklaces, Oxidised Jewellery…) follow the same pattern.
+  - Both have an SEO title, description and intro text. Cover images to be added from the lanyard photos.
+- Planned: 4 lanyard products (titles from the reels chat), SKUs KK-AC-LNY-001…004, menu item "Accessories" at launch. Waiting for prices, stock, photos and launch time.
