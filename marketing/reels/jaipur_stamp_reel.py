@@ -1,15 +1,15 @@
 """Kala Kari "From the heart of Jaipur" reel (Jaipuri collection).
 
-Follows the reference reel's structure and beat timing (30 fps, ~9.7 s, 1080x1920):
-  0.0-0.5 s  red India map on old paper, three zoom cuts into Rajasthan -> JAIPUR
-  0.5-2.7 s  J A I P U R, one postage stamp per beat, then the whole word
-  2.7-4.7 s  spinning record badge with Jaipur motifs; a "जयपुर" stamp lands on it
-  4.7-7.7 s  3x3 maroon grid: Jaipuri suits and lotuses pop into tiles on the beat
-  7.7-9.7 s  sunlit wall with the Kala Kari logo, website and welcome offer
+Follows the reference reel's structure and beat timing (30 fps, 17 s, 1080x1920), timed to a Rajasthani-style track:
+  0.0-1.8 s   red India map on old paper, three zoom cuts into Rajasthan -> JAIPUR
+  1.8-7.8 s   J A I P U R, one postage stamp per beat, then the whole word
+  7.8-9.7 s   spinning record badge with Jaipur motifs; a "जयपुर" stamp lands on it
+  9.7-14.9 s  3x3 maroon grid: Jaipuri suits and lotuses pop into tiles on the beat
+  14.9-17 s   sunlit wall with the Kala Kari logo, website and welcome offer
 
 Usage (from marketing/):
-    python3 reels/jaipur_stamp_reel.py <ref.mp4> <fonts_dir> <out.mp4> [--preview dir frames_csv]
-The reference video only supplies the music.
+    python3 reels/jaipur_stamp_reel.py <unused> <fonts_dir> <out.mp4> [--preview dir frames_csv]
+Music comes from reels/music/lakes-of-udaipur.mp3 (the first argument is kept for compatibility).
 Map outline: @svg-maps/india by Victor Cazanave, CC BY 4.0 (reels/assets).
 """
 import json
@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from svg.path import parse_path
 
 FPS, W, H = 30, 1080, 1920
-N = 292
+N = 510
 HERE = os.path.dirname(os.path.abspath(__file__))
 PHOTOS = os.path.join(HERE, "..", "product-photos", "jaipur-stamp")
 MAPJS = os.path.join(HERE, "assets", "india-map-svg-maps.js")
@@ -39,15 +39,19 @@ BROWN = (104, 52, 30)
 CREAM = (247, 232, 200)
 INK = (52, 22, 16)
 
-MAP_CUTS = [0, 4, 11]          # every change below lands on a drum hit in the track
-LETTERS = [("J", 19), ("A", 27), ("I", 34), ("P", 42), ("U", 48), ("R", 55)]
-WORD_T = 63
-BADGE_T, LABEL_T = 80, 110
-GRID_T = 141
-TILES = [((1, 1), 141, "P"), ((0, 0), 148, "P"), ((2, 2), 156, "P"), ((2, 0), 163, "P"), ((0, 2), 171, "P"),
-         ((1, 2), 179, "L"), ((1, 0), 186, "L"), ((2, 1), 194, "L"), ((0, 1), 202, "L")]
-SWAPS = [217, 232]          # photo tiles switch product on these hits
-END_T, END_FADE = 232, 8
+# Music: "The Lakes of Udaipur" (reels/music), played from MUSIC_START seconds.
+# Every change below lands on a dholak hit measured in that part of the track.
+MUSIC = os.path.join(HERE, "music", "lakes-of-udaipur.mp3")
+MUSIC_START = 4375 / 30
+MAP_CUTS = [0, 15, 39]
+LETTERS = [("J", 54), ("A", 78), ("I", 93), ("P", 117), ("U", 132), ("R", 156)]
+WORD_T, WORD_2, WORD_TAG = 171, 195, 210
+BADGE_T, LABEL_T = 234, 253
+GRID_T = 292
+TILES = [((1, 1), 292, "P"), ((0, 0), 302, "P"), ((2, 2), 312, "P"), ((2, 0), 327, "P"), ((0, 2), 341, "P"),
+         ((1, 2), 351, "L"), ((1, 0), 366, "L"), ((2, 1), 380, "L"), ((0, 1), 389, "L")]
+SWAPS = [409, 428]          # photo tiles switch product on these hits
+END_T, END_FADE = 448, 12
 COLS = [0, 327, 753, 1080]
 ROWS = [0, 640, 1280, 1920]
 GRID_PHOTOS = {(1, 1): ["maroonolive-red.jpg", "maroonolive-green.jpg"],
@@ -506,13 +510,13 @@ def letters_frame(n):
         t = n - WORD_T
         gap = 168
         for i, st in enumerate(A["small"]):
-            k = ease((t - (0 if i < 3 else 7)) / 3)          # JAI on one hit, PUR on the next
+            k = ease((t - (0 if i < 3 else WORD_2 - WORD_T)) / 4)          # JAI on one hit, PUR on the next
             if k <= 0:
                 continue
             cx = W / 2 + (i - 2.5) * gap
             paste_center(im, st, cx, 900 - 40 * (1 - k), scale=0.9 + 0.1 * k, angle=(i % 2 * 2 - 1) * 3, alpha=k)
         d = ImageDraw.Draw(im)
-        k = ease((t - 9) / 4)
+        k = ease((t - (WORD_TAG - WORD_T)) / 8)
         if k > 0:
             f = font("pf600.ttf", 52)
             s = "THE  PINK  CITY"
@@ -604,11 +608,17 @@ def main():
             frame(n).save(os.path.join(d, "js_%03d.png" % n))
         return
     with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "music.wav")
+        dur = N / FPS
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "%.3f" % MUSIC_START, "-i", MUSIC,
+                        "-t", "%.3f" % dur, "-af",
+                        "volume=0.85,afade=t=in:d=0.15,afade=t=out:st=%.2f:d=2" % (dur - 2),
+                        "-ar", "44100", "-ac", "2", wav], check=True)
         for n in range(N):
             frame(n).save(os.path.join(tmp, "%04d.png" % n))
         subprocess.run([
             "ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS),
-            "-i", os.path.join(tmp, "%04d.png"), "-i", ref,
+            "-i", os.path.join(tmp, "%04d.png"), "-i", wav,
             "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "18",
             "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
