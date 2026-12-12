@@ -780,3 +780,8 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 ## Small order fee in shipping info (12 Dec 2026)
 - Page /pages/shipping-policy: added a "Shipping charges" section (table: ₹600+ = ₹99; under ₹600 = ₹199 incl. ₹100 small order fee; international shown at checkout) and removed the old "charges shown at checkout" line from Tracking. Live.
 - Shop policy SHIPPING_POLICY (/policies/shipping-policy) could not be updated: the app lacks the write_legal_policies scope. Owner to paste the "Shipping charges" paragraph in Settings > Policies.
+
+## Fix: products showing out of stock (12 Dec 2026)
+- Cause: the value-based "Standard Delivery" option created on the India market (DeliveryValueBasedOptionDefinition/602351239376) had no origin location, so the Orchid Heaven location could not ship to India and the storefront treated stock as unavailable. Product stock in admin was correct throughout.
+- Fix: marketUpdate added origin location gid://shopify/Location/75845697744 to its rate group; includedLocations now shows "E/4/13, Orchid Heaven". Rates unchanged (under 600 = 199, 600+ = 99).
+- Also noted: the owner published "Kala Kari - Lanyards Launch" (now MAIN) before the 13 Dec launch.
