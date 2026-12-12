@@ -48,11 +48,11 @@ LOOKS = [
          title="Kashmiri Kahwa", line="Calm, golden and quietly royal",
          labels=[("TASSEL YOKE", .84, .28), ("JAIPURI PRINT", .16, .40),
                  ("MUL COTTON", .84, .55), ("PRINTED BORDER", .16, .74)]),
-    dict(t=297, photo="lanyards/03-jute-flower-taupe-white-braid-lanyard/photos/3-worn-cafe.png",
-         crop=(66, 0, 2272),
-         title="Vanilla Latte", line="Soft, sweet and goes with everything",
-         labels=[("HAND-BRAIDED", .20, .40), ("JUTE FLOWER", .82, .56),
-                 ("PHONE LANYARD", .20, .76), ("MADE BY HAND", .84, .30)]),
+    dict(t=297, photo="winter-sip/jute-crossbody.png", crop=(58, 0, 2000),
+         title="Vanilla Latte", line="Our handmade phone lanyard, soft and sweet",
+         labels=[("HAND-BRAIDED", .86, .22), ("JUTE FLOWER", .14, .66),
+                 ("WEAR IT CROSSBODY", .86, .50)],
+         pill=("HANDMADE PHONE LANYARD", .66, .88)),
     dict(t=403, photo="winter-sip/coffee2.png", crop=(10, 0, 2390),
          title="Hot Chocolate", line="A little indulgence never hurts",
          labels=[("PINTUCK DETAIL", .14, .30), ("COTTON TUNIC", .14, .55),
@@ -225,11 +225,30 @@ def labels_layer(lk):
     return Image.alpha_composite(sh, im)
 
 
+def pill_layer(lk):
+    out = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+    if lk.get("pill"):                                   # a clear product tag, e.g. for accessories
+        s, rx, ry = lk["pill"]
+        fp = font("in500.ttf", 30)
+        d = ImageDraw.Draw(out)
+        tw = d.textlength(s, font=fp)
+        bw, bh = tw + 56, 62
+        x0, y0 = rx * PW - bw / 2, ry * PH - bh / 2
+        shadow = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+        ImageDraw.Draw(shadow).rounded_rectangle((x0, y0 + 6, x0 + bw, y0 + bh + 6), bh / 2, fill=(0, 0, 0, 90))
+        out = Image.alpha_composite(out, shadow.filter(ImageFilter.GaussianBlur(8)))
+        d = ImageDraw.Draw(out)
+        d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), bh / 2, fill=MAROON + (245,))
+        d.text((x0 + 28, y0 + 13), s, font=fp, fill=CREAM + (255,))
+    return out
+
+
 def build():
     A = dict(paper=paper(), opening=np.asarray(opening_layer()), end=np.asarray(end_layer()))
     A["looks"] = [load_look(lk) for lk in LOOKS]
     A["titles"] = [title_layer(lk) for lk in LOOKS]
     A["labels"] = [np.asarray(labels_layer(lk)).astype(np.float32) / 255 for lk in LOOKS]
+    A["pills"] = [np.asarray(pill_layer(lk)).astype(np.float32) / 255 for lk in LOOKS]
     rng = np.random.default_rng(11)
     order = [(r, c) for r in range(ROWS) for c in range(COLS)]
     rng.shuffle(order)
@@ -278,6 +297,7 @@ def panel_photo(n):
 
 
 def frame(n):
+    la = 0
     canvas = np.asarray(A["paper"]).astype(np.float32).copy()
     rects = tile_rects()
     # photo panel (from the first reveal onwards)
@@ -318,6 +338,11 @@ def frame(n):
         for k in range(1, ROWS):
             y = PY0 + k * PH / ROWS
             canvas[int(y - LINE / 2):int(y + LINE / 2 + 1), PX0:PX1] = 250
+    if la > 0 and n < END_T and LOOKS[look_index(n)].get("pill"):   # product tag sits above the grid lines
+        P = A["pills"][look_index(n)]
+        al = P[..., 3:4] * la
+        sub = canvas[PY0:PY1, PX0:PX1]
+        canvas[PY0:PY1, PX0:PX1] = sub * (1 - al) + P[..., :3] * 255 * al
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
     if LOOKS[0]["t"] <= n < END_T:
         im.paste(A["titles"][look_index(n) if n >= LOOKS[1]["t"] - 2 else 0].convert("RGB"), (0, 0),
