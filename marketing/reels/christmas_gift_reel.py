@@ -8,6 +8,7 @@ with an original plush Santa drawn in code:
   4.7-5.7 s the lid pops off and spins away; light and sparkles burst out
   5.7-8.7 s Santa peeks over the rim, climbs out and hops onto the box,
             holding a Kala Kari shopping bag
+  8.7-9.7 s two plush reindeer hop in from the sides
   10 s      "Merry Christmas" writes itself on the music's big hit and Santa waves
   11-14 s   wishes and the website settle in on the snow
 
@@ -437,6 +438,72 @@ def santa_parts():
     return dict(body=ds(body), head=ds(eyes), blink=ds(blink), arm=ds(arm))
 
 
+REIN = (262, 292)       # reindeer hop in from the sides
+
+
+def reindeer():
+    """An original plush reindeer facing right (brown nose, maroon collar with a gold bell)."""
+    S = 2
+    size = (400 * S, 400 * S)
+
+    def Q(x, y):
+        return (int(x * S), int(y * S))
+
+    def E(d, cx, cy, rx, ry):
+        d.ellipse(Q(cx - rx, cy - ry) + Q(cx + rx, cy + ry), fill=255)
+
+    FUR, BELLY, DARK, ANT = (150, 96, 60), (226, 192, 148), (58, 34, 26), (206, 168, 118)
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    ant = mask_of(size, lambda d: [d.line([Q(*a), Q(*b)], fill=255, width=13 * S) for a, b in (
+        ((272, 118), (244, 44)), ((256, 80), (222, 62)), ((250, 58), (268, 30)),
+        ((322, 116), (350, 40)), ((338, 76), (374, 60)), ((346, 54), (330, 26)))])
+    im.alpha_composite(plush(ant, ANT, soft=6))
+    im.alpha_composite(plush(mask_of(size, lambda d: [d.rounded_rectangle(Q(x, 300) + Q(x + 34, 386), 14 * S, fill=255)
+                                                      for x in (104, 146, 236, 276)]), FUR, soft=12))
+    im.alpha_composite(plush(mask_of(size, lambda d: [E(d, x + 17, 384, 21, 13) for x in (104, 146, 236, 276)]), DARK, soft=8))
+    im.alpha_composite(plush(mask_of(size, lambda d: E(d, 86, 236, 22, 20)), (246, 238, 228), soft=10, fur=True, seed=20))
+    im.alpha_composite(plush(mask_of(size, lambda d: (E(d, 200, 272, 122, 80),
+                                                     d.polygon([Q(250, 230), Q(286, 170), Q(330, 196), Q(306, 270)], fill=255))),
+                             FUR, soft=34, fur=True, seed=21))
+    im.alpha_composite(plush(mask_of(size, lambda d: E(d, 206, 300, 84, 40)), BELLY, soft=22, fur=True, seed=22))
+    im.alpha_composite(plush(mask_of(size, lambda d: (E(d, 254, 128, 26, 13), E(d, 342, 124, 26, 13))), FUR, soft=8))
+    im.alpha_composite(plush(mask_of(size, lambda d: E(d, 300, 168, 62, 58)), FUR, soft=26, fur=True, seed=23))
+    im.alpha_composite(plush(mask_of(size, lambda d: E(d, 334, 196, 42, 31)), BELLY, soft=18, fur=True, seed=24))
+    im.alpha_composite(plush(mask_of(size, lambda d: E(d, 364, 186, 14, 11)), DARK, soft=8))
+    im.alpha_composite(plush(mask_of(size, lambda d: d.polygon([Q(262, 220), Q(326, 236), Q(322, 256), Q(256, 240)], fill=255)),
+                             (128, 18, 34), soft=6))
+    im.alpha_composite(plush(mask_of(size, lambda d: E(d, 292, 258, 15, 15)), (232, 184, 80), soft=8))
+    d = ImageDraw.Draw(im)
+    d.ellipse(Q(298, 146) + Q(314, 166), fill=(36, 22, 18))
+    d.ellipse(Q(305, 149) + Q(310, 154), fill=(255, 255, 255))
+    d.arc(Q(320, 200) + Q(346, 218), 20, 160, fill=(90, 50, 36), width=3 * S)
+    ck = Image.new("RGBA", size, (0, 0, 0, 0))
+    ImageDraw.Draw(ck).ellipse(Q(276, 176) + Q(300, 192), fill=(240, 140, 130, 150))
+    im.alpha_composite(ck.filter(ImageFilter.GaussianBlur(5)))
+    return im.resize((400, 400), Image.LANCZOS)
+
+
+def reindeer_draw(im, n):
+    if n < REIN[0]:
+        return
+    base = A["reindeer"]
+    for k, (x1, feet, sc, side, delay) in enumerate(((175, 1452, 0.72, -1, 0), (968, 1432, 0.6, 1, 7))):
+        t = prog(n, (REIN[0] + delay, REIN[1] + delay))
+        if t <= 0:
+            continue
+        x0 = -260 if side < 0 else W + 260
+        x = x0 + (x1 - x0) * ease_out(t)
+        hop = abs(math.sin(clamp(t) * math.pi * 3)) * 70 * (1 - clamp(t) * 0.6)
+        bob = math.sin((n - REIN[1]) / 7 + k * 2) * 4 if t >= 1 else 0
+        spr = base if side < 0 else base.transpose(Image.FLIP_LEFT_RIGHT)
+        tilt = math.sin((n - REIN[1]) / 9 + k) * 3 if t >= 1 else -side * 6 * math.sin(clamp(t) * math.pi * 3)
+        spr = spr.resize((int(400 * sc), int(400 * sc)), Image.LANCZOS).rotate(tilt, center=(200 * sc, 386 * sc), resample=Image.BICUBIC)
+        sh = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sh).ellipse((x - 120 * sc, feet - 12, x + 120 * sc, feet + 14), fill=int(100 * (1 - hop / 90)))
+        im.paste((40, 30, 40), (0, 0), sh.filter(ImageFilter.GaussianBlur(10)))
+        comp(im, spr, (x - 200 * sc, feet - 386 * sc - hop + bob))
+
+
 def mitten():
     S = 2
     m = mask_of((90 * S, 70 * S), lambda d: d.ellipse((6 * S, 10 * S, 84 * S, 66 * S), fill=255))
@@ -596,6 +663,7 @@ def build():
     A["faces"] = box_faces()
     A["santa"] = santa_parts()
     A["mitten"] = mitten()
+    A["reindeer"] = reindeer()
     A["lid_pop"] = lid_sprite(POP[0])
     A["merry"], A["merry_x"] = merry_layer()
     A["wish"] = text_block([(0, "Wishing you warmth, joy", font("nr400i.ttf", 58), MAROON_TXT),
@@ -699,6 +767,7 @@ def frame(n):
         ImageDraw.Draw(sh).ellipse((pose[0] - 130, TOPC[1] - 12, pose[0] + 140, TOPC[1] + 26), fill=120)
         im.paste((30, 4, 10), (0, 0), sh.filter(ImageFilter.GaussianBlur(12)))
         comp(im, simg, pos)
+    reindeer_draw(im, n)
 
     d = ImageDraw.Draw(im)
     for x, y, r, a in sparkles(n):
