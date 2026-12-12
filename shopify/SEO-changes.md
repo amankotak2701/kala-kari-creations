@@ -786,3 +786,9 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 - Fix: marketUpdate added origin location gid://shopify/Location/75845697744 to its rate group; includedLocations now shows "E/4/13, Orchid Heaven". Rates unchanged (under 600 = 199, 600+ = 99).
 - Also noted: the owner published "Kala Kari - Lanyards Launch" (now MAIN) before the 13 Dec launch.
 - **Pre-launch homepage (12 Dec):** made theme "Kala Kari - Before Lanyards" (gid 139514577104), a copy of the live "Lanyards Launch" with the lanyard slide (s_lanyards), lanyard reel (reel_lanyards) and Accessories tile (st7) disabled and the New In heading back to "New dresses, tunics & short tops." index.json checksum f43eb1d2... verified. Owner to publish it now and re-publish "Lanyards Launch" at the 13 Dec 23:59 launch; launch reminder updated.
+
+## Health check (12 Dec 2026)
+- All 65 products ACTIVE; 61 clothing products on Online Store with photos, SEO, descriptions, weights; no zero prices, negative stock or duplicate SKUs; every product has at least one size in stock.
+- Fixed: Olive Green Jaipuri Print 2-Piece Suit Set, size M (added later) had no SKU; set KK-JP-2PC-002-M.
+- Shipping: India-only (shipsToCountries = IN). Rates verified (under 600 = 199, 600+ = 99, origin Orchid Heaven). Removed the "orders outside India" sentence from /pages/shipping-policy since the store does not ship abroad.
+- Menus, collections (24 live, 2 lanyard ones scheduled), discounts (WELCOME10 active; NAV10 and Diwali expired) checked OK.
