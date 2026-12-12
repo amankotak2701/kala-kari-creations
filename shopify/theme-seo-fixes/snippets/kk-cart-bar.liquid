@@ -3,7 +3,7 @@
   item count, total and a Checkout button. Hidden on the cart page and while the product page's own
   add-to-cart bar (snippets/kk-sticky-cart) is showing. Refreshes itself after any cart change by
   re-fetching /cart?view=kk-bar (templates/cart.kk-bar), which renders this snippet with inner_only.
-  Below the minimum order value (Rs 600) it shows how much more to add and links to the bag, not checkout.
+  Under Rs 600 the count line says how much more to add to avoid the Rs 100 small order fee.
   Accepts: inner_only (true returns just the bar contents).
 {%- endcomment -%}
 {%- liquid
@@ -15,18 +15,14 @@
     <a class="kk-cartbar__info" href="{{ routes.cart_url }}">
       <span class="kk-cartbar__count">
         {%- if kk_short > 0 -%}
-          Add {{ kk_short | money_without_trailing_zeros }} more · min. order {{ kk_min_order | money_without_trailing_zeros }}
+          Add {{ kk_short | money_without_trailing_zeros }} more to skip the {{ 10000 | money_without_trailing_zeros }} small order fee
         {%- else -%}
           {{- cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %} in your bag
         {%- endif -%}
       </span>
       <span class="kk-cartbar__total">{{ cart.total_price | money }}</span>
     </a>
-    {%- if kk_short > 0 -%}
-      <a class="kk-cartbar__btn" href="{{ routes.cart_url }}">View bag</a>
-    {%- else -%}
-      <a class="kk-cartbar__btn" href="{{ routes.root_url | append: '/checkout' | replace: '//', '/' }}">Checkout</a>
-    {%- endif -%}
+    <a class="kk-cartbar__btn" href="{{ routes.root_url | append: '/checkout' | replace: '//', '/' }}">Checkout</a>
   </div>
 {%- endcapture -%}
 

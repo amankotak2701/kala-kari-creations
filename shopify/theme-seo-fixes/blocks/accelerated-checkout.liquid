@@ -19,8 +19,7 @@
 %}
 
 {% capture accelerated_checkout_button %}
-  {% comment %} Kala Kari: no "Buy it now" for items under the Rs 600 minimum order; they go through the cart. {% endcomment %}
-  {% if product != blank and form_obj != blank and product.price_min >= 60000 %}
+  {% if product != blank and form_obj != blank %}
     {{ form_obj | payment_button }}
   {% endif %}
 {% endcapture %}

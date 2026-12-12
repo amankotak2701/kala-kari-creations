@@ -252,7 +252,7 @@
   </div>
 </div>
 
-{%- comment -%} Kala Kari: minimum order value. Below it, checkout is disabled with a note. {%- endcomment -%}
+{%- comment -%} Kala Kari: orders under Rs 600 pay a Rs 100 small order fee (built into the India delivery rate). This note says so. {%- endcomment -%}
 {%- liquid
   assign kk_min_order = 60000
   assign kk_short = kk_min_order | minus: cart.total_price
@@ -263,8 +263,8 @@
 -%}
 {%- if kk_below_min -%}
   <p class="kk-min-order" role="status">
-    <strong>Minimum order value is {{ kk_min_order | money_without_trailing_zeros }}.</strong>
-    Add {{ kk_short | money_without_trailing_zeros }} more to check out.
+    <strong>A {{ 10000 | money_without_trailing_zeros }} small order fee applies to orders under {{ kk_min_order | money_without_trailing_zeros }}.</strong>
+    Add {{ kk_short | money_without_trailing_zeros }} more to avoid it. You can still check out now.
   </p>
 {%- endif -%}
 <div class="cart__ctas">
@@ -273,7 +273,7 @@
     id="checkout"
     class="cart__checkout-button button"
     name="checkout"
-    {% if cart == empty or kk_below_min %}
+    {% if cart == empty %}
       disabled
     {% endif %}
     form="cart-form"
@@ -283,7 +283,7 @@
     </span>
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and kk_below_min == false %}
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
     <div
       class="
         additional-checkout-buttons
