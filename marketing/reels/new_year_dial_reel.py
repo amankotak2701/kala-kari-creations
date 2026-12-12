@@ -36,9 +36,9 @@ DIAL_R = 760.0
 # shots: start frame, words on the rim, camera roll, scale, offset, hand angle start/end (deg, 0 = twelve)
 SHOTS = [
     (0, "COUNTING DOWN TO 2027", -14, 1.00, (-40, 60), -44, -36),
-    (60, "NEW DREAMS", 9, 1.12, (60, 20), -34, -26),
-    (121, "NEW COLOURS", -5, 1.30, (-10, -40), -24, -16),
-    (179, "NEW STORIES", 3, 0.96, (0, 40), -14, -6),
+    (60, "NEW ARRIVALS", 9, 1.12, (60, 20), -34, -26),
+    (121, "NEW CRAFTS", -5, 1.30, (-10, -40), -24, -16),
+    (179, "NEW ACCESSORIES", 3, 0.96, (0, 40), -14, -6),
     (232, "HELLO 2027", 0, 1.00, (0, 0), -5, 0),
 ]
 MIDNIGHT = 300
