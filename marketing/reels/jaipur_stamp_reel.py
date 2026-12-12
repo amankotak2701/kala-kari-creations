@@ -39,14 +39,15 @@ BROWN = (104, 52, 30)
 CREAM = (247, 232, 200)
 INK = (52, 22, 16)
 
-MAP_CUTS = [0, 5, 10]
-LETTERS = [("J", 15), ("A", 24), ("I", 31), ("P", 40), ("U", 48), ("R", 53)]
-WORD_T = 61
-BADGE_T, LABEL_T = 81, 111
+MAP_CUTS = [0, 4, 11]          # every change below lands on a drum hit in the track
+LETTERS = [("J", 19), ("A", 27), ("I", 34), ("P", 42), ("U", 48), ("R", 55)]
+WORD_T = 63
+BADGE_T, LABEL_T = 80, 110
 GRID_T = 141
-TILES = [((1, 1), 141, "P"), ((0, 0), 149, "P"), ((2, 2), 155, "P"), ((2, 0), 161, "P"), ((0, 2), 168, "P"),
-         ((1, 2), 175, "L"), ((1, 0), 181, "L"), ((2, 1), 189, "L"), ((0, 1), 193, "L")]
-END_T, END_FADE = 231, 12
+TILES = [((1, 1), 141, "P"), ((0, 0), 148, "P"), ((2, 2), 156, "P"), ((2, 0), 163, "P"), ((0, 2), 171, "P"),
+         ((1, 2), 179, "L"), ((1, 0), 186, "L"), ((2, 1), 194, "L"), ((0, 1), 202, "L")]
+SWAPS = [217, 232]          # photo tiles switch product on these hits
+END_T, END_FADE = 232, 8
 COLS = [0, 327, 753, 1080]
 ROWS = [0, 640, 1280, 1920]
 GRID_PHOTOS = {(1, 1): ["maroonolive-red.jpg", "maroonolive-green.jpg"],
@@ -505,13 +506,13 @@ def letters_frame(n):
         t = n - WORD_T
         gap = 168
         for i, st in enumerate(A["small"]):
-            k = ease((t - i * 1.5) / 5)
+            k = ease((t - (0 if i < 3 else 7)) / 3)          # JAI on one hit, PUR on the next
             if k <= 0:
                 continue
             cx = W / 2 + (i - 2.5) * gap
             paste_center(im, st, cx, 900 - 40 * (1 - k), scale=0.9 + 0.1 * k, angle=(i % 2 * 2 - 1) * 3, alpha=k)
         d = ImageDraw.Draw(im)
-        k = ease((t - 9) / 6)
+        k = ease((t - 9) / 4)
         if k > 0:
             f = font("pf600.ttf", 52)
             s = "THE  PINK  CITY"
@@ -555,7 +556,7 @@ def grid_frame(n):
         x0, x1, y0, y1 = COLS[c], COLS[c + 1], ROWS[r], ROWS[r + 1]
         if kind == "P":
             imgs = A["tiles"][(r, c)]
-            idx = ((n - t0) // 16) % len(imgs)
+            idx = sum(1 for t in SWAPS if n >= t) % len(imgs)
             canvas[y0:y1, x0:x1] = imgs[idx]
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).convert("RGBA")
     for (r, c), t0, kind in TILES:
@@ -574,9 +575,10 @@ def grid_frame(n):
 
 
 def frame(n):
-    if n < MAP_CUTS[-1] + 5:
+    if n < LETTERS[0][1]:
         shot = max(i for i, t in enumerate(MAP_CUTS) if t <= n)
-        return map_frame(shot, (n - MAP_CUTS[shot]) / 5)
+        nxt = MAP_CUTS[shot + 1] if shot + 1 < len(MAP_CUTS) else LETTERS[0][1]
+        return map_frame(shot, (n - MAP_CUTS[shot]) / (nxt - MAP_CUTS[shot]))
     if n < BADGE_T:
         return letters_frame(n).convert("RGB")
     if n < GRID_T:
