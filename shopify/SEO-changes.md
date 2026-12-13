@@ -797,3 +797,4 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 - Verified: all 4 lanyard products and the Jewellery & Accessories and Phone Lanyards collections are published on Online Store (4 products each).
 - Main menu: added "Accessories" (/collections/jewellery-accessories) with children "Jewellery & Accessories" and "Phone Lanyards" (/collections/lanyards), between Occasion and Shop All. All existing items kept.
 - Theme: "Kala Kari - Before Lanyards" is still MAIN; "Kala Kari - Lanyards Launch" unchanged (index.json 02c67ac8...). Owner asked to publish "Lanyards Launch" now.
+- Owner published "Kala Kari - Lanyards Launch" (now MAIN). Verified homepage (index.json 02c67ac8...), accessory product template, cart notes; all 4 lanyards use template "accessory" and are available for sale.
