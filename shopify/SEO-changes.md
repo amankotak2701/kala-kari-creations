@@ -792,3 +792,8 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 - Fixed: Olive Green Jaipuri Print 2-Piece Suit Set, size M (added later) had no SKU; set KK-JP-2PC-002-M.
 - Shipping: India-only (shipsToCountries = IN). Rates verified (under 600 = 199, 600+ = 99, origin Orchid Heaven). Removed the "orders outside India" sentence from /pages/shipping-policy since the store does not ship abroad.
 - Menus, collections (24 live, 2 lanyard ones scheduled), discounts (WELCOME10 active; NAV10 and Diwali expired) checked OK.
+
+## Lanyards launch (13 Dec 2026, 23:59 IST)
+- Verified: all 4 lanyard products and the Jewellery & Accessories and Phone Lanyards collections are published on Online Store (4 products each).
+- Main menu: added "Accessories" (/collections/jewellery-accessories) with children "Jewellery & Accessories" and "Phone Lanyards" (/collections/lanyards), between Occasion and Shop All. All existing items kept.
+- Theme: "Kala Kari - Before Lanyards" is still MAIN; "Kala Kari - Lanyards Launch" unchanged (index.json 02c67ac8...). Owner asked to publish "Lanyards Launch" now.
