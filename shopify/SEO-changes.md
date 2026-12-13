@@ -798,3 +798,8 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 - Main menu: added "Accessories" (/collections/jewellery-accessories) with children "Jewellery & Accessories" and "Phone Lanyards" (/collections/lanyards), between Occasion and Shop All. All existing items kept.
 - Theme: "Kala Kari - Before Lanyards" is still MAIN; "Kala Kari - Lanyards Launch" unchanged (index.json 02c67ac8...). Owner asked to publish "Lanyards Launch" now.
 - Owner published "Kala Kari - Lanyards Launch" (now MAIN). Verified homepage (index.json 02c67ac8...), accessory product template, cart notes; all 4 lanyards use template "accessory" and are available for sale.
+
+## Health check after launch (14 Dec 2026)
+- Live theme "Kala Kari - Lanyards Launch"; shipping rate active with Orchid Heaven origin; all live collections have products (diwali-sale intentionally hidden).
+- 4 products were deleted by the owner on 12 Dec: Ajrakh Handblock Print Silk Long Kurti with Kutchi Work, Ivory Sleeveless Mul Cotton Kurta Set, Black and White Cotton Co-Ord Set, Ivory and Red Jaipuri Handblock Print 2-Piece Suit Set. Added 301 redirects: to /collections/kutchi-work, /collections/mul-cotton, /collections/co-ord-sets, /collections/jaipuri-prints. Still named and linked in 6 blog posts (co-ord styling, office wear x2, Ajrakh, care guide, gift guide, winter layering).
+- New sizes added 12 Dec had no SKU; set: KK-KT-KUR-001-XL/-2XL, KK-CK-KUR-001-L, KK-CK-KUR-002-2XL, KK-HC-TUN-003-XL, KK-ML-PNT-001-S. No duplicates.
