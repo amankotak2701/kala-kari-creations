@@ -12,20 +12,20 @@
     "kk_slideshow": {
       "type": "kk-slideshow",
       "blocks": {
-        "s_new": {
+        "s_latest": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_j95hnnj95hnnj95h.png",
+            "image": "shopify://shop_images/green-indigo-ajrakh-handblock-print-cotton-long-kurti-front-1-kala-kari.jpg",
             "layout": "split",
             "focal": "center top",
-            "eyebrow": "Just landed · New arrivals",
-            "heading": "Fresh off the loom,",
-            "heading_italic": "new for the season.",
-            "text": "Chanderi, Jamdani silk and pure mul cotton 3-piece suit sets — embroidered, block-printed and finished by hand.",
-            "button_label": "Shop new arrivals",
-            "button_link": "shopify://collections/new-arrivals",
-            "button2_label": "3-piece suit sets",
-            "button2_link": "shopify://collections/3-piece-dresses"
+            "eyebrow": "Just landed · Latest drop",
+            "heading": "New kurtis, shirts & sets,",
+            "heading_italic": "made by hand.",
+            "text": "Ajrakh and Jaipuri hand-block prints, pink chikankari on mul cotton, hand-printed Chanderi shirts and a lace-trim co-ord set. Often just one piece per size.",
+            "button_label": "Shop the latest drop",
+            "button_link": "shopify://collections/latest-drop",
+            "button2_label": "All new arrivals",
+            "button2_link": "shopify://collections/new-arrivals"
           }
         },
         "s_tops": {
@@ -110,8 +110,8 @@
         }
       },
       "block_order": [
+        "s_latest",
         "s_lanyards",
-        "s_new",
         "s_tops",
         "s1",
         "s2",
@@ -145,6 +145,17 @@
     "kk_new_in": {
       "type": "kk-new-in",
       "blocks": {
+        "reel_latest": {
+          "type": "reel",
+          "settings": {
+            "title": "Latest drop",
+            "collection": "latest-drop",
+            "types": "",
+            "limit": 8,
+            "link_label": "Shop the latest drop",
+            "link": "shopify://collections/latest-drop"
+          }
+        },
         "reel_festive": {
           "type": "reel",
           "settings": {
@@ -154,17 +165,6 @@
             "limit": 9,
             "link_label": "Shop all 3-piece suit sets",
             "link": "shopify://collections/3-piece-dresses"
-          }
-        },
-        "reel_dresses": {
-          "type": "reel",
-          "settings": {
-            "title": "Denim & midi dresses",
-            "collection": "new-arrivals",
-            "types": "Kurtis, 2-Piece Sets",
-            "limit": 6,
-            "link_label": "Shop all new arrivals",
-            "link": "shopify://collections/new-arrivals"
           }
         },
         "reel_tops": {
@@ -191,16 +191,16 @@
         }
       },
       "block_order": [
+        "reel_latest",
         "reel_festive",
-        "reel_dresses",
         "reel_tops",
         "reel_lanyards"
       ],
       "settings": {
         "eyebrow": "Just landed",
-        "heading": "New dresses, tops",
-        "heading_italic": "& phone lanyards.",
-        "text": "Tap through the new pieces — hand-embroidered Chanderi and Jamdani silk dresses, denim and chambray midis, mirror-work tunics, Jaipuri short tops and our first handmade phone lanyards.",
+        "heading": "Our latest drop,",
+        "heading_italic": "just landed.",
+        "text": "Tap through the newest pieces: an Ajrakh long kurti, a pink chikankari mul kurti, hand-printed Chanderi shirts, a lace-trim co-ord set, a Jaipuri suit set, plus our handmade phone lanyards.",
         "seconds": 5,
         "show_grid": true,
         "grid_heading": "Shop every new piece",
