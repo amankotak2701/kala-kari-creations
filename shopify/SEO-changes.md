@@ -814,3 +814,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - 3 Jan: how-to-wear-a-phone-lanyard
 - 10 Jan: uttarayan-makar-sankranti-outfit-ideas
 - 17 Jan: republic-day-outfit-ideas
+- 14 Dec health check: all 61 products clean; fixed wrong product link in republic-day-outfit-ideas (mustard-pure-mul-... -> mustard-mul-cotton-paisley-embroidered-3-piece-suit-set). Shipping rates, theme, discounts OK.
