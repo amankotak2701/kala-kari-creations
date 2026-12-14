@@ -818,3 +818,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## New product (14 Dec 2026)
 - Coffee Brown Jaipuri Handblock Print Cotton 3-Piece Suit Set (gid 8553781788880), 6XL only, Rs 1,800, stock 1, SKU KK-JP-3PC-015-6XL, 0.8 kg. 3 photos (webp->jpg, alt text), SEO title/description, linked size option, published to Online Store, POS, Facebook & Instagram, Google. Collections: new-arrivals (first), jaipuri-prints (added to hand-picked sources), 3-piece-dresses, office-wear, everyday-cotton (automatic).
+- Green Bandhani Leheriya Print Chanderi Long Shirt with Inner Slip (gid 8553782739152), M/L/XL/2XL, Rs 1,300, 1 each, SKUs KK-CH-SHT-002-M/L/XL/2XL, 0.4 kg. 3 photos with alt text, SEO, linked sizes, published to 4 channels. Collections: new-arrivals (hand-picked), tunics-shirts-shrugs, chanderi, pair-with, office-wear, everyday-cotton (automatic).
