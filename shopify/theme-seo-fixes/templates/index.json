@@ -334,9 +334,9 @@
           "type": "tile",
           "settings": {
             "collection": "kurtis",
-            "image": "shopify://shop_images/ajrakhsilkkutchiprint.jpg",
+            "image": "shopify://shop_images/white-pink-lucknowi-chikankari-mul-cotton-long-kurti-front-1-kala-kari.jpg",
             "title": "Kurtis",
-            "note": "Shop now",
+            "note": "New pieces in",
             "link": ""
           }
         },
@@ -344,9 +344,9 @@
           "type": "tile",
           "settings": {
             "collection": "2-piece-sets",
-            "image": "shopify://shop_images/2piecelavendarrayon1.jpg",
+            "image": "shopify://shop_images/black-cotton-lace-trim-co-ord-set-rooftop-2-kala-kari.jpg",
             "title": "2-Piece Sets",
-            "note": "Shop now",
+            "note": "New pieces in",
             "link": ""
           }
         },
@@ -468,7 +468,7 @@
         "craft_jaipuri": {
           "type": "craft",
           "settings": {
-            "image": "shopify://shop_images/babypinkjaipuriprint.jpg",
+            "image": "shopify://shop_images/coffee-brown-jaipuri-handblock-print-cotton-3-piece-suit-set-1-kala-kari.jpg",
             "collection": "jaipuri-prints",
             "region": "Jaipur",
             "native": "ठप्पा छपाई",
@@ -530,7 +530,16 @@
         "heading": "Tradition, Beautifully Worn — the film",
         "video": "shopify://files/videos/Kalakari_film_web.mp4",
         "video_url": "https://cdn.shopify.com/videos/c/vp/c5d2e4ec38144fe2abd415a0b8b52128/c5d2e4ec38144fe2abd415a0b8b52128.HD-720p-1.6Mbps-96895839.mp4",
-        "caption": "Chikankari, Jaipuri & Kutchi craft · original score"
+        "caption": "Chikankari, Jaipuri & Kutchi craft · original score",
+        "picks_heading": "From the film to your wardrobe · the latest drop",
+        "collection": "latest-drop",
+        "limit": 7,
+        "tag1": "New",
+        "link1_label": "Shop the latest drop",
+        "collection2": "lanyards",
+        "limit2": 4,
+        "tag2": "Lanyard",
+        "link2_label": "Shop phone lanyards"
       }
     },
     "kk_process": {
