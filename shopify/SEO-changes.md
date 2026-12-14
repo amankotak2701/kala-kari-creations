@@ -807,3 +807,10 @@ Checked all 61 products, 24 collections, the pages and the blog posts.
 - 14 Dec: main menu Accessories child "Jewellery & Accessories" renamed to "All Accessories" (same link /collections/jewellery-accessories). Other items unchanged.
 - 14 Dec: owner chose to remove the "All Accessories" child for now; Accessories menu now has only "Phone Lanyards". The Accessories heading still links to /collections/jewellery-accessories. Re-add an "All Accessories" child when jewellery is added.
 - 14 Dec health check: 61 products live (57 clothing + 4 lanyards), no duplicate SKUs, all with stock in at least one size. Fixed: Cream Jamdani Silk Deer Motif 3-Piece Suit Set new 2XL size had no SKU, set KK-JD-3PC-002-2XL. Theme, shipping rate, collections, WELCOME10 OK. 20 Dec post (short-kurti-with-jeans) links only to live products; it is the last scheduled post.
+
+## Weekly blog posts scheduled, round 2 (14 Dec 2026)
+Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags and links to in-stock products, collections and other posts:
+- 27 Dec: new-year-party-ethnic-outfit-ideas
+- 3 Jan: how-to-wear-a-phone-lanyard
+- 10 Jan: uttarayan-makar-sankranti-outfit-ideas
+- 17 Jan: republic-day-outfit-ideas
