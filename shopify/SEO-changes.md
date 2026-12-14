@@ -815,3 +815,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - 10 Jan: uttarayan-makar-sankranti-outfit-ideas
 - 17 Jan: republic-day-outfit-ideas
 - 14 Dec health check: all 61 products clean; fixed wrong product link in republic-day-outfit-ideas (mustard-pure-mul-... -> mustard-mul-cotton-paisley-embroidered-3-piece-suit-set). Shipping rates, theme, discounts OK.
+
+## New product (14 Dec 2026)
+- Coffee Brown Jaipuri Handblock Print Cotton 3-Piece Suit Set (gid 8553781788880), 6XL only, Rs 1,800, stock 1, SKU KK-JP-3PC-015-6XL, 0.8 kg. 3 photos (webp->jpg, alt text), SEO title/description, linked size option, published to Online Store, POS, Facebook & Instagram, Google. Collections: new-arrivals (first), jaipuri-prints (added to hand-picked sources), 3-piece-dresses, office-wear, everyday-cotton (automatic).
