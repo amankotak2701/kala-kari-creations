@@ -528,18 +528,9 @@
       "settings": {
         "eyebrow": "The brand film",
         "heading": "Tradition, Beautifully Worn — the film",
-        "video": "shopify://files/videos/Kalakari_film_web.mp4",
-        "video_url": "https://cdn.shopify.com/videos/c/vp/c5d2e4ec38144fe2abd415a0b8b52128/c5d2e4ec38144fe2abd415a0b8b52128.HD-720p-1.6Mbps-96895839.mp4",
-        "caption": "Chikankari, Jaipuri & Kutchi craft · original score",
-        "picks_heading": "From the film to your wardrobe · the latest drop",
-        "collection": "latest-drop",
-        "limit": 7,
-        "tag1": "New",
-        "link1_label": "Shop the latest drop",
-        "collection2": "lanyards",
-        "limit2": 4,
-        "tag2": "Lanyard",
-        "link2_label": "Shop phone lanyards"
+        "video": "shopify://files/videos/Kalakari_film_web_v4.mp4",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/6134f9f88c5845839ec8cd7f50b02588/6134f9f88c5845839ec8cd7f50b02588.HD-720p-1.6Mbps-105132949.mp4",
+        "caption": "Chikankari, Jaipuri & Kutchi craft · the latest drop · original score"
       }
     },
     "kk_process": {
