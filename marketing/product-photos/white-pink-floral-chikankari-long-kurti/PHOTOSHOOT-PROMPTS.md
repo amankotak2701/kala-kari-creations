@@ -1,4 +1,4 @@
-# White Lucknowi Chikankari Long Kurti with Pink and Green Floral Handwork: Gemini photoshoot prompts
+# White Lucknowi Chikankari Kurti with Pink and Green Floral Handwork: Gemini photoshoot prompts
 
 Upload `reference/1-full-front.jpg`, `reference/2-front-embroidery.jpg`,
 `reference/4-sleeve-detail.jpg` and `reference/5-back.jpg` with every prompt.
@@ -10,7 +10,7 @@ Paste the base description, then one shot. Use a new chat for each shot.
 
 Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair or a low bun with a few loose strands) wearing EXACTLY this kurti, reproduced faithfully:
 
-- **Length, very important:** a straight long kurti whose hem falls JUST BELOW THE KNEE, with long side slits. NOT ankle-length and NOT above the knee.
+- **Length, very important:** a straight KNEE-LENGTH kurti. The hem sits just 2-3 inches below the kneecap, so the whole lower calf, the ankles and about 12 inches of the pants are clearly visible below it. Side slits start at the hip. It is NOT a long or ankle-length kurti, NOT an anarkali and NOT a dress.
 - **Fabric and colour:** soft, fluid pure white fabric (a modal-cotton feel) with a gentle natural sheen and soft drape. Clean white, not cream or ivory.
 - **Embroidery style:** Lucknowi hand embroidery in coloured thread: dense, slightly raised long-and-short satin stitch for the flowers and fine chain stitch with tiny knotted leaves for the vines. It looks hand-made, with slight thread texture and sheen.
 - **Thread colours:**
@@ -30,7 +30,7 @@ Use the uploaded photos only as a reference for the outfit. Create a new profess
 - **Sleeves:** wide, straight three-quarter sleeves. A vertical vine of three large pink flowers with green leaves runs down the outer side of each sleeve from the shoulder, and a border of small pink star flowers and green vines runs around each sleeve hem.
 - **Back:** mostly plain white, with one large floral bouquet (pink paisley centre, surrounded by flowers and vines) at the centre of the upper back. The sleeve vines and side-slit vines continue on the back.
 - **Styling:** straight white or soft pink cotton pants, small silver jhumkas or pearl studs, a few thin silver bangles, white or pastel juttis, a small bindi.
-- **Do NOT:** add a dupatta, mirrors, sequins, gota or lace; use white-on-white chikankari only (the embroidery must be pink and green); change the white base; make it ankle-length or short; or show any tag, label, logo or text.
+- **Do NOT:** add a dupatta, mirrors, sequins, gota or lace; use white-on-white chikankari only (the embroidery must be pink and green); change the white base; make it long, calf-length or ankle-length (or above the knee); or show any tag, label, logo or text.
 
 Photorealistic fashion catalogue photography, true-to-life colour, sharp embroidery and thread texture, 4:5 vertical unless stated.
 
@@ -51,11 +51,11 @@ Photorealistic fashion catalogue photography, true-to-life colour, sharp embroid
 
 ## If Gemini changes the design, reply
 
-"Match the reference exactly: a pure white, straight long kurti ending just below the knee, with side slits. The round neck has a teardrop keyhole and a white loop button. The hand embroidery is two-tone pink (fuchsia to baby pink) satin-stitch daisies and star flowers with green chain-stitch vines and tiny leaves, laid out as: a curved garland around the neckline tapering to a point on the chest; a large round medallion with a pink paisley centre at the waist; a smaller bouquet near the front hem; slim flower vines along both side slits; a vertical three-flower vine down each three-quarter sleeve with a star-flower border at the sleeve hem; and one bouquet on the upper back. No other colours or decoration."
+"Match the reference exactly: a pure white, straight knee-length kurti whose hem sits 2-3 inches below the kneecap, with side slits. The round neck has a teardrop keyhole and a white loop button. The hand embroidery is two-tone pink (fuchsia to baby pink) satin-stitch daisies and star flowers with green chain-stitch vines and tiny leaves, laid out as: a curved garland around the neckline tapering to a point on the chest; a large round medallion with a pink paisley centre at the waist; a smaller bouquet near the front hem; slim flower vines along both side slits; a vertical three-flower vine down each three-quarter sleeve with a star-flower border at the sleeve hem; and one bouquet on the upper back. No other colours or decoration."
 
 ## If it comes out the wrong length, reply
 
-"The kurti must end just below the knee, not at the ankle and not above the knee."
+"Make the kurti much shorter: the hem must sit only 2-3 inches below the kneecap. The whole lower calf, the ankles and the pants must be clearly visible below the hem. Not calf-length, not ankle-length."
 
 ## If the embroidery looks printed or flat, reply
 
