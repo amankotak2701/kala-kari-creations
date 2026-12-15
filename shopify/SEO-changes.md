@@ -849,3 +849,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Small order fee limit changed ₹600 → ₹500 (owner asked for 500): India market value-based rates (₹199 up to 499.99, ₹99 from 500), backup delivery profile conditions, Shipping Policy page text.
 - Theme copy "Kala Kari - Fee Under 500" (139550228688): cart-summary.liquid kk_min_order 50000 (md5 a9412c47...). Owner to publish.
 - Owner still to update Settings → Policies → Shipping policy text (₹600 → ₹500).
+- Owner published "Kala Kari - Fee Under 500" (MAIN, 139550228688). Verified cart-summary.liquid a9412c47... and index.json unchanged.
