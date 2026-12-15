@@ -289,7 +289,7 @@ def build():
     A["end"] = [
         text_layer([(0, "KALA KARI CREATIONS", font("in500.ttf", 44), cream, 1)], 80),
         text_layer([(0, "NEW ARRIVALS ARE HERE", font("in500.ttf", 22), (200, 190, 176), 1)], 40),
-        text_layer([(0, "13 handcrafted pieces, just landed", font("nr400.ttf", 56), cream, 0)], 90),
+        text_layer([(0, "Handcrafted pieces, just landed", font("nr400.ttf", 56), cream, 0)], 90),
         text_layer([(0, "FLAT 10% OFF", font("pf700.ttf", 110), GOLD, 0)], 150),
         text_layer([(0, "on your first order  ·  code WELCOME10", font("in500.ttf", 30), cream, 0)], 60),
     ]
