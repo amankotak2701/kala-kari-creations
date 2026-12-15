@@ -3,11 +3,11 @@
   item count, total and a Checkout button. Hidden on the cart page and while the product page's own
   add-to-cart bar (snippets/kk-sticky-cart) is showing. Refreshes itself after any cart change by
   re-fetching /cart?view=kk-bar (templates/cart.kk-bar), which renders this snippet with inner_only.
-  Under Rs 600 the count line says how much more to add to avoid the Rs 100 small order fee.
+  Under Rs 500 the count line says how much more to add to avoid the Rs 100 small order fee.
   Accepts: inner_only (true returns just the bar contents).
 {%- endcomment -%}
 {%- liquid
-  assign kk_min_order = 60000
+  assign kk_min_order = 50000
   assign kk_short = kk_min_order | minus: cart.total_price
 -%}
 {%- capture inner -%}
