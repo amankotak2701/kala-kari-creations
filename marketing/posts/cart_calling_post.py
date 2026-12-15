@@ -41,7 +41,7 @@ PRESETS = {
                            (1268, 668), (1272, 712), (1242, 744), (1180, 756), (1108, 756), (1056, 746), (1008, 734),
                            (988, 702)]],
                    ellipses=[]),
-    "navy": dict(crop=(328, 103, 1248, 1330), keep="light", wall=(122, 52, 24),   # deep royal blue wall
+    "navy": dict(crop=(328, 103, 1248, 1330), keep="light", wall=(122, 52, 24), theme="navy",   # blue set
                  polys=[[(676, 1395), (720, 1345), (790, 1305), (860, 1270), (905, 1255), (960, 1220), (1010, 1200),
                          (1060, 1205), (1082, 1250), (1040, 1288), (962, 1312), (936, 1366), (900, 1402),
                          (830, 1442), (790, 1464), (740, 1452), (690, 1422)]],
@@ -49,6 +49,17 @@ PRESETS = {
 }
 RAIL = 56                               # frame width
 WALL = (34, 30, 150)                    # BGR wall colour (deep red)
+# accent colours (RGB) for the bag, badge and type; a preset can swap them to match its wall
+THEME = dict(rope=((128, 32, 48), (96, 20, 34)), rope_back=((92, 22, 34), (70, 14, 24)),
+             tissue=((226, 190, 118), (242, 220, 170), (240, 200, 190)),
+             bag=((246, 238, 222), (222, 210, 190), (200, 186, 164)), band=(238, 228, 210), fold=(214, 200, 176),
+             crease=(180, 164, 140), logo="full", badge_dark=(14, 14, 16), badge=(214, 40, 44),
+             badge_text=(255, 246, 240), soft=(255, 236, 232), shade=(40, 0, 0))
+NAVY_THEME = dict(rope=((236, 206, 128), (196, 160, 82)), rope_back=((176, 144, 76), (140, 112, 56)),
+                  tissue=((226, 190, 118), (242, 226, 186), (176, 200, 236)),
+                  bag=((24, 38, 92), (18, 28, 70), (14, 22, 56)), band=(30, 46, 104), fold=(196, 156, 82),
+                  crease=(10, 16, 44), logo="gold", badge_dark=(10, 18, 46), badge=(212, 166, 70),
+                  badge_text=(18, 26, 64), soft=(232, 240, 255), shade=(0, 8, 34))
 
 
 def font(fam, w, size, style="normal"):
@@ -209,7 +220,7 @@ def table_and_bag(canvas):
     tx0, tx1, ty = 330, 690, 1236
     # shadow on the wall
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rectangle((tx0 + 20, ty + 10, tx1 + 26, H), fill=(40, 0, 0, 120))
+    ImageDraw.Draw(sh).rectangle((tx0 + 20, ty + 10, tx1 + 26, H), fill=THEME["shade"] + (120,))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24)))
     # legs and apron
     for lx in (tx0 + 30, tx1 - 58):
@@ -237,7 +248,7 @@ def shopping_bag(table_y):
     top, bot = 1000 * S, table_y * S
     gx = 46 * S                                      # gusset depth (to the right, receding)
     rise = 12 * S                                    # perspective: the far edge sits a little higher
-    ivory, ivory_d, ivory_dd = (246, 238, 222), (222, 210, 190), (200, 186, 164)
+    ivory, ivory_d, ivory_dd = THEME["bag"]
     # contact shadow on the table
     sh = Image.new("RGBA", L.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).ellipse((fx0 - 14 * S, bot - 12 * S, fx1 + gx + 30 * S, bot + 14 * S), fill=(10, 4, 2, 150))
@@ -252,7 +263,7 @@ def shopping_bag(table_y):
         for j in range(0, 40, 2):                      # the twist
             px, py = pts[j]
             d.line([(px - w * 0.3, py - w * 0.35), (px + w * 0.3, py + w * 0.35)], fill=col2, width=max(1, w // 3))
-    rope(fx0 + 66 * S + gx * 0.6, fx1 - 66 * S + gx * 0.6, top - rise + 6 * S, 64 * S, (92, 22, 34), (70, 14, 24), 6 * S)
+    rope(fx0 + 66 * S + gx * 0.6, fx1 - 66 * S + gx * 0.6, top - rise + 6 * S, 64 * S, *THEME["rope_back"], 6 * S)
     # inside of the bag (seen over the front edge) and tissue paper
     d.polygon([(fx0, top), (fx1, top), (fx1 + gx, top - rise), (fx0 + gx, top - rise)], fill=(60, 44, 36))
     rng = np.random.default_rng(4)
@@ -260,7 +271,7 @@ def shopping_bag(table_y):
         cx = fx0 + (22 + 26 * k) * S + rng.uniform(-6, 6) * S
         hgt = rng.uniform(22, 40) * S
         wd = rng.uniform(30, 40) * S
-        col = [(226, 190, 118), (242, 220, 170), (240, 200, 190)][k % 3]
+        col = THEME["tissue"][k % 3]
         pts = [(cx - wd, top + 2 * S)]
         for j in range(1, 6):
             t = j / 6
@@ -277,7 +288,7 @@ def shopping_bag(table_y):
     d.polygon([(fx1, top), (mid, top - rise / 2 + 26 * S), (mid, bot - rise / 2), (fx1, bot)], fill=ivory_d)
     d.polygon([(mid, top - rise / 2 + 26 * S), (fx1 + gx, top - rise), (fx1 + gx, bot - rise), (mid, bot - rise / 2)],
               fill=ivory_dd)
-    d.line([(mid, top - rise / 2 + 26 * S), (mid, bot - rise / 2)], fill=(180, 164, 140), width=S)
+    d.line([(mid, top - rise / 2 + 26 * S), (mid, bot - rise / 2)], fill=THEME["crease"], width=S)
     # front panel with a soft left-lit gradient
     front = Image.new("RGBA", (fx1 - fx0, bot - top), ivory + (255,))
     a = np.asarray(front, np.float32).copy()
@@ -288,12 +299,12 @@ def shopping_bag(table_y):
     front = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     L.alpha_composite(front, (fx0, top))
     # folded-over top band
-    d.rectangle((fx0, top, fx1, top + 22 * S), fill=(238, 228, 210))
-    d.line([(fx0, top + 22 * S), (fx1, top + 22 * S)], fill=(214, 200, 176), width=S)
+    d.rectangle((fx0, top, fx1, top + 22 * S), fill=THEME["band"])
+    d.line([(fx0, top + 22 * S), (fx1, top + 22 * S)], fill=THEME["fold"], width=S)
     # gold foil strip at the bottom
     d.rectangle((fx0, bot - 16 * S, fx1, bot - 10 * S), fill=(196, 156, 82))
     # the logo
-    logo = Image.open(LOGO_FULL).convert("RGBA")
+    logo = Image.open(LOGO_FULL if THEME["logo"] == "full" else LOGO).convert("RGBA")
     lw = int(150 * S)
     logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
     L.alpha_composite(logo, (int((fx0 + fx1) / 2 - lw / 2), int(top + (bot - top) * 0.55 - logo.height / 2)))
@@ -302,7 +313,7 @@ def shopping_bag(table_y):
         d.ellipse((ex - 7 * S, top + 30 * S, ex + 7 * S, top + 44 * S), fill=(176, 140, 70), outline=(120, 90, 40),
                   width=S)
         d.ellipse((ex - 3 * S, top + 34 * S, ex + 3 * S, top + 40 * S), fill=(40, 26, 20))
-    rope(fx0 + 66 * S, fx1 - 66 * S, top + 37 * S, 94 * S, (128, 32, 48), (96, 20, 34), 7 * S)
+    rope(fx0 + 66 * S, fx1 - 66 * S, top + 37 * S, 94 * S, *THEME["rope"], 7 * S)
     # a faint highlight down the front's left edge and a crease shadow at the right edge
     hl = Image.new("RGBA", L.size, (0, 0, 0, 0))
     hd = ImageDraw.Draw(hl)
@@ -326,23 +337,24 @@ def typography(lay):
     d.text((54, 1104), "calling", font=font("poppins", 700, 88), fill=white)
     # the offer badge
     bx, by = 690, 1010
-    d.rectangle((bx, by, bx + 150, by + 112), fill=(14, 14, 16, 255))
-    d.rectangle((bx + 150, by, bx + 330, by + 112), fill=(214, 40, 44, 255))
+    d.rectangle((bx, by, bx + 150, by + 112), fill=THEME["badge_dark"] + (255,))
+    d.rectangle((bx + 150, by, bx + 330, by + 112), fill=THEME["badge"] + (255,))
+    bt = THEME["badge_text"] + (255,)
     d.text((bx + 75, by + 36), "WELCOME", font=font("poppins", 800, 24), fill=white, anchor="mm")
     d.text((bx + 75, by + 76), "OFFER", font=font("poppins", 800, 31), fill=white, anchor="mm")
-    d.text((bx + 166, by + 30), "Flat", font=font("poppins", 600, 21), fill=white, anchor="lm")
-    d.text((bx + 166, by + 74), "10%", font=font("poppins", 800, 52), fill=white, anchor="lm")
-    d.text((bx + 280, by + 84), "off", font=font("poppins", 700, 24), fill=white, anchor="lm")
+    d.text((bx + 166, by + 30), "Flat", font=font("poppins", 600, 21), fill=bt, anchor="lm")
+    d.text((bx + 166, by + 74), "10%", font=font("poppins", 800, 52), fill=bt, anchor="lm")
+    d.text((bx + 280, by + 84), "off", font=font("poppins", 700, 24), fill=bt, anchor="lm")
     cx = bx + 165
     d.text((cx, by + 150), "IS LIVE", font=font("poppins", 700, 38), fill=white, anchor="mm")
     fo = font("poppins", 500, 22)
     fr = ImageFont.truetype(RUPEE, 18)
-    d.text((cx, by + 194), "Code WELCOME10", font=font("poppins", 600, 24), fill=(255, 236, 232, 255), anchor="mm")
+    d.text((cx, by + 194), "Code WELCOME10", font=font("poppins", 600, 24), fill=THEME["soft"] + (255,), anchor="mm")
     parts = [("first order above ", fo), ("\u20b9", fr), ("999", fo)]
     tw = sum(d.textlength(t, font=f) for t, f in parts)
     x = cx - tw / 2
     for t, f in parts:
-        d.text((x, by + 226), t, font=f, fill=(255, 236, 232, 255), anchor="lm")
+        d.text((x, by + 226), t, font=f, fill=THEME["soft"] + (255,), anchor="lm")
         x += d.textlength(t, font=f)
     d.text((cx, by + 266), "kalakaricreations.com", font=font("poppins", 600, 24), fill=white, anchor="mm")
     d.text((50, 1300), "*T&C Apply", font=font("poppins", 400, 18), fill=(255, 230, 226, 230))
@@ -356,6 +368,8 @@ def main():
     CROP = P["crop"]
     global WALL
     WALL = P.get("wall", WALL)
+    if P.get("theme") == "navy":
+        THEME.update(NAVY_THEME)
     photo = unmark(cv2.imread(src))
     canvas = wall()
     # the photo inside the frame, its café background toned towards warm ochre
@@ -432,7 +446,7 @@ def main():
     img = Image.fromarray(cv2.cvtColor(np.clip(np.nan_to_num(canvas), 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)).convert("RGBA")
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     typography(lay)
-    soft = Image.new("RGBA", (W, H), (40, 0, 0, 0))
+    soft = Image.new("RGBA", (W, H), THEME["shade"] + (0,))
     soft.putalpha(lay.getchannel("A").filter(ImageFilter.GaussianBlur(6)).point(lambda v: int(v * 0.35)))
     img.alpha_composite(soft, (2, 3))
     img.alpha_composite(lay)
