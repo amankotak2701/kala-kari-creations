@@ -41,13 +41,14 @@ PRESETS = {
                            (1268, 668), (1272, 712), (1242, 744), (1180, 756), (1108, 756), (1056, 746), (1008, 734),
                            (988, 702)]],
                    ellipses=[]),
-    "navy": dict(crop=(328, 103, 1248, 1330), keep="light",
+    "navy": dict(crop=(328, 103, 1248, 1330), keep="light", wall=(122, 52, 24),   # deep royal blue wall
                  polys=[[(676, 1395), (720, 1345), (790, 1305), (860, 1270), (905, 1255), (960, 1220), (1010, 1200),
                          (1060, 1205), (1082, 1250), (1040, 1288), (962, 1312), (936, 1366), (900, 1402),
                          (830, 1442), (790, 1464), (740, 1452), (690, 1422)]],
                  ellipses=[]),
 }
 RAIL = 56                               # frame width
+WALL = (34, 30, 150)                    # BGR wall colour (deep red)
 
 
 def font(fam, w, size, style="normal"):
@@ -69,7 +70,7 @@ def unmark(a):
 def wall():
     rng = np.random.default_rng(2)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    base = np.array([34, 30, 150], np.float32)                      # BGR deep red
+    base = np.array(WALL, np.float32)                               # BGR, deep red unless the preset says
     light = 1.08 - 0.32 * (((x - W * 0.5) / W) ** 2 + ((y - H * 0.38) / H) ** 2) * 2.2
     a = base[None, None] * light[..., None]
     g = cv2.resize(rng.random((H // 6, W // 6)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
@@ -353,6 +354,8 @@ def main():
     MASK = sys.argv[3]
     P = PRESETS[sys.argv[4] if len(sys.argv) > 4 else "wine"]
     CROP = P["crop"]
+    global WALL
+    WALL = P.get("wall", WALL)
     photo = unmark(cv2.imread(src))
     canvas = wall()
     # the photo inside the frame, its café background toned towards warm ochre
