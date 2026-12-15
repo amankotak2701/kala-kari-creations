@@ -32,16 +32,18 @@ CARDS = [
     ("new-arrivals-dec/03-coffee-brown-jaipuri-suit.jpg", 0.5, 0.45, 1.0, -1.5, "JAIPURI SUIT SET"),
     ("new-arrivals-dec/04-coral-pink-chikankari-short-kurti.jpg", 0.5, 0.45, 1.0, 3.0, "CHIKANKARI SHORT KURTI"),
     ("new-arrivals-dec/05-black-lace-trim-coord.jpg", 0.5, 0.45, 1.0, -2.5, "LACE TRIM CO-ORD SET"),
+    ("new-arrivals-dec/15-mustard-embroidered-yoke-suit.jpg", 0.5, 0.45, 1.0, 2.0, "EMBROIDERED SUIT SET"),
     ("new-arrivals-dec/06-green-leheriya-chanderi-shirt.jpg", 0.5, 0.45, 1.0, 1.5, "LEHERIYA CHANDERI SHIRT"),
     ("new-arrivals-dec/07-red-ajrakh-long-kurti.jpg", 0.5, 0.45, 1.0, -3.0, "AJRAKH LONG KURTI"),
     ("new-arrivals-dec/08-brown-chanderi-coin-shirt.jpg", 0.5, 0.45, 1.0, 2.0, "HAND-PRINTED CHANDERI SHIRT"),
     ("new-arrivals-dec/09-green-indigo-ajrakh-long-kurti.jpg", 0.5, 0.45, 1.0, -2.0, "AJRAKH LONG KURTI"),
+    ("new-arrivals-dec/14-pink-embroidered-pintuck-suit.jpg", 0.5, 0.45, 1.0, -2.5, "PINTUCK EMBROIDERED SUIT"),
     ("new-arrivals-dec/10-wine-zigzag-strappy-top.jpg", 0.5, 0.45, 1.0, 2.5, "BLOCK PRINT STRAPPY TOP"),
     ("new-arrivals-dec/11-black-tassel-short-top.jpg", 0.5, 0.45, 1.0, -1.5, "TASSEL TIE SHORT TOP"),
     ("new-arrivals-dec/12-maroon-sleeveless-long-kurti.jpg", 0.5, 0.45, 1.0, 3.0, "BLOCK PRINT LONG KURTI"),
     ("new-arrivals-dec/13-teal-angrakha-suit.jpg", 0.5, 0.45, 1.0, -2.0, "ANGRAKHA SUIT SET"),
 ]
-LAND = [int(round(21 + 11.35 * i)) for i in range(len(CARDS))]   # one card on every half-beat
+LAND = [int(round(21 + 11.35 * i)) for i in range(len(CARDS))]   # one card on every half-beat (15 cards end at frame 180)
 DROP = 5
 TO_END = (198, 211)
 
