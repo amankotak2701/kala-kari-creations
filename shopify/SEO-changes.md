@@ -850,3 +850,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Theme copy "Kala Kari - Fee Under 500" (139550228688): cart-summary.liquid kk_min_order 50000 (md5 a9412c47...). Owner to publish.
 - Owner still to update Settings → Policies → Shipping policy text (₹600 → ₹500).
 - Owner published "Kala Kari - Fee Under 500" (MAIN, 139550228688). Verified cart-summary.liquid a9412c47... and index.json unchanged.
+- **15 Dec:** Navy Blue colour added to Lucknowi Chikankari Cotton Short Kurti (8555183341776): L and 3XL, 1 each, Rs 1,499, SKUs KK-CK-KUR-006-NB-L/3XL, 0.3 kg, 5 photos (variant image MediaImage 39314335826128). 3XL size value added (linked). Description and SEO updated to 3 colours, sizes S to 3XL.
