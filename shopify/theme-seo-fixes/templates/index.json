@@ -205,7 +205,7 @@
         "show_grid": true,
         "grid_heading": "Shop every new piece",
         "collection": "new-arrivals",
-        "grid_limit": 16,
+        "grid_limit": 8,
         "craft_collections": [
           "chikankari",
           "jaipuri-prints",
