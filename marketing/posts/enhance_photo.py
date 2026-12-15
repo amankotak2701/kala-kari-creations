@@ -1,4 +1,8 @@
-"""Crop a photo to 4:5 and give it a gentle, natural enhancement.
+"""Crop a photo to 4:5 and enhance it WITHOUT changing any colours.
+
+Only lightness (L in Lab) is touched: haze removal, gentle contrast, clarity and
+sharpening. The colour channels (a, b) are kept exactly as in the original, so
+garment colours stay true to the product.
 
 Usage: python3 enhance_photo.py in.jpg out.jpg left top width
 (the crop box is in source pixels; height = width * 5 / 4)
@@ -15,43 +19,35 @@ def enhance(src, out, left, top, width):
     im = im[top:top + h, left:left + width]
     im = cv2.fastNlMeansDenoisingColored(im, None, 2, 2, 7, 21)      # light phone-noise cleanup
     im = cv2.resize(im, (1080, 1350), interpolation=cv2.INTER_LANCZOS4)
-    f = im.astype(np.float32) / 255
 
-    # remove the hazy grey cast: set black and white points from the image itself
-    # (one black and white point for all channels, so colours don't shift)
-    lum = f.mean(2)
-    lo = np.percentile(lum, 0.5) * 0.9
-    hi = np.percentile(lum, 99.7)
-    f = np.clip((f - lo) / (hi - lo), 0, 1)
-    f = np.clip(f ** 0.92, 0, 1)                                    # lift mid-tones slightly
-    # gentle warmth (the original is slightly cool and blue from the glass)
-    f[..., 2] *= 1.04; f[..., 1] *= 1.01; f[..., 0] *= 0.95
+    lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32)
+    L = lab[..., 0] / 255
+    L0 = L.copy()
+
+    # haze removal: gentle black/white point on lightness only
+    lo = np.percentile(L, 0.5) * 0.6
+    hi = max(np.percentile(L, 99.8), 0.97)
+    L = np.clip((L - lo) / (hi - lo), 0, 1)
     # soft S-curve for depth
-    f = np.clip(f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)), 0, 1)
-
-    # local contrast (clarity) on lightness only
-    lab = cv2.cvtColor((np.clip(f, 0, 1) * 255).astype(np.uint8), cv2.COLOR_BGR2LAB)
-    clahe = cv2.createCLAHE(clipLimit=1.4, tileGridSize=(8, 8))
-    L = lab[..., 0]
-    lab[..., 0] = cv2.addWeighted(L, 0.6, clahe.apply(L), 0.4, 0)
-    f = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR).astype(np.float32) / 255
-
-    # vibrance: lift muted colours more than already-strong ones (keeps skin natural)
-    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
-    s = hsv[..., 1]
-    hsv[..., 1] = np.clip(s + 0.18 * s * (1 - s), 0, 1)
-    f = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
-
+    L = np.clip(L + 0.07 * (L - 0.5) * (1 - np.abs(2 * L - 1)), 0, 1)
+    # clarity (local contrast), blended in lightly
+    L8 = (L * 255).astype(np.uint8)
+    cl = cv2.createCLAHE(clipLimit=1.3, tileGridSize=(8, 8)).apply(L8).astype(np.float32) / 255
+    L = 0.7 * L + 0.3 * cl
     # mild sharpening
-    blur = cv2.GaussianBlur(f, (0, 0), 1.2)
-    f = np.clip(f + 0.25 * (f - blur), 0, 1)
-
+    L = np.clip(L + 0.3 * (L - cv2.GaussianBlur(L, (0, 0), 1.2)), 0, 1)
+    # keep overall brightness the same as the original: match mid-tones with a gamma,
+    # so the garments keep their true lightness and only haze and detail change
+    m0, m1 = np.median(L0), np.median(L)
+    L = np.clip(L, 1e-4, 1) ** (np.log(m0) / np.log(max(m1, 1e-4)))
     # very soft vignette to draw the eye to her
     yy, xx = np.mgrid[0:1350, 0:1080].astype(np.float32)
     r = np.sqrt(((xx - 540) / 540) ** 2 + ((yy - 640) / 700) ** 2)
-    f *= (1 - 0.10 * np.clip(r - 0.55, 0, 1) ** 1.5)[..., None]
+    L *= 1 - 0.08 * np.clip(r - 0.6, 0, 1) ** 1.5
 
-    Image.fromarray(cv2.cvtColor((np.clip(f, 0, 1) * 255).astype(np.uint8), cv2.COLOR_BGR2RGB)).save(out, quality=95)
+    lab[..., 0] = L * 255                      # colour channels a, b untouched
+    outim = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
+    Image.fromarray(cv2.cvtColor(outim, cv2.COLOR_BGR2RGB)).save(out, quality=95)
 
 
 if __name__ == "__main__":
