@@ -252,9 +252,9 @@
   </div>
 </div>
 
-{%- comment -%} Kala Kari: orders under Rs 600 pay a Rs 100 small order fee (built into the India delivery rate). This note says so. {%- endcomment -%}
+{%- comment -%} Kala Kari: orders under Rs 500 pay a Rs 100 small order fee (built into the India delivery rate). This note says so. {%- endcomment -%}
 {%- liquid
-  assign kk_min_order = 60000
+  assign kk_min_order = 50000
   assign kk_short = kk_min_order | minus: cart.total_price
   assign kk_below_min = false
   if cart != empty and kk_short > 0

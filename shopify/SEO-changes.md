@@ -841,3 +841,11 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - **15 Dec:** homepage "Shop every new piece" grid shortened from 16 to 8 products (kk_new_in grid_limit 16 -> 8). Made in theme copy "Kala Kari - Shorter New Grid" (139549999312); index.json checksum 2fd38311... verified. Awaiting owner publish.
 - **15 Dec:** owner published "Kala Kari - Shorter New Grid" (MAIN); index.json checksum verified.
 - **15 Dec SEO/site check:** 72 active products all OK (stock, price, photos+alt, SKUs unique, weights). Fixed: Pearl & Rainbow lanyard had lost its SEO title (side effect of the 14 Dec description-only seo update) -> restored. Collection SEO refreshed: chikankari and kurtis now say long and short kurtis (kurtis title "Handcrafted Kurtis for Women: Long & Short | Kala Kari"); jewellery-accessories description shortened to 150 chars. Collections none empty, menus OK, 22 blog posts with no broken product/collection links, delivery rate active, WELCOME10 active.
+
+## Prices ending in 99 + small order fee limit ₹500 (15 Dec 2026)
+- All product prices lowered by ₹1 so they end in 99/49 (e.g. 1500 → 1499, 350 → 349, 1050 → 1049); Yellow Jaipuri 2080 → 2099. Two products already at ₹999 left as is. All 72 verified.
+- 7 product SEO descriptions with "Rs X" updated to new prices (title passed too).
+- Blog "ethnic-wear-gifts-for-her-under-2000": all item prices updated; Wine Chikankari (₹999) moved into "Under ₹1,000".
+- Small order fee limit changed ₹600 → ₹500 (owner asked for 500): India market value-based rates (₹199 up to 499.99, ₹99 from 500), backup delivery profile conditions, Shipping Policy page text.
+- Theme copy "Kala Kari - Fee Under 500" (139550228688): cart-summary.liquid kk_min_order 50000 (md5 a9412c47...). Owner to publish.
+- Owner still to update Settings → Policies → Shipping policy text (₹600 → ₹500).
