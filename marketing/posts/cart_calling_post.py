@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """4:5 "Cart is calling" post for a Lucknowi chikankari kurti (the Maroon Long Kurti with a diya, or the Wine Short
-Kurti with a coffee cup), in the style of the reference ad: a deep
+Kurti with a coffee cup, or the Navy Chikankari Short Kurti with her bangled hand), in the style of the reference ad: a deep
 red wall, an ornate carved black mirror frame with the model inside it, her hand (with her coffee cup) breaking out
 over the frame's bottom edge, staggered white italic lines on both sides, "CART IS calling" bottom left, and a
 two-tone offer badge "WELCOME OFFER | FLAT 10% off / IS LIVE" bottom right.
@@ -10,7 +10,7 @@ normals so it reads as carved wood. Inside the frame is the real product photo, 
 reference's warm ochre; her hands and cup (cut out with a BiRefNet mask) lean out in front of the frame.
 
 Usage:
-    python3 cart_calling_post.py <photo.jpg> <out.jpg> <birefnet-mask.png> [wine|maroon]
+    python3 cart_calling_post.py <photo.jpg> <out.jpg> <birefnet-mask.png> [wine|maroon|navy]
 """
 import math
 import os
@@ -41,6 +41,11 @@ PRESETS = {
                            (1268, 668), (1272, 712), (1242, 744), (1180, 756), (1108, 756), (1056, 746), (1008, 734),
                            (988, 702)]],
                    ellipses=[]),
+    "navy": dict(crop=(328, 103, 1248, 1330), keep="light",
+                 polys=[[(676, 1395), (720, 1345), (790, 1305), (860, 1270), (905, 1255), (960, 1220), (1010, 1200),
+                         (1060, 1205), (1082, 1250), (1040, 1288), (962, 1312), (936, 1366), (900, 1402),
+                         (830, 1442), (790, 1464), (740, 1452), (690, 1422)]],
+                 ellipses=[]),
 }
 RAIL = 56                               # frame width
 
