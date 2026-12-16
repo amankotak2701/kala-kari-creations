@@ -983,3 +983,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Product 8558183612624, handle pink-plum-floral-print-jaipuri-cotton-co-ord-set, ₹799, size 3XL, SKU KK-JP-2PC-016-3XL, 1 piece (confirmed by owner)
 - 4 photos (front, back, seated, neckline detail), colour pastel-pink + wine, craft Jaipuri Print, tagged Plus Size
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
+
+## 2026-12-16 — New product: Teal Botanical Print Jaipuri Cotton Co-Ord Set with Collar
+- Product 8558194098384, handle teal-botanical-print-jaipuri-cotton-co-ord-set, ₹799, size M, SKU KK-JP-2PC-017-M, 1 piece (default; owner to confirm)
+- 4 photos (front, back, seated, collar detail), colour teal + cream, craft Jaipuri Print
+- Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
