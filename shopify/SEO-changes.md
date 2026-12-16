@@ -910,7 +910,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Published to Online Store, POS, Facebook & Instagram, Google. Added to New Arrivals, Latest Drop, Jaipuri Prints; automatic collections (3-piece-dresses, office-wear, festive-wedding-wear) pick it up from tags.
 
 ## 16 Dec 2026 — New product: White & Pink Embroidered Jaipuri Cotton 3-Piece Suit Set
-- Product 8557377290448, /products/white-pink-embroidered-jaipuri-cotton-3-piece-suit-set. Rs 1,699. Sizes L, XL (1 each, pending owner confirmation). SKUs KK-JP-3PC-021-L/XL, 0.8 kg.
+- Product 8557377290448, /products/white-pink-embroidered-jaipuri-cotton-3-piece-suit-set. Rs 1,699. Sizes L, XL (1 each, confirmed by owner; verified in all 6 collections). SKUs KK-JP-3PC-021-L/XL, 0.8 kg.
 - 4 photos (front, walking, seated, neckline close-up) with alt text. Colour data: White + Pink.
 - SEO title "White & Pink Embroidered Jaipuri Cotton Suit Set | Kala Kari" (59 chars).
 - Published to Online Store, POS, Facebook & Instagram, Google. Added to New Arrivals, Latest Drop, Jaipuri Prints; automatic collections via tags.
