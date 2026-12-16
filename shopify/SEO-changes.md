@@ -960,6 +960,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Added "Teal Green Hand-Embroidered Jaipuri Cotton Co-Ord Set with Crochet Lace" (8557920354512, handle teal-green-hand-embroidered-crochet-lace-jaipuri-cotton-co-ord-set): embroidered kurta with pearls, lace keyhole neck, asymmetric crochet-lace hem + pants, size XL, ₹799, SKU KK-JP-2PC-011-XL, 1 piece (confirmed by owner). 4 photos with alt text, colour Teal + Green, craft Hand Embroidery, published to all 4 channels; in 8 collections (new-arrivals, latest-drop, jaipuri-prints, 2-piece-sets, co-ord-sets, office-wear, everyday-cotton, under-1000).
 
 ## 2026-12-16 — New product: Grey Geometric Print Jaipuri Cotton Co-Ord Set with Collar
-- Product 8557927366864, handle grey-geometric-print-jaipuri-cotton-co-ord-set, ₹799, size L, SKU KK-JP-2PC-012-L, 1 piece (default; owner to confirm)
+- Product 8557927366864, handle grey-geometric-print-jaipuri-cotton-co-ord-set, ₹799, size L, SKU KK-JP-2PC-012-L, 1 piece (confirmed by owner)
 - 4 photos (front, seated, back, collar detail), colour grey + white, craft Jaipuri Print + Handblock Print
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
