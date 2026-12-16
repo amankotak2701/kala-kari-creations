@@ -883,3 +883,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Homepage: the old "100% Secure Payments" strip (kk_payments) is disabled because the new band replaces it (avoids showing it twice).
 - Cart: a small "🔒 100% secure payments · Handcrafted in India" line under the Checkout button (snippets/cart-summary.liquid).
 - Footer social links (Facebook, Instagram) kept as on live.
+
+## 16 Dec 2026 — Homepage reels: no repeated products
+- Owner noticed "Latest drop" and "New 3-piece suit sets" reels showed the same suits (both drew the newest pieces from new-arrivals).
+- `sections/kk-new-in.liquid`: reels now remember what earlier reels showed and skip it, so each product appears in only one reel.
+- `templates/index.json`: reel titles changed to "More 3-piece suit sets" and "More tunics & short tops". Latest drop and lanyards unchanged.
+- Result: Latest drop = 15 newest pieces; 3-piece reel = older suits (Coffee Brown, Beige & Dusty Pink Mul Chanderi, Indigo Dabu, Jamdani silks, etc.); tops reel = Pink Jaipuri top, Denim balloon top, Coffee pintuck tunic, Maroon mirror tunic.
+- Theme copy "Kala Kari - No Repeat Reels" (139558420688), duplicated from live. Owner to preview and publish.

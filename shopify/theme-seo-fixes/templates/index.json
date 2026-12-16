@@ -159,7 +159,7 @@
         "reel_festive": {
           "type": "reel",
           "settings": {
-            "title": "New 3-piece suit sets",
+            "title": "More 3-piece suit sets",
             "collection": "new-arrivals",
             "types": "3-Piece Dresses",
             "limit": 9,
@@ -170,7 +170,7 @@
         "reel_tops": {
           "type": "reel",
           "settings": {
-            "title": "Tunics & short tops",
+            "title": "More tunics & short tops",
             "collection": "new-arrivals",
             "types": "Tunics",
             "limit": 8,

@@ -29,6 +29,8 @@
 
   {%- if section.blocks.size > 0 -%}
     <div class="kk-wrap">
+      {%- comment -%} Each product shows in only one reel: later reels skip pieces an earlier reel already shows. {%- endcomment -%}
+      {%- assign kk_used = ',' -%}
       <div class="kk-ni__reels" style="--kk-reels: {{ section.blocks.size }};">
         {%- for block in section.blocks -%}
           {%- liquid
@@ -50,8 +52,11 @@
                   {%- endfor -%}
                   {%- unless match -%}{%- continue -%}{%- endunless -%}
                 {%- endif -%}
+                {%- assign kk_key = ',' | append: product.handle | append: ',' -%}
+                {%- if kk_used contains kk_key -%}{%- continue -%}{%- endif -%}
                 {%- if shown >= block.settings.limit -%}{%- break -%}{%- endif -%}
                 {%- assign shown = shown | plus: 1 -%}
+                {%- assign kk_used = kk_used | append: product.handle | append: ',' -%}
                 {%- liquid
                   assign vid = blank
                   assign imgs = product.media | where: 'media_type', 'image'
