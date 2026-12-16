@@ -604,7 +604,8 @@
         "featured": "visa, master, rupay, upi, netbanking, paytm, amazon, american_express, maestro",
         "show_enabled": true,
         "note": "Safe & secure checkout"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

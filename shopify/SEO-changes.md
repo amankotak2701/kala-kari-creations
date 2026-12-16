@@ -871,3 +871,15 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - **15 Dec Google/thumbnail audit:** all 76 products: SEO prices, sizes and colours match real data; no duplicate SEO titles/descriptions; every thumbnail has alt; colour variants each link to a photo of that colour. Fixed: option "Color" renamed "Colour" on rani pink chikankari 2pc, pastel pink rayon 2pc, maroon-olive jaipuri 3pc (now consistent with the 3 newer multi-colour products, so collection filters show one Colour group). Alt text now names the colour on rani pink thumbnail and both rayon photos (rayon alts were "view 2/3", now view 1/2). Not changed: 38 SEO titles are 61-68 chars (Google may cut "| Kala Kari"), 3 handles have an extra word vs title.
 - **15 Dec:** owner approved shortening long Google titles. 37 product SEO titles over 60 chars now <=60: mostly "| Kala Kari Creations" -> "| Kala Kari"; manual trims on 10 (e.g. Rani Pink chikankari 2pc now names the colour; "Jaipuri Embroidered 3-Piece Suit, Pink & Sage"). SEO descriptions resent unchanged. Verified all 76 titles <=60.
 - **15 Dec:** wrote abandoned checkout and new-arrivals email copy (shopify/email-copy.md) for the owner to paste into Shopify Email. Store data: 17 abandoned checkouts so far, 10 customers, 2 subscribed to email marketing. Shopify API does not expose whether the abandoned-checkout automation is on, or let me create Shopify Email campaigns, so owner sets these up.
+
+## 16 Dec 2026 — Made in India / Vocal for Local / Secure Payments band
+- New theme copy "Kala Kari - Made in India Footer" (139558191312), duplicated from live "Kala Kari - Cart Bar 500". Owner to preview and publish.
+- New section `sections/kk-proud-badges.liquid` added to the footer group, above the footer, so it shows on every page:
+  - Made in India: "Handcrafted in Lucknow, Jaipur & Kutch" (spinning-wheel icon)
+  - Vocal for Local: "Support Indian artisans" (hand icon)
+  - 100% Secure Payments: "UPI, cards, net banking & wallets" (lock icon)
+  - Row of payment logos (UPI, Visa, Mastercard, RuPay, net banking, Paytm, Google Pay, Amazon Pay, Amex, plus any other enabled method)
+- Generic line icons only: no national flag, emblem or government "Make in India" logo.
+- Homepage: the old "100% Secure Payments" strip (kk_payments) is disabled because the new band replaces it (avoids showing it twice).
+- Cart: a small "🔒 100% secure payments · Handcrafted in India" line under the Checkout button (snippets/cart-summary.liquid).
+- Footer social links (Facebook, Instagram) kept as on live.
