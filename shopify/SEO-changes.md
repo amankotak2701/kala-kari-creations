@@ -917,6 +917,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 2026-12-16 — New product: Sky Blue Embroidered Jaipuri Cotton 3-Piece Suit Set
 - Product 8557396852944, handle sky-blue-embroidered-jaipuri-cotton-3-piece-suit-set, Rs 1,699
-- Size 3XL (SKU KK-JP-3PC-022-3XL), 1 piece set as a default; owner to confirm the count
+- Size 3XL (SKU KK-JP-3PC-022-3XL), 1 piece (confirmed by owner)
 - Colour Sky Blue + White; 4 photos with alt text; SEO title/description set
 - Description links to the White & Pink colourway; in 6 collections (verified)
