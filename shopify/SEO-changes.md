@@ -948,5 +948,5 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 2026-12-16 — New product: Pink Pintuck Embroidered Jaipuri Cotton 3-Piece Suit Set
 - Product 8557447938256, handle pink-pintuck-embroidered-jaipuri-cotton-3-piece-suit-set, Rs 1,499
-- Size XL (SKU KK-JP-3PC-026-XL), 1 piece set as a default; owner to confirm the count
-- Colour Pink; 4 photos with alt text; SEO title/description set; added to new-arrivals, latest-drop, jaipuri-prints
+- Size XL (SKU KK-JP-3PC-026-XL), 1 piece (confirmed by owner)
+- Colour Pink; 4 photos with alt text; SEO title/description set; in all 6 collections (verified)
