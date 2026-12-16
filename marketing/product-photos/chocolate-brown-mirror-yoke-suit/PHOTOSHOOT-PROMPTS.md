@@ -6,7 +6,7 @@ description followed by one shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her late 20s, natural makeup, small bindi, soft waves) wearing EXACTLY this 3-piece suit, reproduced faithfully in every detail:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her late 20s, natural makeup, small bindi, soft waves) wearing EXACTLY this 3-piece suit, reproduced faithfully in every detail:
 
 - **Colour and fabric:** one solid rich chocolate / coffee brown (warm, slightly reddish brown, not black-brown, not tan) in soft cotton with a gentle matte sheen. Kurta, pants and dupatta base are all the same brown.
 - **Kurta shape:** straight, calf-length kurta with side slits, relaxed fit, and straight three-quarter sleeves.
@@ -45,3 +45,6 @@ Photorealistic fashion catalogue photography, true-to-life colour, sharp fabric 
 ## If the details come out soft
 
 "Make it a true macro: show each pintuck's stitched line, each gold sequin, the mirrors' reflections and the crisp cream print lines."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

@@ -8,9 +8,11 @@ How to use: upload the reference photos in Gemini, paste the base description, t
 
 ---
 
+**Upload the photos from `reference-no-face/` to Gemini** (same photos with the face cropped out), so Gemini can't copy the face.
+
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her late 20s, about 5'5", natural glowing makeup, a soft low bun or open waves, a small bindi) wearing EXACTLY this 3-piece suit, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her late 20s, about 5'5", natural glowing makeup, a soft low bun or open waves, a small bindi) wearing EXACTLY this 3-piece suit, reproduced faithfully:
 
 **1. Kurta**
 - **Colour and fabric:** deep peacock teal / petrol blue soft cotton (a rich blue-green; not navy, not emerald, not turquoise), matte with a soft crinkled hand-washed texture.
@@ -67,3 +69,6 @@ Photorealistic fashion catalogue photography, true-to-life colours, sharp thread
 
 **If the elephants or embroidery come out flat or printed:**
 "The elephants are raised fabric appliqué in pale aqua with gold thread outlines, and the trees and flowers are satin-stitch and French-knot thread embroidery, not print: show the appliqué edges and visible stitches."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

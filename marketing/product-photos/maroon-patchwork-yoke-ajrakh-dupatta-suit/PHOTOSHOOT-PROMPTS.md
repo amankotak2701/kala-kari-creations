@@ -8,7 +8,7 @@ prompt. Paste the base description, then one shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her late 20s, about 5'5", natural glowing makeup, a soft low bun or open waves, a small red bindi) wearing EXACTLY this 3-piece suit, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her late 20s, about 5'5", natural glowing makeup, a soft low bun or open waves, a small red bindi) wearing EXACTLY this 3-piece suit, reproduced faithfully:
 
 **1. Kurta**
 - **Colour and fabric:** solid deep maroon / wine red soft cotton with a slight natural sheen (not bright red, not brown).
@@ -65,3 +65,6 @@ Photorealistic fashion catalogue photography, true-to-life colours, sharp print 
 ## If the yoke is simplified, reply
 
 "Keep every part of the patchwork yoke: the teal lotus-print panels with round mirrors, the embroidered paisley on maroon, the orange-yellow mirror strip, the Kutchi cross-stitch band, the hanging square with a mirror, the cowrie shells and the three teal tassels."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

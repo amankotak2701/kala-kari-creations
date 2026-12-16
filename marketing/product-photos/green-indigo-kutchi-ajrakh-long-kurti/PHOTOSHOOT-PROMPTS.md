@@ -8,7 +8,7 @@ shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair or a low bun) wearing EXACTLY this kurti, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair or a low bun) wearing EXACTLY this kurti, reproduced faithfully:
 
 - **Length, very important:** a straight, ANKLE-LENGTH long kurti. The hem reaches the ankle bone, with only the feet and footwear below it. Side slits start at the hip. NOT knee-length or calf-length, and NOT an anarkali flare.
 - **Fabric:** soft, matte, breathable cotton, hand block printed in natural-dye Kutchi Ajrakh. The colours look earthy and slightly uneven, like real hand printing, not a crisp digital print.
@@ -52,3 +52,6 @@ Photorealistic fashion catalogue photography, true-to-life earthy colours, sharp
 ## If it comes out the wrong length, reply
 
 "The kurti must be ankle-length: the hem reaches the ankle bone, with only the feet showing below it. Not knee or calf length."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

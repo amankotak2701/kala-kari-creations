@@ -8,7 +8,7 @@ Paste the base description, then one shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair or a low bun with a few loose strands) wearing EXACTLY this kurti, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair or a low bun with a few loose strands) wearing EXACTLY this kurti, reproduced faithfully:
 
 - **Length, very important:** a straight FULL-LENGTH long kurti. The hem falls all the way down to the TOES, just grazing the top of the feet, so only the toes and footwear peek out below it. Long side slits start at the hip. It is NOT knee-length or calf-length, and NOT an anarkali flare.
 - **Fabric and colour:** soft, fluid pure white fabric (a modal-cotton feel) with a gentle natural sheen and soft drape. Clean white, not cream or ivory.
@@ -60,3 +60,6 @@ Photorealistic fashion catalogue photography, true-to-life colour, sharp embroid
 ## If the embroidery looks printed or flat, reply
 
 "Make the embroidery hand-stitched and slightly raised: show the long satin stitches on each petal, the two-tone pink shading, the chain-stitch vines and the thread's soft sheen."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

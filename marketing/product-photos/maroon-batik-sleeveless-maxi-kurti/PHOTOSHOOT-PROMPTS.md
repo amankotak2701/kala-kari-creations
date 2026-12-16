@@ -9,7 +9,7 @@ placket runs from the collar down to the hip, plain below.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair) wearing EXACTLY this kurti, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair) wearing EXACTLY this kurti, reproduced faithfully:
 
 - **Length, very important:** a long ANKLE-LENGTH kurti. The hem reaches the ankle bone, like a maxi. NOT knee-length or calf-length.
 - **Colour:** one rich berry-maroon / deep raspberry-wine base (a warm reddish magenta-maroon, not brown-maroon, not bright pink).
@@ -52,3 +52,6 @@ Photorealistic fashion catalogue photography, true-to-life colour, sharp print d
 ## If the buttons go all the way down, reply
 
 "The buttons stop at the hip: about 7 small pearly buttons from the collar to the hip, and the front is plain and closed below that."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

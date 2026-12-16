@@ -8,7 +8,7 @@ the base description, then one shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", soft dewy makeup, a sleek low bun or soft open waves, a small bindi) wearing EXACTLY this kurti, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", soft dewy makeup, a sleek low bun or soft open waves, a small bindi) wearing EXACTLY this kurti, reproduced faithfully:
 
 - **Length, very important:** a SHORT kurti. The hem ends JUST BELOW THE WAIST, at the top of the hip, so most of her pants show below it. It is NOT a long kurti and NOT thigh-, knee- or ankle-length.
 - **Colour:** a warm coral peach-pink (a soft salmon pink, between peach and pink; not baby pink, not hot pink, not orange).
@@ -53,3 +53,6 @@ Photorealistic fashion catalogue photography, true-to-life colours, crisp raised
 ## If the embroidery comes out white or flat, reply
 
 "The embroidery must be tone-on-tone: deeper coral-rose thread on the peach-pink fabric, never white. Make it raised and textured: padded petals, satin-stitch leaves and tiny knot centres that catch the light."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

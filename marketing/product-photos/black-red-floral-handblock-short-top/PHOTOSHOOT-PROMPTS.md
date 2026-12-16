@@ -8,7 +8,7 @@ shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open waves or a messy bun) wearing EXACTLY this top, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open waves or a messy bun) wearing EXACTLY this top, reproduced faithfully:
 
 - **Length, very important:** a SHORT top. The hem ends at the WAIST, so the waistband of her pants shows just below it. It is NOT a tunic, NOT a kurti and NOT hip- or thigh-length.
 - **Fabric:** soft, matte, lightweight cotton, hand block printed, with slightly uneven earthy colours like real hand printing (not a crisp digital print).
@@ -53,3 +53,6 @@ Photorealistic fashion catalogue photography, true-to-life colours, sharp block-
 ## If the tassels are wrong, reply
 
 "Keep two thin printed cords hanging loose (not tied in a bow) from either side of the V-slit, each ending in a small round silver bead and a fluffy black thread tassel."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

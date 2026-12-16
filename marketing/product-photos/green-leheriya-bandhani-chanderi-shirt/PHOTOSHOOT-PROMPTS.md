@@ -9,7 +9,7 @@ well above the knee (about 32-34 in / 81-86 cm from the shoulder for size M).
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair) wearing EXACTLY this shirt, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair) wearing EXACTLY this shirt, reproduced faithfully:
 
 - **Length, very important:** a longline shirt that ends at MID-THIGH, well above the knee (about 32-34 inches from the shoulder). It is NOT a hip-length shirt and NOT a knee-length kurta.
 - **Hem:** a curved shirt-tail hem that is slightly longer at the centre back, with gently rounded sides.
@@ -57,3 +57,6 @@ Photorealistic fashion catalogue photography, true-to-life vivid colours, sharp 
 ## If it is shown open, reply
 
 "Close every button from the collar down: the shirt must be fully buttoned, with no slip or inner layer visible."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

@@ -7,7 +7,7 @@ Paste the base description, then one shot. Use a new chat for each shot.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural sun-kissed makeup, soft open waves or a loose low bun) wearing EXACTLY this top, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural sun-kissed makeup, soft open waves or a loose low bun) wearing EXACTLY this top, reproduced faithfully:
 
 - **Length, very important:** a SHORT top. The hem ends at the WAIST, so the waistband of her pants shows just below it. It is NOT a tunic, NOT a kurti, NOT a dress and NOT hip- or thigh-length.
 - **Fabric:** soft, matte, lightweight cotton, hand block printed, with slightly uneven earthy colours and fine crackle lines in the light bands, like real hand printing (not a crisp digital print).
@@ -52,3 +52,6 @@ Photorealistic fashion catalogue photography, true-to-life warm colours, sharp b
 ## If the neckline stitching is missing, reply
 
 "Add the ivory hand-done blanket stitches along the whole V-neck edge: short slanted cream stitches, evenly spaced, clearly visible against the wine fabric."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."

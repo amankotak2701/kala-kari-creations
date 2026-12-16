@@ -8,7 +8,7 @@ knee; the pants are straight and ankle-length.
 
 ## Base description (paste first, every time)
 
-Use the uploaded photo only as a reference for the outfit. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair) wearing EXACTLY this 2-piece co-ord set, reproduced faithfully:
+Use the uploaded photo ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photo — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her mid-20s, about 5'5", natural glowing makeup, soft open hair) wearing EXACTLY this 2-piece co-ord set, reproduced faithfully:
 
 **Fabric and colour:** solid jet black cotton with a soft, slightly slubbed, linen-like matte texture. All trims are in cream / ivory.
 

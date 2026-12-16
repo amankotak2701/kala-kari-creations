@@ -4,9 +4,11 @@ How to use: in Gemini, upload the 4 photos from `reference/`, paste the base des
 
 ---
 
+**Upload the photos from `reference-no-face/` to Gemini** (same photos with the face cropped out), so Gemini can't copy the face.
+
 ## Base description (paste first, every time)
 
-Use the uploaded photos only as a reference for the outfit. Create a new professional model (an Indian woman in her late 20s, about 5'5", natural glowing makeup, a soft low bun or open waves, a small bindi) wearing EXACTLY this 3-piece suit, reproduced faithfully:
+Use the uploaded photos ONLY as a reference for the clothes. FACE RULE, very important: completely ignore the person wearing the clothes in the photos — do NOT copy or resemble her face, facial features, age, skin tone, hairstyle, body shape or expression in any way. The model must be a completely different, new person who looks nothing like her. Create a new professional model (an Indian woman in her late 20s, about 5'5", natural glowing makeup, a soft low bun or open waves, a small bindi) wearing EXACTLY this 3-piece suit, reproduced faithfully:
 
 **1. Kurta**
 - **Colour and fabric:** solid mehendi mustard-olive (a warm golden olive-mustard, like turmeric mixed with olive green) soft cotton with a fine slub texture and a gentle silky sheen. Not bright yellow, not lime, not brown.
@@ -63,3 +65,6 @@ Photorealistic fashion catalogue photography, true-to-life colours, sharp embroi
 ## If the embroidery comes out flat or printed, reply
 
 "The yoke is raised hand embroidery, not print: show ivory satin and outline stitches, gold zari thread, tiny gold sequins and pearly beads with real texture and sparkle."
+
+**If the model's face looks like the person in the reference photos:**
+"The model's face is too similar to the person in my reference photos. Keep the outfit exactly the same, but replace the model with a completely different young woman: different face shape, eyes, nose, lips, jawline, skin tone and hairstyle. Do not resemble the person in the uploaded photos at all."
