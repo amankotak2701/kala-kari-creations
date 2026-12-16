@@ -965,6 +965,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
 
 ## 2026-12-16 — New product: Pink Bold Floral Print Jaipuri Cotton Co-Ord Set with Tassel
-- Product 8558151368912, handle pink-bold-floral-print-jaipuri-cotton-co-ord-set, ₹799, size 2XL, SKU KK-JP-2PC-013-2XL, 1 piece (default; owner to confirm)
+- Product 8558151368912, handle pink-bold-floral-print-jaipuri-cotton-co-ord-set, ₹799, size 2XL, SKU KK-JP-2PC-013-2XL, 1 piece (confirmed by owner)
 - 4 photos (front, back, seated, neckline detail), colour rani-pink + cream, craft Jaipuri Print + Handblock Print + Mirror Work
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
