@@ -920,3 +920,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Size 3XL (SKU KK-JP-3PC-022-3XL), 1 piece (confirmed by owner)
 - Colour Sky Blue + White; 4 photos with alt text; SEO title/description set
 - Description links to the White & Pink colourway; in 6 collections (verified)
+- Owner asked to merge Sky Blue into the White & Pink suit as a colour option instead of a separate product:
+  - Product 8557377290448 now has options Colour (White & Pink, Sky Blue) + Size; new variant Sky Blue / 3XL (KK-JP-3PC-022-3XL, Rs 1,699, 1 piece)
+  - 4 Sky Blue photos added; each colour's variant opens on its own front photo
+  - Title -> "Thread Embroidered Jaipuri Cotton 3-Piece Suit Set" (handle unchanged); description, SEO, colour filter (White, Pink, Sky Blue) and Plus Size tag updated
+  - Separate Sky Blue product 8557396852944 deleted; its URL redirects to the merged product
