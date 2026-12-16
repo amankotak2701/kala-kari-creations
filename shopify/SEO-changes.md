@@ -988,3 +988,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Product 8558194098384, handle teal-botanical-print-jaipuri-cotton-co-ord-set, ₹799, size M, SKU KK-JP-2PC-017-M, 1 piece (confirmed by owner)
 - 4 photos (front, back, seated, collar detail), colour teal + cream, craft Jaipuri Print
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
+- Added "Pink Floral Sleeveless Jaipuri Cotton Co-Ord Set" (pink-floral-sleeveless-jaipuri-cotton-co-ord-set), ₹799, size M, KK-JP-2PC-018-M, 1 piece (default; owner to confirm). Colours pink + white; crafts Jaipuri Print, Handblock Print; 4 photos; published to 4 channels; added to new-arrivals, latest-drop, jaipuri-prints.
