@@ -914,3 +914,9 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - 4 photos (front, walking, seated, neckline close-up) with alt text. Colour data: White + Pink.
 - SEO title "White & Pink Embroidered Jaipuri Cotton Suit Set | Kala Kari" (59 chars).
 - Published to Online Store, POS, Facebook & Instagram, Google. Added to New Arrivals, Latest Drop, Jaipuri Prints; automatic collections via tags.
+
+## 2026-12-16 — New product: Sky Blue Embroidered Jaipuri Cotton 3-Piece Suit Set
+- Product 8557396852944, handle sky-blue-embroidered-jaipuri-cotton-3-piece-suit-set, Rs 1,699
+- Size 3XL (SKU KK-JP-3PC-022-3XL), 1 piece set as a default; owner to confirm the count
+- Colour Sky Blue + White; 4 photos with alt text; SEO title/description set
+- Description links to the White & Pink colourway; in 6 collections (verified)
