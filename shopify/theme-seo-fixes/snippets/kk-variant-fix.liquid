@@ -1,0 +1,60 @@
+{%- doc -%}
+  When a shopper picks a colour (or any option) whose combination with the
+  currently selected size does not exist, switch the other options to the
+  closest existing variant before the theme reacts, so the price, stock and
+  photo all update to the chosen colour.
+  @param {object} product_resource
+{%- enddoc -%}
+{%- unless product_resource.has_only_default_variant -%}
+<script type="application/json" data-kk-variants="{{ product_resource.id }}">
+  {"n": {{ product_resource.options | json }}, "v": [
+  {%- for v in product_resource.variants -%}
+    {"o": {{ v.options | json }}, "a": {{ v.available | json }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]}
+</script>
+{%- endunless -%}
+{%- unless kk_variant_fix_loaded -%}
+  {%- assign kk_variant_fix_loaded = true -%}
+<script>
+(function () {
+  if (window.kkVariantFix) return;
+  window.kkVariantFix = true;
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp || !inp.matches || !inp.matches('variant-picker input[type="radio"]')) return;
+    var picker = inp.closest('variant-picker');
+    var el = picker && document.querySelector('script[data-kk-variants="' + picker.dataset.productId + '"]');
+    if (!el) return;
+    var data;
+    try { data = JSON.parse(el.textContent); } catch (err) { return; }
+    var names = data.n, vs = data.v;
+    var sel = {};
+    picker.querySelectorAll('input[type="radio"]:checked').forEach(function (i) { sel[i.dataset.optionName] = i.value; });
+    sel[inp.dataset.optionName] = inp.value;
+    var fits = function (v) { return names.every(function (n, k) { return sel[n] === undefined || v.o[k] === sel[n]; }); };
+    if (vs.some(fits)) return;
+    var k = names.indexOf(inp.dataset.optionName);
+    if (k < 0) return;
+    var best = null, bestScore = -1;
+    vs.forEach(function (v) {
+      if (v.o[k] !== inp.value) return;
+      var score = (v.a ? 100 : 0);
+      names.forEach(function (n, j) { if (j !== k && v.o[j] === sel[n]) score += 1; });
+      if (score > bestScore) { best = v; bestScore = score; }
+    });
+    if (!best) return;
+    names.forEach(function (n, j) {
+      if (j === k) return;
+      picker.querySelectorAll('input[type="radio"]').forEach(function (r) {
+        if (r.dataset.optionName === n) {
+          var on = r.value === best.o[j];
+          r.checked = on;
+          r.dataset.currentChecked = on ? 'true' : 'false';
+        }
+      });
+    });
+  }, true);
+})();
+</script>
+{%- endunless -%}

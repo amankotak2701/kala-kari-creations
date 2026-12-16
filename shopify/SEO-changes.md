@@ -925,3 +925,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - 4 Sky Blue photos added; each colour's variant opens on its own front photo
   - Title -> "Thread Embroidered Jaipuri Cotton 3-Piece Suit Set" (handle unchanged); description, SEO, colour filter (White, Pink, Sky Blue) and Plus Size tag updated
   - Separate Sky Blue product 8557396852944 deleted; its URL redirects to the merged product
+
+## 2026-12-16 — Fix: photo not changing when picking a colour
+- Cause: picking a colour that doesn't come in the currently selected size (e.g. Olive Green while M selected) left no matching variant, so the photo/price stayed on the old colour. Product photo data was fine on all 7 colour-option products.
+- Fix: new snippets/kk-variant-fix.liquid (rendered from kk-low-stock.liquid) switches the size to the nearest available one for that colour before the theme updates.
+- Uploaded to duplicate theme "Kala Kari - Colour Photo Fix" (139561205968), checksums verified; owner to preview and publish.

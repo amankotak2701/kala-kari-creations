@@ -4,6 +4,7 @@
   Updates when the shopper picks another size, using the stock list rendered below.
   Rendered from blocks/variant-picker.liquid. Accepts: product_resource.
 {%- endcomment -%}
+{%- render 'kk-variant-fix', product_resource: product_resource -%}
 {%- liquid
   assign kk_size_index = -1
   for opt in product_resource.options_with_values
