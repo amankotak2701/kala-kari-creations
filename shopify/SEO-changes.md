@@ -935,3 +935,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Product 8557416677584, handle teal-elephant-embroidered-jaipuri-cotton-3-piece-suit-set, Rs 1,999
 - Sizes M, XL, 2XL (SKUs KK-JP-3PC-023-M/XL/2XL), 1 each (confirmed by owner)
 - Colour Teal; 4 photos with alt text; SEO title/description set; in all 6 collections (verified)
+
+## 2026-12-16 — New product: Maroon Bandhani Print Jaipuri Cotton 3-Piece Suit Set
+- Product 8557442924752, handle maroon-bandhani-print-jaipuri-cotton-3-piece-suit-set, Rs 1,999
+- Sizes M, L, 2XL (SKUs KK-JP-3PC-024-M/L/2XL), 1 each set as a default; owner to confirm the count
+- Colour Maroon; 4 photos with alt text; SEO title/description set; added to new-arrivals, latest-drop, jaipuri-prints
