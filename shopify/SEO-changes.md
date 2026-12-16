@@ -930,3 +930,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Cause: picking a colour that doesn't come in the currently selected size (e.g. Olive Green while M selected) left no matching variant, so the photo/price stayed on the old colour. Product photo data was fine on all 7 colour-option products.
 - Fix: new snippets/kk-variant-fix.liquid (rendered from kk-low-stock.liquid) switches the size to the nearest available one for that colour before the theme updates.
 - Uploaded to duplicate theme "Kala Kari - Colour Photo Fix" (139561205968), checksums verified; published by owner and confirmed live.
+
+## 2026-12-16 — New product: Teal Elephant Embroidered Jaipuri Cotton 3-Piece Suit Set
+- Product 8557416677584, handle teal-elephant-embroidered-jaipuri-cotton-3-piece-suit-set, Rs 1,999
+- Sizes M, XL, 2XL (SKUs KK-JP-3PC-023-M/XL/2XL), 1 each set as a default; owner to confirm the count
+- Colour Teal; 4 photos with alt text; SEO title/description set; added to new-arrivals, latest-drop, jaipuri-prints
