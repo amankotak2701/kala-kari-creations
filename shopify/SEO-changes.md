@@ -873,7 +873,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - **15 Dec:** wrote abandoned checkout and new-arrivals email copy (shopify/email-copy.md) for the owner to paste into Shopify Email. Store data: 17 abandoned checkouts so far, 10 customers, 2 subscribed to email marketing. Shopify API does not expose whether the abandoned-checkout automation is on, or let me create Shopify Email campaigns, so owner sets these up.
 
 ## 16 Dec 2026 — Made in India / Vocal for Local / Secure Payments band
-- New theme copy "Kala Kari - Made in India Footer" (139558191312), duplicated from live "Kala Kari - Cart Bar 500". Owner to preview and publish.
+- New theme copy "Kala Kari - Made in India Footer" (139558191312), duplicated from live "Kala Kari - Cart Bar 500". Published by owner on 16 Dec 2026 (verified live).
 - New section `sections/kk-proud-badges.liquid` added to the footer group, above the footer, so it shows on every page:
   - Made in India: "Handcrafted in Lucknow, Jaipur & Kutch" (spinning-wheel icon)
   - Vocal for Local: "Support Indian artisans" (hand icon)
