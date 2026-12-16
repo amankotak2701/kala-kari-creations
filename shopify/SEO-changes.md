@@ -902,3 +902,9 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Swatch shades corrected so dots look like the fabric: Maroon, Olive Green, Rani Pink, Sky Blue, Navy, Lime Green, Dusty Pink, Pink, Red, Ocean Green, Green, Indigo, Blue, Mustard, Wine, Cream, Off White, Ivory.
 - `sections/kk-collection.liquid`: colour filter options now show a round dot in the real shade next to the name. Theme "Kala Kari - Colour Filter Dots" (139560911056) published by owner on 16 Dec 2026 (verified live). Owner asked to switch S&D Colour filter source from the Colour product option to the Color category metafield.
 - Confirmed (owner screenshot): Search & Discovery filters = Availability, Price, Size (product option), Color (category metafield). Colour filter now covers all clothing products with swatch dots.
+
+## 16 Dec 2026 — New product: Pink Rose Embroidered Jaipuri Cotton 3-Piece Suit Set
+- Product 8557372571856, /products/pink-rose-embroidered-jaipuri-cotton-3-piece-suit-set. Rs 1,999. Sizes M, XL, 2XL (1 each, pending owner confirmation). SKUs KK-JP-3PC-020-M/XL/2XL, 0.8 kg.
+- 4 photos (front, walking, seated, neckline close-up) with descriptive alt text. Colour data: Pink + Red (for the Colour filter).
+- SEO title "Pink Rose Embroidered Jaipuri Cotton 3-Piece Suit | Kala Kari" (60 chars); description lists sizes and price.
+- Published to Online Store, POS, Facebook & Instagram, Google. Added to New Arrivals, Latest Drop, Jaipuri Prints; automatic collections (3-piece-dresses, office-wear, festive-wedding-wear) pick it up from tags.
