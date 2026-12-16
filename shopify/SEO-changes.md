@@ -970,6 +970,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
 
 ## 2026-12-16 — New product: Pink & Purple Leheriya Jaipuri Cotton Co-Ord Set
-- Product 8558166540496, handle pink-purple-leheriya-jaipuri-cotton-co-ord-set, ₹799, size M, SKU KK-JP-2PC-014-M, 1 piece (default; owner to confirm)
+- Product 8558166540496, handle pink-purple-leheriya-jaipuri-cotton-co-ord-set, ₹799, size M, SKU KK-JP-2PC-014-M, 1 piece (confirmed by owner)
 - 4 photos (front, doorway, back, button detail), colour rani-pink + lavender, craft Leheriya + Jaipuri Print + Hand Embroidery
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
