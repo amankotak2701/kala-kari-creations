@@ -900,4 +900,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Phone lanyards: skipped (no product category, and colour filter is for clothing).
 - New colour entries: Teal, Sage Green, Coral Pink, Fuchsia Pink.
 - Swatch shades corrected so dots look like the fabric: Maroon, Olive Green, Rani Pink, Sky Blue, Navy, Lime Green, Dusty Pink, Pink, Red, Ocean Green, Green, Indigo, Blue, Mustard, Wine, Cream, Off White, Ivory.
-- `sections/kk-collection.liquid`: colour filter options now show a round dot in the real shade next to the name. Theme copy "Kala Kari - Colour Filter Dots" (139560911056). Owner to preview and publish.
+- `sections/kk-collection.liquid`: colour filter options now show a round dot in the real shade next to the name. Theme "Kala Kari - Colour Filter Dots" (139560911056) published by owner on 16 Dec 2026 (verified live). Owner asked to switch S&D Colour filter source from the Colour product option to the Color category metafield.
