@@ -1,31 +1,20 @@
 # Rust Red Mirror Tree Yoke Sleeveless 3-Piece Suit — Gemini Photoshoot Prompts
 
-Reference photos (face cropped out): `reference-no-face/1-front.jpg`, `reference-no-face/2-front-dupatta.jpg`, `reference-no-face/3-back.jpg`
+Reference photos: `reference/1-front.jpg`, `reference/2-front-dupatta.jpg`, `reference/3-back.jpg`
 
 Note: the kurta yoke is hand thread embroidery with mirror work; only the dupatta is hand-block printed.
 
----
-
-## How to stop Gemini copying the face — 2-step method
-
-Gemini keeps the identity of any person it sees in an uploaded photo, and it also remembers faces from earlier messages in the same chat. So:
-
-1. **Always start a brand-new chat** for each shot.
-2. **Step 1: create the model first, with NO photos uploaded.** Paste the Step 1 prompt and let Gemini make the model portrait.
-3. **Step 2: in the same chat, upload the 3 face-free photos** from `reference-no-face/` and paste the Step 2 prompt + one shot.
-4. Never upload the original photos with the face.
+How to use: start a NEW Gemini chat for each shot, upload the 3 reference photos, paste the base description, then add one shot.
 
 ---
 
-## Step 1 — create the model (no photos uploaded)
+## Base description (paste first, every time)
 
-Create a photorealistic studio portrait, waist up, of a professional Indian fashion model: a slim 23-year-old woman, about 5'6", with an oval face, high cheekbones, large almond-shaped eyes, thick defined eyebrows, a small straight nose and full lips; warm wheatish skin with a natural glow; long, thick, glossy dark-brown hair worn open in soft waves past her shoulders; soft dewy makeup with a nude-pink lip and a tiny red bindi. She wears a plain white fitted top. Plain warm ivory background, soft daylight. This is the model we will use for a fashion catalogue.
+The uploaded photos are ONLY a clothing reference, worn by a fit model. Take ONLY the outfit from them. FACE RULE, very important: do NOT use, copy or resemble the face, head, hair, age, skin or body of the person in the photos in any way. Generate a completely new, different woman as the model:
 
----
+**The model:** a slim 23-year-old Indian fashion model, about 5'6", with an oval face, high cheekbones, large almond-shaped eyes, thick defined eyebrows, a small straight nose and full lips; warm wheatish skin with a natural glow; long, thick, glossy dark-brown hair worn OPEN in soft waves past her shoulders (no bun); soft dewy makeup with a nude-pink lip and a tiny red bindi. She must look young and clearly like a different person from the reference photos.
 
-## Step 2 — dress the model (upload the 3 face-free photos, then paste this)
-
-Keep the model from the portrait above EXACTLY the same — same face, same young age, same long open wavy hair, same slim build. The uploaded photos show ONLY the outfit: use them only for the clothes and ignore the body, skin and arms of the person wearing them. Dress the model in EXACTLY this 3-piece suit, reproduced faithfully:
+Dress this model in EXACTLY this 3-piece suit, reproduced faithfully:
 
 **1. Kurta**
 - **Colour and fabric:** plain matte cotton in a warm rust red / brick red (a deep orange-red, like terracotta; not bright red, not maroon, not orange).
@@ -50,13 +39,13 @@ Keep the model from the portrait above EXACTLY the same — same face, same youn
 
 **Styling:** oxidised silver jhumkas, a thin silver bangle, tan juttis.
 
-**Do NOT:** change the model's face, age or hair from the portrait; copy anything about the person in the uploaded photos; add sleeves; change the rust red colour; make the kurta knee-length; remove the mirrors, the tree-of-life embroidery, the black placket or the printed armhole piping; add embroidery to the back; add print to the kurta or pants; or show any tag, label, logo or text.
+**Do NOT:** copy or resemble the face, hair, age or body of the person in the uploaded photos; add sleeves; change the rust red colour; make the kurta knee-length; remove the mirrors, the tree-of-life embroidery, the black placket or the printed armhole piping; add embroidery to the back; add print to the kurta or pants; or show any tag, label, logo or text.
 
 Photorealistic fashion catalogue photography, true-to-life colours, sharp mirror and thread detail, 4:5 vertical unless stated.
 
 ---
 
-## Shots (add one after the Step 2 prompt)
+## Shots (add one after the base description)
 
 1. **Hero, mud-wall courtyard (4:5):** Full length head to toe in a sunlit Kutch-style courtyard with a whitewashed mud wall, a carved wooden door and terracotta pots. Dupatta draped over one shoulder and held open on the other side, the mirror yoke and the dupatta print fully visible. Soft golden-hour light so the mirrors catch small glints.
 2. **Catalogue front (4:5):** Full length, straight-on, against a plain warm ivory studio wall, dupatta over one shoulder. Even soft light, with the mirror tree yoke, black placket, armhole piping, long length and the rust pants all clearly visible. E-commerce product page style.
@@ -76,7 +65,7 @@ Photorealistic fashion catalogue photography, true-to-life colours, sharp mirror
 ## Fix-up replies
 
 **If the face still looks like the person in the reference photos:**
-"Wrong face. Use the model from the first portrait in this chat — a slim 23-year-old with long open wavy hair, oval face and almond eyes. Keep the outfit exactly the same and change only the face and hair back to that model."
+"The face is too similar to the person in my reference photos. Keep the outfit and pose exactly the same, but replace the model's face and hair completely: a slim 23-year-old with an oval face, almond eyes, a small straight nose, full lips and long open wavy hair. She must not resemble the person in the uploaded photos at all."
 
 **If Gemini changes the design:**
 "Match the reference exactly: a sleeveless rust red cotton kurta ending a few inches above the ankle with side slits and black-and-white printed armhole piping; a round neck outlined in white and black running stitches with a narrow black placket; a row of small mirrors around the neck, columns of mirrors beside the placket, and a geometric white-outlined tree-of-life with mirrors on each side, with small hanging silver discs; a plain back. Plain straight rust pants. A hand-block printed dupatta with a charcoal striped centre, a red diagonal-stripe border, mustard sawtooth triangles, a black-and-white floral edge and corner tassels."
