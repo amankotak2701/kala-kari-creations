@@ -890,3 +890,14 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - `templates/index.json`: reel titles changed to "More 3-piece suit sets" and "More tunics & short tops". Latest drop and lanyards unchanged.
 - Result: Latest drop = 15 newest pieces; 3-piece reel = older suits (Coffee Brown, Beige & Dusty Pink Mul Chanderi, Indigo Dabu, Jamdani silks, etc.); tops reel = Pink Jaipuri top, Denim balloon top, Coffee pintuck tunic, Maroon mirror tunic.
 - Theme "Kala Kari - No Repeat Reels" (139558420688) published by owner on 16 Dec 2026 (verified live).
+
+## 16 Dec 2026 — Colour data for filters (Myntra-style Colour filter)
+- Owner installed Search & Discovery and added the Size filter.
+- Product colour (`shopify.color-pattern`, Shopify's standard Colour field used by filters and Google) now set on all clothing products:
+  - 15 newer products had none: added (e.g. Teal angrakha → Teal; Sage/Pink suit → Sage Green + Pink; chikankari short kurti → Coral Pink, Fuchsia Pink, Navy; patchwork suit → Rust, Maroon, Olive Green; Kutchi shirt → Rust, Black, Blue from its description).
+  - 23 products listed patterns as colours ("Floral", "Geometric", "Striped", "Animal"): patterns removed so only real colours show in the filter.
+  - Rani Pink chikankari 2pc left unchanged (its colour is linked to its Colour option).
+  - Phone lanyards: skipped (no product category, and colour filter is for clothing).
+- New colour entries: Teal, Sage Green, Coral Pink, Fuchsia Pink.
+- Swatch shades corrected so dots look like the fabric: Maroon, Olive Green, Rani Pink, Sky Blue, Navy, Lime Green, Dusty Pink, Pink, Red, Ocean Green, Green, Indigo, Blue, Mustard, Wine, Cream, Off White, Ivory.
+- `sections/kk-collection.liquid`: colour filter options now show a round dot in the real shade next to the name. Theme copy "Kala Kari - Colour Filter Dots" (139560911056). Owner to preview and publish.

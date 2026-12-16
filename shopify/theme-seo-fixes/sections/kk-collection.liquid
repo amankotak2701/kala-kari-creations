@@ -145,6 +145,9 @@
                     {%- for value in filter.values -%}
                       <a class="kk-filter__opt kk-filter__link{% if value.active %} is-on{% endif %}{% if value.count == 0 and value.active == false %} is-empty{% endif %}" href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}">
                         <span class="kk-filter__box" aria-hidden="true"></span>
+                        {%- if filter.presentation == 'swatch' and value.swatch.color -%}
+                          <span class="kk-filter__dot" style="background: {{ value.swatch.color }};" aria-hidden="true"></span>
+                        {%- endif -%}
                         <span>{{ value.label }} <small>({{ value.count }})</small></span>
                       </a>
                     {%- endfor -%}
@@ -395,6 +398,7 @@
   .kk-filter__opt input { width: 16px; height: 16px; margin: 0; accent-color: var(--kk-maroon); }
   .kk-filter__opt small { color: #8d8279; }
   .kk-filter__box { width: 16px; height: 16px; border: 1px solid #8d8279; flex: none; }
+  .kk-filter__dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); flex: none; }
   .kk-filter__link.is-on .kk-filter__box { background: var(--kk-maroon); border-color: var(--kk-maroon); box-shadow: inset 0 0 0 3px #fff; }
   .kk-filter__link.is-empty { opacity: .45; }
   .kk-filter__price { display: grid; gap: 10px; padding: 6px 12px; }
