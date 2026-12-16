@@ -943,5 +943,5 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 2026-12-16 — New product: Rust Mirror Work Sleeveless Jaipuri Cotton 3-Piece Suit Set
 - Product 8557445120208, handle rust-mirror-work-sleeveless-jaipuri-cotton-3-piece-suit-set, Rs 1,999
-- Sizes XL, 2XL (SKUs KK-JP-3PC-025-XL/2XL), 1 each set as a default; owner to confirm the count
-- Colour Rust + Black; 4 photos with alt text; SEO title/description set; added to new-arrivals, latest-drop, jaipuri-prints
+- Sizes XL, 2XL (SKUs KK-JP-3PC-025-XL/2XL), 1 each (confirmed by owner)
+- Colour Rust + Black; 4 photos with alt text; SEO title/description set; in all 6 collections (verified)
