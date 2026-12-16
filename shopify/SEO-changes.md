@@ -980,6 +980,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
 
 ## 2026-12-16 — New product: Pink & Plum Floral Print Jaipuri Cotton Co-Ord Set
-- Product 8558183612624, handle pink-plum-floral-print-jaipuri-cotton-co-ord-set, ₹799, size 3XL, SKU KK-JP-2PC-016-3XL, 1 piece (default; owner to confirm)
+- Product 8558183612624, handle pink-plum-floral-print-jaipuri-cotton-co-ord-set, ₹799, size 3XL, SKU KK-JP-2PC-016-3XL, 1 piece (confirmed by owner)
 - 4 photos (front, back, seated, neckline detail), colour pastel-pink + wine, craft Jaipuri Print, tagged Plus Size
 - Published to Online Store, POS, Facebook & Instagram, Google; added to new-arrivals, latest-drop, jaipuri-prints
