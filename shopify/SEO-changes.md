@@ -1074,3 +1074,12 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Collection banner: shimmering number, button shine, gentle photo zoom.
   - Phone: fixed a colour line where photo fades into the panel.
 - WELCOME10 re-checked: ACTIVE, minimum ₹799.
+
+## Site audit fixes (17 Dec 2026)
+- Collections diwali-sale, under-1000, jewellery-accessories: WELCOME10 minimum in description changed ₹999 → ₹799.
+- Short Kurtis collection SEO title shortened to "Short Kurtis for Women – Cotton & Chikankari | Kala Kari".
+- 4 phone lanyards: category set to Mobile Phone Lanyards & Straps; colour filter set (Ivory braided → ivory; Classic pearl → ivory; Pearl & Rainbow → white + pink; Taupe & White → beige + white).
+- Added Google titles (≤60 chars) to 5 co-ord sets that had none: Black Cutwork, Maroon & Cream Zig-Zag, Pink Dotted Floral, Teal Floral Buta, Wine Cross-Stitch.
+- Shortened 4 Google titles over 60 chars: Navy Floral, Pink Rose 3-Piece, White & Blue Rose, Pink & Plum Floral.
+- Olive Geometric co-ord meta description trimmed to 158 chars.
+- Note: updating seo.title alone clears seo.description in the API; always send both. Descriptions were restored from the audit copy and verified.
