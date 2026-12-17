@@ -999,7 +999,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## Added: Cream Palm Print Embroidered Jaipuri Cotton Co-Ord Set (2026-12-17)
 - Product 8560049717456, handle cream-palm-print-embroidered-jaipuri-cotton-co-ord-set, ₹799, size XL
-- SKU KK-JP-2PC-025-XL, 1 piece (default; owner to confirm)
+- SKU KK-JP-2PC-025-XL, 1 piece (confirmed by owner)
 - Colours off-white + sage-green; crafts Jaipuri Print, Hand Embroidery; Plus Size tag
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
