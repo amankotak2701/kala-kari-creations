@@ -1053,5 +1053,5 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Not on product pages.
   - Photos (owner: use the costliest pieces, no ₹799 products): Mustard Mul Chanderi Embroidered 3-Piece (₹2,699) + Rani Pink Lucknowi Chikankari 2-Piece (₹2,449).
 - Same theme copy: header offer bar, announcement, homepage Welcome Edit and old offer banner text changed ₹999 → ₹799.
-- Still says ₹999: blog post "Handcrafted Ethnic Wear Gifts for Her Under ₹2,000" (awaiting owner OK).
+- Blog post "Handcrafted Ethnic Wear Gifts for Her Under ₹2,000": WELCOME10 minimum text ₹999 → ₹799 (live, owner approved).
 - Owner to preview and publish the theme copy.
