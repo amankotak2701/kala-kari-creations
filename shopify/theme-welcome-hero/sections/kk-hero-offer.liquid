@@ -1,0 +1,195 @@
+{%- comment -%}
+  Kala Kari hero offer: a wide photo + maroon banner with a big "10% OFF" headline.
+  Used at the top of the homepage (full size) and on collection pages (compact).
+  Optional start/end dates; blank means always on.
+{%- endcomment -%}
+{%- liquid
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign start_s = section.settings.starts | date: '%s' | plus: 0
+  assign end_s = section.settings.ends | date: '%s' | plus: 0
+  assign live = true
+  if section.settings.starts != blank and now_s < start_s
+    assign live = false
+  endif
+  if section.settings.ends != blank and now_s > end_s
+    assign live = false
+  endif
+  if request.design_mode
+    assign live = true
+  endif
+  assign code = section.settings.code | strip | upcase
+  assign shop_path = section.settings.redirect | default: '/collections/all'
+  assign shop_url = shop_path
+  if code != blank
+    assign shop_url = '/discount/' | append: code | append: '?redirect=' | append: shop_path
+  endif
+  assign compact = section.settings.compact
+-%}
+{%- if live -%}
+<section class="kk kk-hero-offer{% if compact %} kk-hero-offer--compact{% endif %}" id="kk-hero-offer-{{ section.id }}" data-ends="{{ end_s }}" aria-label="{{ section.settings.label | escape }}">
+  <a class="kk-hero-offer__link" href="{{ shop_url }}" aria-label="{{ section.settings.button_label | default: 'Shop now' | escape }}: {{ section.settings.big_number }}% off {{ section.settings.subline | escape }}" tabindex="-1"></a>
+  <div class="kk-hero-offer__media">
+    {%- for n in (1..2) -%}
+      {%- liquid
+        if n == 1
+          assign img = section.settings.image
+          assign focal = section.settings.focal
+        else
+          assign img = section.settings.image2
+          assign focal = section.settings.focal2
+        endif
+      -%}
+      {%- if img != blank -%}
+        <div class="kk-hero-offer__photo">
+          {{ img | image_url: width: 1200 | image_tag:
+            widths: '360, 540, 720, 900, 1200',
+            sizes: '(max-width: 749px) 50vw, 30vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: img.alt,
+            style: 'object-position: ' | append: focal
+          }}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="kk-hero-offer__panel">
+    <span class="kk-hero-offer__label"><span aria-hidden="true">&#10022;</span> {{ section.settings.label }} <span aria-hidden="true">&#10022;</span></span>
+    <p class="kk-hero-offer__big">
+      {%- if section.settings.prefix != blank -%}<span class="kk-hero-offer__prefix">{{ section.settings.prefix }}</span>{%- endif -%}
+      <span class="kk-hero-offer__num">{{ section.settings.big_number }}</span><span class="kk-hero-offer__suffix"><span class="kk-hero-offer__pct">%</span><span class="kk-hero-offer__off">OFF</span></span>
+    </p>
+    <p class="kk-hero-offer__sub">{{ section.settings.subline }}</p>
+    <div class="kk-hero-offer__actions">
+      {%- if code != blank -%}
+        <button type="button" class="kk-hero-offer__code" data-code="{{ code }}" aria-label="Copy code {{ code }}">
+          <small>Code</small> {{ code }} <span class="kk-hero-offer__copy">Copy</span>
+        </button>
+      {%- endif -%}
+      <a class="kk-hero-offer__btn" href="{{ shop_url }}">{{ section.settings.button_label | default: 'Shop now' }}</a>
+    </div>
+    {%- if section.settings.fine_print != blank -%}<p class="kk-hero-offer__fine">{{ section.settings.fine_print }}</p>{%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.getElementById('kk-hero-offer-{{ section.id }}');
+    if (!root) return;
+    var ends = parseInt(root.dataset.ends, 10);
+    if (ends && Date.now() / 1000 > ends && !window.Shopify?.designMode) { root.remove(); return; }
+    root.querySelectorAll('.kk-hero-offer__code').forEach(function (btn) {
+      var label = btn.querySelector('.kk-hero-offer__copy');
+      var original = label ? label.textContent : '';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var code = btn.dataset.code;
+        function done() {
+          if (label) label.textContent = 'Copied!';
+          btn.classList.add('is-copied');
+          setTimeout(function () { if (label) label.textContent = original; btn.classList.remove('is-copied'); }, 2000);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(code).then(done, done);
+        } else {
+          var t = document.createElement('textarea');
+          t.value = code; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          t.remove(); done();
+        }
+      });
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% stylesheet %}
+  .kk-hero-offer { --ho-maroon: #752C39; --ho-deep: #4E1822; --ho-gold: #CDA85C; --ho-gold-hi: #F3DEA6; --ho-ivory: #F7F2E9;
+    position: relative; display: grid; grid-template-columns: 56% 44%; min-height: clamp(360px, 38vw, 560px);
+    background: linear-gradient(100deg, var(--ho-maroon) 0%, var(--ho-deep) 100%); color: var(--ho-ivory); overflow: hidden; }
+  .kk-hero-offer__link { position: absolute; inset: 0; z-index: 1; }
+  .kk-hero-offer__media { position: relative; display: flex; min-height: 100%; }
+  .kk-hero-offer__photo { position: relative; flex: 1 1 0; min-width: 0; }
+  .kk-hero-offer__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .kk-hero-offer__photo + .kk-hero-offer__photo { border-left: 2px solid rgba(205,168,92,.55); }
+  .kk-hero-offer__media::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 34%; pointer-events: none;
+    background: linear-gradient(90deg, rgba(117,44,57,0) 0%, rgba(117,44,57,.75) 60%, var(--ho-maroon) 100%); }
+  .kk-hero-offer__panel { position: relative; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 32px; }
+  .kk-hero-offer__panel::before { content: ""; position: absolute; inset: 18px 18px 18px 0; border: 1px solid rgba(205,168,92,.4); border-left: 0; pointer-events: none; }
+  .kk-hero-offer__actions, .kk-hero-offer__btn, .kk-hero-offer__code { pointer-events: auto; }
+  .kk-hero-offer__label { font-family: var(--font-body--family), 'Jost', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--ho-gold); }
+  .kk-hero-offer__big { display: flex; align-items: center; justify-content: center; margin: 6px 0 0; line-height: .9; font-family: var(--kk-serif), Georgia, serif; }
+  .kk-hero-offer__prefix { font-size: clamp(18px, 2vw, 28px); letter-spacing: .12em; text-transform: uppercase; margin-right: 10px; align-self: flex-start; padding-top: .6em; color: var(--ho-ivory); }
+  .kk-hero-offer__num { font-size: clamp(110px, 13vw, 210px); font-weight: 500; letter-spacing: -.02em;
+    background: linear-gradient(160deg, #FFF3CF 0%, var(--ho-gold-hi) 25%, var(--ho-gold) 55%, #9C7A35 80%, var(--ho-gold-hi) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+  .kk-hero-offer__suffix { display: flex; flex-direction: column; align-items: flex-start; margin-left: 6px; }
+  .kk-hero-offer__pct { font-size: clamp(42px, 4.6vw, 74px); color: var(--ho-gold-hi); line-height: 1; }
+  .kk-hero-offer__off { font-size: clamp(34px, 3.8vw, 60px); letter-spacing: .04em; color: var(--ho-ivory); line-height: 1; }
+  .kk-hero-offer__sub { margin: 10px 0 0; font-family: var(--kk-serif), Georgia, serif; font-style: italic; font-size: clamp(20px, 2vw, 28px); color: var(--ho-ivory); }
+  .kk-hero-offer__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+  .kk-hero-offer__code { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px dashed var(--ho-gold); background: rgba(205,168,92,.14); color: var(--ho-ivory); font: inherit; font-size: 16px; font-weight: 600; letter-spacing: .18em; cursor: pointer; transition: background .25s, color .25s; }
+  .kk-hero-offer__code small { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+  .kk-hero-offer__copy { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  .kk-hero-offer__code:hover, .kk-hero-offer__code.is-copied { background: var(--ho-gold); color: #2B2320; }
+  .kk-hero-offer__btn { display: inline-flex; align-items: center; padding: 14px 30px; background: var(--ho-gold); border: 1px solid var(--ho-gold); color: #2B2320; font-size: 12px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; text-decoration: none; transition: background .3s, border-color .3s; }
+  .kk-hero-offer__btn:hover { background: var(--ho-ivory); border-color: var(--ho-ivory); }
+  .kk-hero-offer__fine { margin: 16px 0 0; font-size: 12px; letter-spacing: .04em; color: #ead7da; opacity: .9; }
+
+  /* Compact version for collection pages */
+  .kk-hero-offer--compact { min-height: clamp(200px, 20vw, 280px); }
+  .kk-hero-offer--compact .kk-hero-offer__panel { padding: 22px 24px; }
+  .kk-hero-offer--compact .kk-hero-offer__panel::before { inset: 12px 12px 12px 0; }
+  .kk-hero-offer--compact .kk-hero-offer__num { font-size: clamp(76px, 8vw, 120px); }
+  .kk-hero-offer--compact .kk-hero-offer__pct { font-size: clamp(30px, 3vw, 44px); }
+  .kk-hero-offer--compact .kk-hero-offer__off { font-size: clamp(24px, 2.4vw, 36px); }
+  .kk-hero-offer--compact .kk-hero-offer__sub { font-size: clamp(17px, 1.5vw, 21px); margin-top: 4px; }
+  .kk-hero-offer--compact .kk-hero-offer__actions { margin-top: 12px; }
+  .kk-hero-offer--compact .kk-hero-offer__code { padding: 8px 14px; font-size: 14px; }
+  .kk-hero-offer--compact .kk-hero-offer__btn { padding: 10px 22px; }
+  .kk-hero-offer--compact .kk-hero-offer__fine { margin-top: 8px; font-size: 11px; }
+
+  @media (max-width: 749px) {
+    .kk-hero-offer { grid-template-columns: 1fr; min-height: 0; }
+    .kk-hero-offer__media { height: 80vw; max-height: 420px; }
+    .kk-hero-offer__media::after { top: auto; left: 0; width: 100%; height: 30%; background: linear-gradient(180deg, rgba(117,44,57,0) 0%, var(--ho-maroon) 100%); }
+    .kk-hero-offer__panel { margin-top: -22px; padding: 0 16px 26px; }
+    .kk-hero-offer__panel::before { display: none; }
+    .kk-hero-offer__num { font-size: 104px; }
+    .kk-hero-offer__pct { font-size: 40px; }
+    .kk-hero-offer__off { font-size: 32px; }
+    .kk-hero-offer__sub { font-size: 20px; }
+    .kk-hero-offer__actions { margin-top: 16px; }
+    .kk-hero-offer__fine { font-size: 11px; }
+    .kk-hero-offer--compact .kk-hero-offer__media { height: 52vw; max-height: 300px; }
+    .kk-hero-offer--compact .kk-hero-offer__panel { margin-top: -16px; padding: 0 16px 20px; }
+    .kk-hero-offer--compact .kk-hero-offer__num { font-size: 76px; }
+    .kk-hero-offer--compact .kk-hero-offer__pct { font-size: 30px; }
+    .kk-hero-offer--compact .kk-hero-offer__off { font-size: 24px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kala Kari hero offer",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "compact", "label": "Compact (for collection pages)", "default": false },
+    { "type": "image_picker", "id": "image", "label": "Photo 1" },
+    { "type": "text", "id": "focal", "label": "Photo 1 focus (CSS position)", "default": "center top" },
+    { "type": "image_picker", "id": "image2", "label": "Photo 2 (optional)" },
+    { "type": "text", "id": "focal2", "label": "Photo 2 focus (CSS position)", "default": "center top" },
+    { "type": "text", "id": "label", "label": "Small label", "default": "Welcome Offer" },
+    { "type": "text", "id": "prefix", "label": "Word before the number (e.g. Flat)" },
+    { "type": "text", "id": "big_number", "label": "Big number", "default": "10" },
+    { "type": "text", "id": "subline", "label": "Line under the number", "default": "on your first order" },
+    { "type": "text", "id": "code", "label": "Discount code (blank for an automatic discount)", "default": "WELCOME10" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "text", "id": "redirect", "label": "Send shoppers to (path)", "default": "/collections/all" },
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "Min. order ₹799 · Once per customer" },
+    { "type": "text", "id": "starts", "label": "Show from (YYYY-MM-DD HH:MM:SS +0530, blank = now)" },
+    { "type": "text", "id": "ends", "label": "Hide after (YYYY-MM-DD HH:MM:SS +0530, blank = never)" }
+  ],
+  "presets": [{ "name": "Kala Kari hero offer" }]
+}
+{% endschema %}

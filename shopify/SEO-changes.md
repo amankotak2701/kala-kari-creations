@@ -1044,3 +1044,14 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Colours yellow + pink; crafts Jaipuri Print, Mirror Work
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
+
+## Welcome offer hero banner (2026-12-17)
+- WELCOME10 minimum lowered ₹999 → ₹799 (live, owner approved).
+- New section `kk-hero-offer` (big "10% OFF on your first order" banner, copy-code button, Shop now link that applies WELCOME10) in theme copy "Kala Kari - Welcome Hero Banner" (139574280400, unpublished):
+  - Homepage: full-size banner at the very top, above the slideshow.
+  - All collection pages incl. Shop All: compact banner above the cover.
+  - Not on product pages.
+  - Photos (owner: use the costliest pieces, no ₹799 products): Mustard Mul Chanderi Embroidered 3-Piece (₹2,699) + Rani Pink Lucknowi Chikankari 2-Piece (₹2,449).
+- Same theme copy: header offer bar, announcement, homepage Welcome Edit and old offer banner text changed ₹999 → ₹799.
+- Still says ₹999: blog post "Handcrafted Ethnic Wear Gifts for Her Under ₹2,000" (awaiting owner OK).
+- Owner to preview and publish the theme copy.
