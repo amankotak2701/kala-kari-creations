@@ -1026,7 +1026,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## Added: Wine Polka Dot Jaipuri Cotton Shirt Co-Ord Set (2026-12-17)
 - Product 8560085860560, handle wine-polka-dot-jaipuri-cotton-shirt-co-ord-set, ₹799, size 3XL
-- SKU KK-JP-2PC-029-3XL, 1 piece (default; owner to confirm)
+- SKU KK-JP-2PC-029-3XL, 1 piece (confirmed by owner)
 - Colours wine + white; craft Jaipuri Print; Plus Size tag
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
