@@ -1083,3 +1083,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Shortened 4 Google titles over 60 chars: Navy Floral, Pink Rose 3-Piece, White & Blue Rose, Pink & Plum Floral.
 - Olive Geometric co-ord meta description trimmed to 158 chars.
 - Note: updating seo.title alone clears seo.description in the API; always send both. Descriptions were restored from the audit copy and verified.
+- Optional items 5–7 (owner approved):
+  - Collection "Handpicked Favourites" address changed /collections/diwali-sale → /collections/handpicked-favourites; existing redirect from /collections/diwali-sale now points to the new address (was /collections/all). No menus, pages or posts linked the old address.
+  - Longer descriptions (~70 words) for New Arrivals, Featured and Handpicked Favourites.
+  - Product titles shortened: "Maroon Block Print Sleeveless Long Kurti with Detachable Sleeves" (was 76 chars) and "Teal Green Embroidered Jaipuri Cotton Co-Ord Set with Crochet Lace" (was 71). Product web addresses unchanged.
