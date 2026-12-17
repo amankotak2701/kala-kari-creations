@@ -9,29 +9,25 @@
  */
 {
   "sections": {
-    "kk_hero_offer": {
-      "type": "kk-hero-offer",
-      "settings": {
-        "compact": false,
-        "image": "shopify://shop_images/mustard-mul-chanderi-embroidered-3-piece-dress-with-zari-1-kala-kari.png",
-        "focal": "center top",
-        "image2": "shopify://shop_images/muslin2piecechikankari.jpg",
-        "focal2": "center top",
-        "label": "Welcome Offer",
-        "prefix": "",
-        "big_number": "10",
-        "subline": "on your first order",
-        "code": "WELCOME10",
-        "button_label": "Shop now",
-        "redirect": "/collections/all",
-        "fine_print": "Min. order ₹799 · Once per customer",
-        "starts": "",
-        "ends": ""
-      }
-    },
     "kk_slideshow": {
       "type": "kk-slideshow",
       "blocks": {
+        "s_offer": {
+          "type": "offer",
+          "settings": {
+            "image": "shopify://shop_images/mustard-mul-chanderi-embroidered-3-piece-dress-with-zari-1-kala-kari.png",
+            "focal": "center top",
+            "image2": "shopify://shop_images/muslin2piecechikankari.jpg",
+            "focal2": "center top",
+            "label": "Welcome Offer",
+            "big_number": "10",
+            "subline": "on your first order",
+            "code": "WELCOME10",
+            "button_label": "Shop now",
+            "redirect": "/collections/all",
+            "fine_print": "Min. order ₹799 · Once per customer"
+          }
+        },
         "s_latest": {
           "type": "slide",
           "settings": {
@@ -130,6 +126,7 @@
         }
       },
       "block_order": [
+        "s_offer",
         "s_latest",
         "s_lanyards",
         "s_tops",
@@ -629,7 +626,6 @@
     }
   },
   "order": [
-    "kk_hero_offer",
     "kk_slideshow",
     "kk_offer_banner",
     "kk_new_in",

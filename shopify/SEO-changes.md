@@ -1055,3 +1055,12 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Same theme copy: header offer bar, announcement, homepage Welcome Edit and old offer banner text changed ₹999 → ₹799.
 - Blog post "Handcrafted Ethnic Wear Gifts for Her Under ₹2,000": WELCOME10 minimum text ₹999 → ₹799 (live, owner approved).
 - Owner to preview and publish the theme copy.
+
+## Offer moved into the homepage slideshow (2026-12-17)
+- Owner published "Kala Kari - Welcome Hero Banner" (now live).
+- Owner asked for the 10% OFF banner to be one of the sliding slides instead of a separate banner.
+- New theme copy "Kala Kari - Offer Slide" (139574444240, unpublished):
+  - `kk-slideshow` gets a new "Offer slide (10% OFF)" block type (same design: 2 photos + maroon panel, copy-code button, Shop now applies WELCOME10). max_blocks 6 → 8.
+  - Homepage: offer is slide 1 (then latest drop, lanyards, tops, etc.); separate top banner removed from the homepage.
+  - Collection pages keep the compact banner (they have no slideshow).
+- Owner to preview and publish.
