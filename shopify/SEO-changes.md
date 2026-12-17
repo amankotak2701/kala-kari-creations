@@ -1064,3 +1064,13 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Homepage: offer is slide 1 (then latest drop, lanyards, tops, etc.); separate top banner removed from the homepage.
   - Collection pages keep the compact banner (they have no slideshow).
 - Owner to preview and publish.
+
+## Offer slide fixes (2026-12-17)
+- Owner published "Kala Kari - Offer Slide" (live). Reported: heads cut on collection banner, homepage slides not auto-rotating, wanted effects on the offer slide. Also confirmed photos = 2 costliest products (Mustard Chanderi ₹2,699, Rani Pink Chikankari ₹2,449) — already in place.
+- New theme copy "Kala Kari - Offer Slide Fixes" (139574575312, unpublished):
+  - Heads cut: `style: 'object-position: ' | append: focal` inside image_tag doesn't work in Liquid (filters can't be chained inside filter arguments), so photos were centre-cropped. Now pre-assigned `pos_style` → photos anchored at the top. Fixed in both kk-hero-offer and the slideshow offer slide; zoom effects anchored at top too.
+  - Auto-slide: slideshow now starts rotating on page load (every 6 s), no longer waits for a scroll/mouse move and no longer pauses on hover. Pauses only when the browser tab is hidden.
+  - Offer slide effects: photo slow zoom, label drops in, "10" pops in then shimmers gold, % OFF slides in, text/buttons fade up, code box glows, Shop now shine sweep, twinkling gold stars. Disabled for reduced-motion users.
+  - Collection banner: shimmering number, button shine, gentle photo zoom.
+  - Phone: fixed a colour line where photo fades into the panel.
+- WELCOME10 re-checked: ACTIVE, minimum ₹799.

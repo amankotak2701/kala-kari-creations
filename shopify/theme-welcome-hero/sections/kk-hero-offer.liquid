@@ -40,6 +40,7 @@
         endif
       -%}
       {%- if img != blank -%}
+        {%- assign pos_style = focal | default: 'center top' | prepend: 'object-position: ' -%}
         <div class="kk-hero-offer__photo">
           {{ img | image_url: width: 1200 | image_tag:
             widths: '360, 540, 720, 900, 1200',
@@ -47,7 +48,7 @@
             loading: 'eager',
             fetchpriority: 'high',
             alt: img.alt,
-            style: 'object-position: ' | append: focal
+            style: pos_style
           }}
         </div>
       {%- endif -%}
@@ -135,6 +136,19 @@
   .kk-hero-offer__btn { display: inline-flex; align-items: center; padding: 14px 30px; background: var(--ho-gold); border: 1px solid var(--ho-gold); color: #2B2320; font-size: 12px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; text-decoration: none; transition: background .3s, border-color .3s; }
   .kk-hero-offer__btn:hover { background: var(--ho-ivory); border-color: var(--ho-ivory); }
   .kk-hero-offer__fine { margin: 16px 0 0; font-size: 12px; letter-spacing: .04em; color: #ead7da; opacity: .9; }
+
+  /* Gentle effects: shimmering number, button shine, slow photo zoom */
+  .kk-hero-offer__num { background-size: 220% 100%; animation: kk-ho-shine 4s 1s ease-in-out infinite; }
+  .kk-hero-offer__photo { overflow: hidden; }
+  .kk-hero-offer__photo img { transform-origin: center top; animation: kk-ho-zoom 8s ease-out both; }
+  .kk-hero-offer__btn { position: relative; overflow: hidden; }
+  .kk-hero-offer__btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 50%, rgba(255,255,255,0) 100%); transform: skewX(-20deg); animation: kk-ho-sweep 3.2s 1.5s ease-in-out infinite; }
+  @keyframes kk-ho-shine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes kk-ho-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @keyframes kk-ho-sweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+  @media (prefers-reduced-motion: reduce) { .kk-hero-offer__num, .kk-hero-offer__photo img, .kk-hero-offer__btn::after { animation: none; } }
+  /* Homepage offer slide (kk-slideshow): zoom from the top so heads stay in frame */
+  .kk-sso__photo img { transform-origin: center top; }
 
   /* Compact version for collection pages */
   .kk-hero-offer--compact { min-height: clamp(200px, 20vw, 280px); }

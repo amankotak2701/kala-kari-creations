@@ -35,8 +35,9 @@
                 endif
               -%}
               {%- if img != blank -%}
+                {%- assign pos_style = focal | default: 'center top' | prepend: 'object-position: ' -%}
                 {%- capture offer_img -%}
-                  {{ img | image_url: width: 1200 | image_tag: loading: load, fetchpriority: priority, sizes: '(max-width: 800px) 50vw, 28vw', widths: '360, 540, 720, 900, 1200', alt: img.alt, style: 'object-position: ' | append: focal }}
+                  {{ img | image_url: width: 1200 | image_tag: loading: load, fetchpriority: priority, sizes: '(max-width: 800px) 50vw, 28vw', widths: '360, 540, 720, 900, 1200', alt: img.alt, style: pos_style }}
                 {%- endcapture -%}
                 <div class="kk-sso__photo">
                   {%- if forloop.parentloop.first -%}
@@ -49,6 +50,10 @@
             {%- endfor -%}
           </div>
           <div class="kk-sso__panel">
+            <span class="kk-sso__spark kk-sso__spark--1" aria-hidden="true">&#10022;</span>
+            <span class="kk-sso__spark kk-sso__spark--2" aria-hidden="true">&#10022;</span>
+            <span class="kk-sso__spark kk-sso__spark--3" aria-hidden="true">&#10022;</span>
+            <span class="kk-sso__spark kk-sso__spark--4" aria-hidden="true">&#10022;</span>
             <span class="kk-sso__label"><span aria-hidden="true">&#10022;</span> {{ block.settings.label }} <span aria-hidden="true">&#10022;</span></span>
             <h2 class="kk-sso__big">
               <span class="kk-sso__num">{{ block.settings.big_number }}</span><span class="kk-sso__suffix"><span class="kk-sso__pct">%</span><span class="kk-sso__off">OFF</span></span>
@@ -184,8 +189,6 @@
     }
     function stop() { if (timer) clearInterval(timer); }
     dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.index); start(); }); });
-    root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', start);
     var x0 = null;
     root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     root.addEventListener('touchend', function (e) {
@@ -198,19 +201,9 @@
       var idx = Array.prototype.indexOf.call(slides, e.target);
       if (idx > -1) { stop(); go(idx); }
     });
-    // Start rotating only once the visitor interacts (scroll, touch, mouse or key). Until then the
-    // first slide stays put, so the page's main image (its Largest Contentful Paint) is the first
-    // slide, not a later one that fades in while the page is still being measured.
-    var begun = false, wake = ['scroll', 'pointerdown', 'touchstart', 'mousemove', 'keydown'];
-    function begin(e) {
-      if (begun) return;
-      begun = true;
-      wake.forEach(function (t) { window.removeEventListener(t, begin, true); });
-      // A mouse resting on the slideshow keeps it paused; mouseleave starts it.
-      if (e && e.type === 'mousemove' && root.contains(e.target)) return;
-      start();
-    }
-    wake.forEach(function (t) { window.addEventListener(t, begin, { passive: true, capture: true }); });
+    // Pause while the tab is hidden; otherwise rotate automatically once the page has loaded.
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   })();
 </script>
 
@@ -275,6 +268,38 @@
   .kk-sso__btn:hover { background: #F7F2E9; border-color: #F7F2E9; }
   .kk-sso__fine { margin: 18px 0 0; font-size: 12px; letter-spacing: .04em; color: #ead7da; opacity: .9; }
 
+  /* Offer slide effects: play each time the slide comes into view */
+  .kk-sso__num { background-size: 220% 100%; }
+  .kk-ss__slide--offer.is-active .kk-sso__photo img { animation: kk-sso-zoom 8s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__label { animation: kk-sso-down .8s .15s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__num { animation: kk-sso-pop .9s .3s cubic-bezier(.2,1.4,.4,1) both, kk-sso-shine 4s 1.3s ease-in-out infinite; }
+  .kk-ss__slide--offer.is-active .kk-sso__suffix { animation: kk-sso-right .8s .6s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__sub { animation: kk-sso-up .8s .8s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__actions { animation: kk-sso-up .8s .95s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__fine { animation: kk-sso-up .8s 1.1s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__code { animation: kk-sso-glow 2.4s 2s ease-in-out infinite; }
+  .kk-sso__btn { position: relative; overflow: hidden; }
+  .kk-sso__btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 50%, rgba(255,255,255,0) 100%); transform: skewX(-20deg); }
+  .kk-ss__slide--offer.is-active .kk-sso__btn::after { animation: kk-sso-sweep 3.2s 1.6s ease-in-out infinite; }
+  .kk-sso__spark { position: absolute; color: #F3DEA6; opacity: 0; pointer-events: none; text-shadow: 0 0 10px rgba(243,222,166,.8); }
+  .kk-sso__spark--1 { top: 16%; left: 14%; font-size: 18px; }
+  .kk-sso__spark--2 { top: 24%; right: 14%; font-size: 12px; }
+  .kk-sso__spark--3 { bottom: 26%; left: 18%; font-size: 11px; }
+  .kk-sso__spark--4 { bottom: 32%; right: 10%; font-size: 16px; }
+  .kk-ss__slide--offer.is-active .kk-sso__spark { animation: kk-sso-twinkle 2.6s ease-in-out infinite; }
+  .kk-ss__slide--offer.is-active .kk-sso__spark--2 { animation-delay: .7s; }
+  .kk-ss__slide--offer.is-active .kk-sso__spark--3 { animation-delay: 1.4s; }
+  .kk-ss__slide--offer.is-active .kk-sso__spark--4 { animation-delay: 2s; }
+  @keyframes kk-sso-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+  @keyframes kk-sso-down { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  @keyframes kk-sso-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes kk-sso-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  @keyframes kk-sso-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+  @keyframes kk-sso-shine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes kk-sso-sweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+  @keyframes kk-sso-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(205,168,92,0); } 50% { box-shadow: 0 0 18px 2px rgba(205,168,92,.45); } }
+  @keyframes kk-sso-twinkle { 0%, 100% { opacity: 0; transform: scale(.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+
   @media (max-width: 800px) {
     .kk-ss__slides, .kk-ss__content { min-height: 90vh; }
     .kk-ss__content { align-items: flex-end; }
@@ -286,8 +311,8 @@
     .kk-ss__media img { object-position: center top !important; }
     .kk-ss__text { font-size: 15px; margin: 14px 0 24px; }
     .kk-ss__btn { padding: 13px 22px; }
-    .kk-ss__slide--offer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; background: linear-gradient(180deg, #752C39 0%, #4E1822 100%); }
-    .kk-sso__media::after { top: auto; left: 0; width: 100%; height: 30%; background: linear-gradient(180deg, rgba(117,44,57,0) 0%, #752C39 100%); }
+    .kk-ss__slide--offer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; background: #5F212C; }
+    .kk-sso__media::after { top: auto; left: 0; width: 100%; height: 30%; background: linear-gradient(180deg, rgba(95,33,44,0) 0%, #5F212C 100%); }
     .kk-sso__panel { margin-top: -26px; padding: 0 16px 76px; }
     .kk-sso__panel::before { display: none; }
     .kk-sso__num { font-size: 104px; }
@@ -299,7 +324,11 @@
     .kk-sso__btn { padding: 13px 22px; }
     .kk-sso__fine { font-size: 11px; margin-top: 12px; }
   }
-  @media (prefers-reduced-motion: reduce) { .kk-ss__slide.is-active .kk-ss__media img { animation: none; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .kk-ss__slide.is-active .kk-ss__media img { animation: none; transform: none; }
+    .kk-ss__slide--offer.is-active *, .kk-ss__slide--offer.is-active *::after { animation: none !important; }
+    .kk-sso__spark { display: none; }
+  }
 {% endstylesheet %}
 
 {% schema %}
