@@ -1037,3 +1037,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Colours coral-pink + pink; craft Jaipuri Print; Plus Size tag
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
+
+## Added: Lemon Yellow Floral Jaipuri Cotton Co-Ord Set with Mirror Work Collar (2026-12-17)
+- Product 8560108994768, handle lemon-yellow-floral-mirror-collar-jaipuri-cotton-co-ord-set, ₹799, size M
+- SKU KK-JP-2PC-031-M, 1 piece (default; owner to confirm)
+- Colours yellow + pink; crafts Jaipuri Print, Mirror Work
+- 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
+- Added to new-arrivals, latest-drop, jaipuri-prints
