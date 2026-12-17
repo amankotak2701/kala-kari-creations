@@ -996,3 +996,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Added "Olive Geometric Print Jaipuri Cotton Shirt Co-Ord Set" (olive-geometric-print-jaipuri-cotton-shirt-co-ord-set), ₹799, size XS, KK-JP-2PC-022-XS, 1 piece (confirmed by owner). Colours olive-green + mustard; crafts Jaipuri Print, Handblock Print; 4 photos; published to 4 channels; added to new-arrivals, latest-drop, jaipuri-prints.
 - Added "Rust Self-Stripe Jaipuri Cotton Co-Ord Set" (rust-self-stripe-jaipuri-cotton-co-ord-set), ₹799, size XL, KK-JP-2PC-023-XL, 1 piece (confirmed by owner). Colour rust; craft Jaipuri Print; Plus Size tag; 4 photos; published to 4 channels; added to new-arrivals, latest-drop, jaipuri-prints.
 - Added "Sage Dotted Leaf Print Jaipuri Cotton Co-Ord Set with Collar" (sage-dotted-leaf-print-jaipuri-cotton-co-ord-set), ₹799, size S, KK-JP-2PC-024-S, 1 piece (confirmed by owner). Colours sage-green + black; crafts Jaipuri Print, Handblock Print; 4 photos; published to 4 channels; added to new-arrivals, latest-drop, jaipuri-prints.
+
+## Added: Cream Palm Print Embroidered Jaipuri Cotton Co-Ord Set (2026-12-17)
+- Product 8560049717456, handle cream-palm-print-embroidered-jaipuri-cotton-co-ord-set, ₹799, size XL
+- SKU KK-JP-2PC-025-XL, 1 piece (default; owner to confirm)
+- Colours off-white + sage-green; crafts Jaipuri Print, Hand Embroidery; Plus Size tag
+- 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
+- Added to new-arrivals, latest-drop, jaipuri-prints
