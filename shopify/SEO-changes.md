@@ -1033,7 +1033,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## Added: Peach Watercolour Floral Jaipuri Cotton Co-Ord Set with Lapel Collar (2026-12-17)
 - Product 8560094216400, handle peach-watercolour-floral-jaipuri-cotton-co-ord-set, ₹799, size XL
-- SKU KK-JP-2PC-030-XL, 1 piece (default; owner to confirm)
+- SKU KK-JP-2PC-030-XL, 1 piece (confirmed by owner)
 - Colours coral-pink + pink; craft Jaipuri Print; Plus Size tag
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
