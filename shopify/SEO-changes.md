@@ -1006,7 +1006,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## Added: Ivory & Pink Tribal Motif Print Jaipuri Cotton Co-Ord Set (2026-12-17)
 - Product 8560068198608, handle ivory-pink-tribal-motif-print-jaipuri-cotton-co-ord-set, ₹799, size M
-- SKU KK-JP-2PC-026-M, 1 piece (default; owner to confirm)
+- SKU KK-JP-2PC-026-M, 1 piece (confirmed by owner)
 - Colours off-white + fuchsia-pink; crafts Jaipuri Print, Handblock Print
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
