@@ -1017,3 +1017,9 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Colours cream + rani-pink; craft Jaipuri Print
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
+
+## Colour option added: Rust on Tribal Motif Print Co-Ord Set (2026-12-17)
+- Owner chose to add the rust version as a Colour option on product 8560068198608 (not a separate product)
+- Added Colour option (Ivory & Pink, Rust) before Size; new variant Rust / M, SKU KK-JP-2PC-028-M, ₹799, 1 piece (default; owner to confirm)
+- 4 rust photos added with alt text; each colour's variant linked to its own front photo
+- Title renamed to "Tribal Motif Print Jaipuri Cotton Co-Ord Set" (handle unchanged); description, SEO, tags (Rust) and colour filter (rust added) updated
