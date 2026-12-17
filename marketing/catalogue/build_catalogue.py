@@ -134,7 +134,7 @@ def header(c, title, sub):
     c.setFillColor(MUTED); c.setFont("CG", 12); c.drawRightString(W - M, H - 49, sub)
     c.setStrokeColor(GOLD); c.setLineWidth(0.8); c.line(M, H - 60, W - M, H - 60)
 
-def card(c, p, x, y_top):
+def card(c, p, x, y_top, num):
     """Draw one product card with its top-left corner at (x, y_top)."""
     h_txt = 88
     c.setFillColor(CARD); c.setStrokeColor(LINE); c.setLineWidth(0.6)
@@ -143,6 +143,11 @@ def card(c, p, x, y_top):
     c.drawImage(ImageReader(img), x, y_top - IH, CW, IH)
     url = "https://%s/products/%s" % (SITE, p["handle"])
     c.linkURL(url, (x, y_top - IH, x + CW, y_top))
+    # product number badge, top-right of the photo
+    c.setFillColor(MAROON); c.setStrokeColor(GOLD_L); c.setLineWidth(1)
+    c.roundRect(x + CW - 50, y_top - 26, 42, 18, 9, fill=1, stroke=1)
+    c.setFillColor(CREAM); c.setFont("Cinzel", 9.5)
+    c.drawCentredString(x + CW - 29, y_top - 20.5, "No. %d" % num)
     if "New Arrivals" in p["tags"]:
         c.setFillColor(MAROON); c.roundRect(x + 8, y_top - 24, 66, 15, 2, fill=1, stroke=0)
         c.setFillColor(CREAM); c.setFont("Inter", 6.8); c.drawCentredString(x + 41, y_top - 19, "NEW ARRIVAL")
@@ -196,9 +201,11 @@ today = datetime.date.today()
 # layout pass to know page numbers for contents
 PER = 4
 start, pg = {}, 3
+first, n = {}, 1
 for key, *_ in CATS:
     if bycat[key]:
         start[key] = pg; pg += -(-len(bycat[key]) // PER)
+        first[key] = n; n += len(bycat[key])
 
 # cover
 new_page(c, MAROON)
@@ -232,7 +239,7 @@ y = H - 260
 for key, name, sub in CATS:
     if key not in start: continue
     c.setFillColor(INK); c.setFont("CGB", 19); c.drawString(M + 50, y, name)
-    c.setFillColor(MUTED); c.setFont("CG", 12.5); c.drawString(M + 50, y - 17, "%s  ·  %d designs" % (sub, len(bycat[key])))
+    c.setFillColor(MUTED); c.setFont("CG", 12.5); c.drawString(M + 50, y - 17, "%s  ·  %d design%s  ·  No. %s" % (sub, len(bycat[key]), "" if len(bycat[key]) == 1 else "s", first[key] if len(bycat[key]) == 1 else "%d – %d" % (first[key], first[key] + len(bycat[key]) - 1)))
     c.setFillColor(MAROON); c.setFont("Cinzel", 15); c.drawRightString(W - M - 50, y, "%02d" % start[key])
     c.setStrokeColor(LINE); c.setDash(1, 3)
     c.line(M + 60 + pdfmetrics.stringWidth(name, "CGB", 19), y + 3, W - M - 80, y + 3); c.setDash()
@@ -241,12 +248,13 @@ for key, name, sub in CATS:
 c.setFillColor(CARD); c.setStrokeColor(LINE); c.roundRect(M + 40, 70, W - 2 * M - 80, 92, 6, fill=1, stroke=1)
 c.setFillColor(INK); c.setFont("CGB", 13); c.drawCentredString(W / 2, 138, "How to order")
 c.setFont("CG", 12); c.setFillColor(MUTED)
-c.drawCentredString(W / 2, 118, "Tap any photo to open the product on our website, or send us a screenshot")
-c.drawCentredString(W / 2, 103, "on WhatsApp at +91 94081 14592. Each piece is handcrafted in small batches,")
+c.drawCentredString(W / 2, 118, "Tap any photo to open the product on our website, or WhatsApp us the product")
+c.drawCentredString(W / 2, 103, "number and size at +91 94081 14592. Each piece is handcrafted in small batches,")
 c.drawCentredString(W / 2, 88, "so sizes shown are what is in stock on %s." % today.strftime("%d %B %Y").lstrip("0"))
 footer(c)
 
 # product pages
+num = [0]
 for key, name, sub in CATS:
     items = bycat[key]
     for i in range(0, len(items), PER):
@@ -255,7 +263,8 @@ for key, name, sub in CATS:
         header(c, name, sub if i == 0 else "%s  ·  continued" % sub)
         for j, p in enumerate(items[i:i + PER]):
             col, row = j % 2, j // 2
-            card(c, p, M + col * (CW + 16), H - 76 - row * (IH + 88 + 12))
+            num[0] += 1
+            card(c, p, M + col * (CW + 16), H - 76 - row * (IH + 88 + 12), num[0])
         footer(c)
 
 # back cover
