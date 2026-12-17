@@ -12,9 +12,11 @@ How to use: start a NEW Gemini chat for each shot, upload the 3 reference photos
 
 The uploaded photos are ONLY a clothing reference, worn by a fit model. Take ONLY the outfit from them. FACE RULE, very important: do NOT use, copy or resemble the face, head, hair, age, skin or body of the person in the photos in any way. Generate a completely new, different woman as the model:
 
-**The model:** a confident, curvy PLUS-SIZE Indian fashion model (Indian size 4XL–5XL, around UK 22–24), about 30 years old, 5'5", with a full, soft heart-shaped face, rounded cheeks, large doe eyes, softly arched brows, a small button nose and full rosy lips; fair-wheatish glowing skin; long, thick dark-brown hair worn OPEN in soft romantic waves past her shoulders (no slicked-back bun); dewy makeup with a soft rose lip and a tiny bindi. Natural, flattering, realistic body proportions with a full bust, soft midsection and full hips — not slimmed down. She must look clearly like a different person from the reference photos.
+**The model:** a confident, beautiful PLUS-SIZE Indian woman who clearly wears Indian size 4XL–5XL (around UK 24–26 / US 20–22), about 32 years old, 5'4" and around 100 kg. Her face: full and round, with soft full cheeks, a soft jawline and a gentle double chin, large doe eyes, softly arched brows, a small button nose and full rosy lips; fair-wheatish glowing skin; long, thick dark-brown hair worn OPEN in soft romantic waves past her shoulders (no bun); dewy makeup with a soft rose lip and a tiny bindi. She must look clearly like a different person from the reference photos.
 
-Dress this model in EXACTLY this 3-piece suit, reproduced faithfully and fitted comfortably to her size, with the A-line skirt flowing gracefully over her curves:
+**BODY RULE, very important:** the model in the reference photos is slim, but the new model must NOT have her body. Give the new model a genuinely large, full plus-size figure: a very full bust (around 48–50 inches), a full rounded tummy and soft wide waist (around 44–46 inches), wide full hips (around 52–54 inches), broad soft shoulders, full upper arms, full thighs and a soft back. Her body should look clearly wider and heavier than an average model, like a real 4XL–5XL customer, shown confidently and beautifully. Do not slim her waist, arms or face, and do not give her an hourglass "curvy model" shape with a small waist.
+
+Dress this model in EXACTLY this 3-piece suit, reproduced faithfully and sized up to 4XL–5XL, so it fits her full figure comfortably with a relaxed, roomy fit and the A-line skirt flowing gracefully over her tummy and hips:
 
 **1. Kurta**
 - **Colour and fabric:** soft, fluid mul cotton with a gentle sheen in a dusty rose / old-rose peach (a muted pinkish terracotta; not bright pink, not orange, not brown).
@@ -31,9 +33,9 @@ Dress this model in EXACTLY this 3-piece suit, reproduced faithfully and fitted 
 
 **Styling:** pearl drop earrings or small pearl jhumkas, a thin gold or pearl bracelet, ivory or rose-gold juttis.
 
-**Do NOT:** copy or resemble the face, hair, age or body of the person in the uploaded photos; make the model slim or average-sized; change the dusty rose colour; add a hand-block or printed pattern; remove the pintucks, the pearl beads or the scalloped dupatta edge; make the embroidery coloured (it is ivory, with olive-gold only on the dupatta leaves); add embroidery to the back; make the kurta knee-length or ankle-length; or show any tag, label, logo or text.
+**Do NOT:** copy or resemble the face, hair, age or body of the person in the uploaded photos; make the model slim, average-sized, or only slightly curvy; give her a small waist, slim arms or a slim face; copy the reference model's body; change the dusty rose colour; add a hand-block or printed pattern; remove the pintucks, the pearl beads or the scalloped dupatta edge; make the embroidery coloured (it is ivory, with olive-gold only on the dupatta leaves); add embroidery to the back; make the kurta knee-length or ankle-length; or show any tag, label, logo or text.
 
-Photorealistic fashion catalogue photography, true-to-life colours, sharp pintuck, pearl and thread detail, 4:5 vertical unless stated.
+Photorealistic plus-size fashion catalogue photography, like a real plus-size Indian ethnic-wear brand shoot, true-to-life body proportions, true-to-life colours, sharp pintuck, pearl and thread detail, 4:5 vertical unless stated.
 
 ---
 
@@ -57,10 +59,10 @@ Photorealistic fashion catalogue photography, true-to-life colours, sharp pintuc
 ## Fix-up replies
 
 **If the face looks like the person in the reference photos:**
-"The face is too similar to the person in my reference photos. Keep the outfit and pose exactly the same, but replace the model's face and hair completely: a curvy plus-size woman around 30 with a full heart-shaped face, big doe eyes, a small button nose, full rosy lips and long open romantic waves. Keep her size the same. She must not resemble the person in the uploaded photos at all."
+"The face is too similar to the person in my reference photos. Keep the outfit and pose exactly the same, but replace the model's face and hair completely: a plus-size woman around 32 with a full round face, soft full cheeks, big doe eyes, a small button nose, full rosy lips and long open romantic waves. Keep her 4XL–5XL body exactly the same. She must not resemble the person in the uploaded photos at all."
 
-**If the model comes out slim:**
-"The model must be plus-size, Indian size 4XL–5XL (around UK 22–24), with natural curvy proportions: a full bust, soft midsection and full hips. Keep the face, outfit and pose the same, with the kurta fitting her comfortably."
+**If the model still looks too slim (send this, and repeat it once more if needed):**
+"She still looks too slim — this outfit is size 4XL–5XL. Keep the same face, outfit, pose and background, but make her body much fuller and larger: around 100 kg, a very full bust, a full rounded tummy, a wide soft waist with no small-waist hourglass shape, wide full hips, full upper arms, full thighs and a fuller face with soft cheeks and a gentle double chin. The kurta should be sized up to fit her comfortably. She should look like a real 4XL–5XL woman, confident and beautiful."
 
 **If Gemini changes the design:**
 "Match the reference exactly: a dusty rose mul cotton kurta ending at mid-calf; a deep V-neck framed by vertical pintuck bands, with a horizontal-pintucked inset and a line of small pearl beads along the V edges; a centre panel of vertical pintucks releasing into a flowing A-line skirt; ivory thread bouquet buttas on the chest and scattered over the skirt; full-length slightly flared sleeves; a plain back. Plain straight dusty rose pants. A sheer dusty rose dupatta with ivory and olive-gold leaf buttis and a scalloped ivory edge. No print."
