@@ -1010,3 +1010,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Colours off-white + fuchsia-pink; crafts Jaipuri Print, Handblock Print
 - 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
 - Added to new-arrivals, latest-drop, jaipuri-prints
+
+## Added: Cream Ikat Print Jaipuri Cotton Co-Ord Set with Lace Neckline (2026-12-17)
+- Product 8560077930704, handle cream-ikat-print-jaipuri-cotton-co-ord-set, ₹799, size S
+- SKU KK-JP-2PC-027-S, 1 piece (default; owner to confirm)
+- Colours cream + rani-pink; craft Jaipuri Print
+- 4 photos (front, back, seated, detail) with alt text; published to Online Store, POS, Facebook & Instagram, Google
+- Added to new-arrivals, latest-drop, jaipuri-prints
