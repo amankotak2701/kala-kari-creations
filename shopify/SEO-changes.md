@@ -1087,3 +1087,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Collection "Handpicked Favourites" address changed /collections/diwali-sale → /collections/handpicked-favourites; existing redirect from /collections/diwali-sale now points to the new address (was /collections/all). No menus, pages or posts linked the old address.
   - Longer descriptions (~70 words) for New Arrivals, Featured and Handpicked Favourites.
   - Product titles shortened: "Maroon Block Print Sleeveless Long Kurti with Detachable Sleeves" (was 76 chars) and "Teal Green Embroidered Jaipuri Cotton Co-Ord Set with Crochet Lace" (was 71). Product web addresses unchanged.
+
+## Menu clean-up (21 Dec 2026)
+- Removed "Tunics" and "Dresses" from the footer menu (shown on every page) and from Main menu > Shop All, per owner: "Tunics" repeated "Tunics, Shirts & Shrugs" (all 9 tunics are already in it) and "Dresses" was confusing next to "3-Piece Suit Sets". The two items in the old Dresses collection (Denim Button-Front Midi Dress, Light Grey Chambray Smocked-Back Midi Dress) are still listed under Kurtis.
+- The /collections/tunics and /collections/dresses pages still exist but are no longer linked from the menus. Homepage sections already link only to 3-piece-dresses and tunics-shirts-shrugs.
