@@ -21,7 +21,7 @@ Phone / WhatsApp: +91 94081 14592 · Email: kalakaricreations27@gmail.com
 
 ## Shipping policy
 
-Kala Kari Creations ships across India from Ahmedabad, Gujarat, through trusted courier partners.
+Kala Kari Creations ships across India from Ahmedabad, Gujarat, through trusted courier partners. We currently ship only within India; international shipping is not available yet.
 
 **Dispatch time** — Every piece is handcrafted and checked before it leaves us. Orders are dispatched within 1–3 business days of being placed (Monday to Saturday, excluding public holidays).
 
