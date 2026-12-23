@@ -1095,4 +1095,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## Removed Shiprocket name (23 Dec 2026)
 - Owner ships through other private couriers too. Replaced "through our shipping partner Shiprocket (and its network of courier companies)" with "through trusted courier partners" on the Shipping Policy page and FAQs page (live). Theme, products, collections and blog posts checked: no other mentions.
-- Shopify's built-in Shipping policy (Settings > Policies, shown at checkout) still needs the same edit by the owner: API lacks write_legal_policies access. Local copies in policies/shipping-policy.txt and POLICIES-to-paste.md updated.
+- Shopify built-in Shipping policy (checkout): owner made the same edit; verified 23 Dec, no policy mentions Shiprocket. Local copies in policies/shipping-policy.txt and POLICIES-to-paste.md updated.
