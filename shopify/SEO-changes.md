@@ -1109,4 +1109,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## India-only shipping (23 Dec 2026)
 - Added "We currently ship only within India; international shipping is not available yet." to the Shipping Policy page and the FAQs "Where do you ship?" answer (live), and to local policy copies.
 - Deleted the unused "International" delivery zone (28 countries, ₹1,800) from the General shipping profile. Only the Domestic India zone remains (₹99 / ₹199). Note: the shop uses market-driven shipping and India is the only active market, so checkout was already India-only.
-- Owner to add the same sentence to Shopify's checkout Shipping policy (Settings > Policies), as the API can't edit it.
+- Checkout Shipping policy: owner added the same sentence; verified 23 Dec.
