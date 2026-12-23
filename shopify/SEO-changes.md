@@ -1096,3 +1096,12 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## Removed Shiprocket name (23 Dec 2026)
 - Owner ships through other private couriers too. Replaced "through our shipping partner Shiprocket (and its network of courier companies)" with "through trusted courier partners" on the Shipping Policy page and FAQs page (live). Theme, products, collections and blog posts checked: no other mentions.
 - Shopify built-in Shipping policy (checkout): owner made the same edit; verified 23 Dec, no policy mentions Shiprocket. Local copies in policies/shipping-policy.txt and POLICIES-to-paste.md updated.
+
+## Site check (23 Dec 2026)
+- Checked: 108 active products (SEO, photos, alt text, categories, colours, prices, SKUs, stock), 27 collections, 22 blog posts (incl. 4 scheduled), 8 pages, menus, policies. Blog prices match live prices; all product/blog/page links resolve.
+- Fixed links still pointing at retired /collections/tunics and /collections/dresses (redirects would have sent "Dresses" to 3-piece suits):
+  - Blog: "Kurti vs Kurta vs Tunic" and "How to Wear a Short Kurti with Jeans" → /collections/tunics-shirts-shrugs ("Shop tunics & tops").
+  - Collections: Kurtis (removed Dresses from "Shop by style"), Tunics, Shirts & Shrugs ("Shop by style" now Short Kurtis · Long Kurtis · Pants), Short Kurtis and Everyday Cotton (tunic links → tunics-shirts-shrugs).
+- Short Kurtis meta description was blank (lost in the 17 Dec SEO-title change): restored.
+- Shortened 4 collection Google titles to ≤60 chars: Jaipuri Prints, Long Kurtis, Pair With, Latest Drop (descriptions resent unchanged).
+- Not changed (owner decision): 6 products still have only 2 photos.
