@@ -1110,3 +1110,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Added "We currently ship only within India; international shipping is not available yet." to the Shipping Policy page and the FAQs "Where do you ship?" answer (live), and to local policy copies.
 - Deleted the unused "International" delivery zone (28 countries, ₹1,800) from the General shipping profile. Only the Domestic India zone remains (₹99 / ₹199). Note: the shop uses market-driven shipping and India is the only active market, so checkout was already India-only.
 - Checkout Shipping policy: owner added the same sentence; verified 23 Dec.
+
+## SEO fixes (23 Dec)
+- Homepage H1: already present (hidden, in sections/header.liquid) — no change needed.
+- Size Guide page: added XS row (bust 32, waist 26, hip 34, shoulder 13 in). SEO title now "Size Guide for Kurtis & Suit Sets (XS to 6XL) | Kala Kari"; meta now says XS to 6XL.
+- Blog "How to Choose Your Kurti Size" meta: M to 3XL → XS to 6XL. Blog "Kurti Styles for Body Shapes": "S to 6XL (34 to 50 in bust)" → "XS to 6XL (32 to 50 in bust)".
+- Shortened SEO titles to ≤60 chars ("| Kala Kari"): Shipping Policy, Our Story, FAQs pages; Chikankari Care, Jaipur Block Printing, Office Wear, Winter Kurtis posts.
+- Theme copy "Kala Kari - SEO Heading & XS Size" (139651776720): snippets/kk-size-chart.liquid adds XS to the product-page size chart. Owner to publish.
