@@ -1117,3 +1117,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Blog "How to Choose Your Kurti Size" meta: M to 3XL → XS to 6XL. Blog "Kurti Styles for Body Shapes": "S to 6XL (34 to 50 in bust)" → "XS to 6XL (32 to 50 in bust)".
 - Shortened SEO titles to ≤60 chars ("| Kala Kari"): Shipping Policy, Our Story, FAQs pages; Chikankari Care, Jaipur Block Printing, Office Wear, Winter Kurtis posts.
 - Theme copy "Kala Kari - SEO Heading & XS Size" (139651776720): snippets/kk-size-chart.liquid adds XS to the product-page size chart. Published by owner (23 Dec); verified live.
+
+## Discounts clean-up (23 Dec)
+- Deleted expired discounts at owner request: Navratri NAV10 (code) and Diwali Dhamaka Sale 20% (automatic). WELCOME10 remains active.
