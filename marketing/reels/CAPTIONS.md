@@ -393,3 +393,23 @@ Dusty Pink Pearl Pintuck 3-piece suit (4XL, 5XL · ₹1,999).
 > 🌐 www.kalakaricreations.com · 📞 WhatsApp +91 94081 14592 · 📦 Pan-India delivery
 >
 > #ThePinkEdit #ChooseYourPink #JaipuriCoordSet #CottonCoordSet #EthnicWear #NewArrivals #KalaKariCreations
+
+---
+
+## "The Co-ord Edit" lookbook reel
+File: `kalakari-reel-coord-lookbook.mp4` (20.2 s, 1080×1920). Script: `coord_lookbook_reel.py`.
+Music: the audio from the reference reel (`music/coord-lookbook.wav`). Photos (Gemini sparkle removed) in `../product-photos/coord-lookbook/`.
+A maroon Kala Kari lookbook slides onto a sunlit linen table, the gold cover shimmers and opens on the beat, and the pages
+turn on every beat through 18 of the newest 2-piece Jaipuri cotton co-ord sets (name, NEW IN stamp, ₹799; no sizes).
+It ends on an "All at ₹799" collage page, closes to the back cover, and the KK monogram spins into the logo with the website.
+
+> Naya saal, naye co-ords ✨📖
+> Flip through The Co-ord Edit: 18 brand-new Jaipuri cotton 2-piece sets, all at ₹799.
+> Lemon florals, rose prints, polka dots, ikat, chevrons, cutwork and crochet lace: easy, breezy and made for everyday 2027.
+>
+> Which page is your favourite? Comment the number 👇
+>
+> 🌐 www.kalakaricreations.com · 📞 WhatsApp +91 94081 14592 · 📦 Pan-India delivery
+> Pieces are limited, so grab yours before they're gone 💛
+>
+> #CoordSet #JaipuriCoordSet #CottonCoordSet #TheCoordEdit #NewArrivals #EthnicWear #NewYear2027 #KalaKariCreations
