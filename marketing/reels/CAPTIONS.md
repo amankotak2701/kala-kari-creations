@@ -353,3 +353,22 @@ chanderi.
 > Shop the New Edit at 🌐 www.kalakaricreations.com · 📞 WhatsApp +91 94081 14592
 >
 > #DiwaliOutfits #DiwaliSeason #FestiveWear #EthnicWear #HandEmbroidered #KalaKariCreations
+
+---
+
+## "Customer ne bola 'kuch different dikhao'" reel
+File: `kalakari-reel-kuch-different-dikhao.mp4` (14.9 s, 1080×1920). Script: `kuch_different_reel.py`.
+Music: the trending audio from the reference reel, with its last bar repeated once for the end card
+(`music/kuch-different-dikhao-ext.wav`). Photos in `../product-photos/kuch-different-dikhao/`.
+Typewriter hook on dark maroon, then on the drop 4 new Jaipuri cotton 3-piece suits flash in on the beat
+(full look, then embroidery close-up), each tagged with sizes in stock and price, ending on a "Shop now" card.
+01 Teal Elephant Embroidered (M, XL, 2XL · ₹1,999) · 02 Maroon Bandhani Print (M, L, 2XL · ₹1,999) ·
+03 Pink Rose Embroidered (M, XL, 2XL · ₹1,999) · 04 Thread Embroidered, White & Pink (L, XL) / Sky Blue (3XL) · ₹1,699.
+
+> Customer ne bola "kuch different dikhao"… toh humne yeh dikhaya 👀✨
+> 01 Teal Elephant · 02 Maroon Bandhani · 03 Pink Rose · 04 Thread Embroidered
+> Hand-embroidered Jaipuri cotton 3-piece suits. Kaunsa number aapka? Comment 1, 2, 3 ya 4 👇
+>
+> 🌐 www.kalakaricreations.com · 📞 WhatsApp +91 94081 14592 · 📦 Pan-India delivery
+>
+> #KuchDifferent #JaipuriSuits #3PieceSuit #HandEmbroidered #EthnicWear #NewArrivals #KalaKariCreations
