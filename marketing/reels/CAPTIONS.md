@@ -372,3 +372,24 @@ Typewriter hook on dark maroon, then on the drop 4 new Jaipuri cotton 3-piece su
 > 🌐 www.kalakaricreations.com · 📞 WhatsApp +91 94081 14592 · 📦 Pan-India delivery
 >
 > #KuchDifferent #JaipuriSuits #3PieceSuit #HandEmbroidered #EthnicWear #NewArrivals #KalaKariCreations
+
+---
+
+## "Choose your pink for the season" reel
+File: `kalakari-reel-choose-your-pink.mp4` (14.6 s, 1080×1920). Script: `choose_pink_reel.py`.
+Music: the audio from the reference reel (`music/choose-your-colour.wav`). Photos in `../product-photos/choose-your-pink/`.
+Blush shop-carousel: 8 of the newest pink pieces swipe in on every 4th beat. The centre card's heart pops "liked" as it
+lands, and its name, price and size fade in below. Then the gold KK monogram spins in, shrinks into the logo's arch,
+and the reel ends on "The Pink Edit" with the website.
+Pink Floral Sleeveless (M) · Pink & Purple Leheriya (M) · Ivory & Pink Tribal (M) · Pink & Plum Floral (3XL) ·
+Pink Bold Floral (2XL) · Cream Ikat with pink lace (S) · Pink Dotted Floral (M, L), all ₹799 ·
+Dusty Pink Pearl Pintuck 3-piece suit (4XL, 5XL · ₹1,999).
+
+> Choose your pink for the season 💗
+> Which one is yours? Comment 1 to 8 👇
+> 01 Floral Sleeveless · 02 Leheriya · 03 Tribal Print · 04 Pink & Plum · 05 Bold Floral · 06 Ikat with Lace · 07 Dotted Floral · 08 Pearl Pintuck Suit
+>
+> Jaipuri cotton co-ords from ₹799, one-of-a-kind sizes, so grab yours before it's gone ✨
+> 🌐 www.kalakaricreations.com · 📞 WhatsApp +91 94081 14592 · 📦 Pan-India delivery
+>
+> #ThePinkEdit #ChooseYourPink #JaipuriCoordSet #CottonCoordSet #EthnicWear #NewArrivals #KalaKariCreations
