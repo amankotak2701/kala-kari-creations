@@ -1,16 +1,27 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "kk_gift_bar": {
+      "type": "kk-offer",
+      "settings": {
+        "style": "bar",
+        "effects": true,
+        "ornament": "diya",
+        "code": "WELCOME10",
+        "starts": "2026-12-26 00:00:00 +0530",
+        "ends": "2027-01-31 23:59:59 +0530",
+        "label": "New Year Gift Fest",
+        "dates": "Gift till 31 Jan",
+        "bar_text": "10% off on ₹799 & above + a free lanyard on ₹2,000 & above · Use code",
+        "heading": "New Year Gift Fest",
+        "heading_italic": "10% off + a free lanyard.",
+        "text": "",
+        "button_label": "Shop now",
+        "redirect": "/collections/all",
+        "fine_print": ""
+      }
+    },
     "kk_offer_bar": {
       "type": "kk-offer",
       "settings": {
@@ -19,9 +30,29 @@
         "ornament": "diya",
         "code": "WELCOME10",
         "starts": "",
+        "ends": "2026-12-25 23:59:59 +0530",
+        "label": "Welcome Offer",
+        "dates": "On ₹799 & above",
+        "bar_text": "10% off your first order · Use code",
+        "heading": "Welcome to Kala Kari",
+        "heading_italic": "10% off your first order.",
+        "text": "",
+        "button_label": "Shop & apply code",
+        "redirect": "/collections/all",
+        "fine_print": ""
+      }
+    },
+    "kk_welcome_after": {
+      "type": "kk-offer",
+      "settings": {
+        "style": "bar",
+        "effects": true,
+        "ornament": "diya",
+        "code": "WELCOME10",
+        "starts": "2027-02-01 00:00:00 +0530",
         "ends": "",
         "label": "Welcome Offer",
-        "dates": "Min. order ₹799",
+        "dates": "On ₹799 & above",
         "bar_text": "10% off your first order · Use code",
         "heading": "Welcome to Kala Kari",
         "heading_italic": "10% off your first order.",
@@ -37,7 +68,7 @@
         "a1": {
           "type": "message",
           "settings": {
-            "text": "New here? Get 10% off your first order above ₹799 with code WELCOME10",
+            "text": "New here? Get 10% off your first order of ₹799 & above with code WELCOME10",
             "link": "shopify://collections/all"
           }
         },
@@ -156,7 +187,9 @@
     }
   },
   "order": [
+    "kk_gift_bar",
     "kk_offer_bar",
+    "kk_welcome_after",
     "kk_announce",
     "header_section"
   ]

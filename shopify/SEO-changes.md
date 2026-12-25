@@ -1124,3 +1124,9 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## SEO tweaks (25 Dec)
 - Mul Cotton collection image: black pants → Baby Pink Pure Mul Cotton Floral Print Anarkali 3-Piece Suit Set photo (alt: "Mul cotton suit sets for women - baby pink pure mul cotton floral print Anarkali 3-piece suit set").
 - Featured collection (421902581968) hidden from search engines (seo.hidden=1) to avoid near-duplicate with Handpicked Favourites. Still works on the homepage and by link.
+
+## 25 Dec 2026 – New Year Gift Fest on the website (theme copy "Kala Kari - New Year Gift Offer")
+- Discount "New Year Gift Fest" (free lanyard on ₹2,000+, 26 Dec–31 Jan): added 3-Piece Suit Sets, 2-Piece Sets, Tunics/Shirts/Shrugs, Pants, Chanderi and Co-Ord Sets to the "customer buys" collections so all clothing counts towards ₹2,000.
+- Homepage 10% OFF slide: same slide, label switches to "New Year Gift Fest" from 26 Dec to 31 Jan and shows a gift strip "Free gift · Till 31 Jan – A handmade phone lanyard free on orders of ₹2,000 & above" (links to Lanyards). Fine print now "On orders of ₹799 & above · Once per customer". Gift strip hides itself after 31 Jan.
+- Top bar (all pages): one bar only. Until 25 Dec midnight: WELCOME10 bar. 26 Dec–31 Jan: "New Year Gift Fest – 10% off on ₹799 & above + a free lanyard on ₹2,000 & above · Use code WELCOME10". From 1 Feb: WELCOME10 bar again (no end date).
+- Announcement line reworded to "₹799 & above".

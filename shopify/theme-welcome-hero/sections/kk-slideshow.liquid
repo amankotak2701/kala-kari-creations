@@ -54,11 +54,49 @@
             <span class="kk-sso__spark kk-sso__spark--2" aria-hidden="true">&#10022;</span>
             <span class="kk-sso__spark kk-sso__spark--3" aria-hidden="true">&#10022;</span>
             <span class="kk-sso__spark kk-sso__spark--4" aria-hidden="true">&#10022;</span>
-            <span class="kk-sso__label"><span aria-hidden="true">&#10022;</span> {{ block.settings.label }} <span aria-hidden="true">&#10022;</span></span>
+            {%- liquid
+              comment
+                Optional second offer shown on the same slide (e.g. a free gift), only between its dates.
+              endcomment
+              assign gift_live = false
+              assign gift_end_s = 0
+              if block.settings.gift_text != blank
+                assign gift_live = true
+                assign gift_now_s = 'now' | date: '%s' | plus: 0
+                assign gift_start_s = block.settings.gift_starts | date: '%s' | plus: 0
+                assign gift_end_s = block.settings.gift_ends | date: '%s' | plus: 0
+                if block.settings.gift_starts != blank and gift_now_s < gift_start_s
+                  assign gift_live = false
+                endif
+                if block.settings.gift_ends != blank and gift_now_s > gift_end_s
+                  assign gift_live = false
+                endif
+                if request.design_mode
+                  assign gift_live = true
+                endif
+              endif
+            -%}
+            {%- liquid
+              assign slide_label = block.settings.label
+              if gift_live and block.settings.gift_slide_label != blank
+                assign slide_label = block.settings.gift_slide_label
+              endif
+            -%}
+            <span class="kk-sso__label"><span aria-hidden="true">&#10022;</span> {{ slide_label }} <span aria-hidden="true">&#10022;</span></span>
             <h2 class="kk-sso__big">
               <span class="kk-sso__num">{{ block.settings.big_number }}</span><span class="kk-sso__suffix"><span class="kk-sso__pct">%</span><span class="kk-sso__off">OFF</span></span>
             </h2>
             <p class="kk-sso__sub">{{ block.settings.subline }}</p>
+            {%- if gift_live -%}
+              <a class="kk-sso__gift" href="{{ block.settings.gift_link | default: '/collections/all' }}" data-ends="{{ gift_end_s }}">
+                <svg class="kk-sso__gift-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-1.5-3-5-4.5-6-2.5S8.5 9 12 9zM12 9c1.5-3 5-4.5 6-2.5S15.5 9 12 9z"/></svg>
+                <span class="kk-sso__gift-copy">
+                  {%- if block.settings.gift_label != blank -%}<small>{{ block.settings.gift_label }}</small>{%- endif -%}
+                  <span>{{ block.settings.gift_text }}</span>
+                </span>
+              </a>
+              <script>(function(){var e=document.currentScript.previousElementSibling,t=parseInt(e.dataset.ends,10);if(t&&Date.now()/1e3>t&&!(window.Shopify&&Shopify.designMode))e.remove();})();</script>
+            {%- endif -%}
             <div class="kk-sso__actions">
               {%- if code != blank -%}
                 <button type="button" class="kk-sso__code" data-code="{{ code }}" aria-label="Copy code {{ code }}">
@@ -249,7 +287,7 @@
   .kk-sso__media::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 30%; pointer-events: none; background: linear-gradient(90deg, rgba(95,33,44,0) 0%, rgba(95,33,44,.75) 60%, #5F212C 100%); }
   .kk-sso__panel { position: relative; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 32px 90px; }
   .kk-sso__panel::before { content: ""; position: absolute; inset: 24px 24px 70px 0; border: 1px solid rgba(205,168,92,.4); border-left: 0; pointer-events: none; }
-  .kk-sso__actions, .kk-sso__btn, .kk-sso__code { pointer-events: auto; }
+  .kk-sso__actions, .kk-sso__btn, .kk-sso__code, .kk-sso__gift { pointer-events: auto; }
   .kk-sso__label { font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #CDA85C; }
   .kk-sso__big { display: flex; align-items: center; justify-content: center; margin: 8px 0 0; line-height: .9; font-family: var(--kk-serif), Georgia, serif; font-weight: 500; color: inherit; }
   .kk-sso__num { font-size: clamp(120px, 14vw, 230px); letter-spacing: -.02em;
@@ -267,6 +305,15 @@
   .kk-sso__btn { display: inline-flex; align-items: center; padding: 15px 32px; background: #CDA85C; border: 1px solid #CDA85C; color: #2B2320; font-size: 12px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; text-decoration: none; transition: background .3s, border-color .3s; }
   .kk-sso__btn:hover { background: #F7F2E9; border-color: #F7F2E9; }
   .kk-sso__fine { margin: 18px 0 0; font-size: 12px; letter-spacing: .04em; color: #ead7da; opacity: .9; }
+  .kk-sso__gift { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 12px; margin: 18px auto 0; padding: 10px 18px; border: 1px solid rgba(205,168,92,.7); background: linear-gradient(90deg, rgba(205,168,92,.08), rgba(205,168,92,.22), rgba(205,168,92,.08)); color: #F7F2E9; text-decoration: none; text-align: left; overflow: hidden; }
+  .kk-sso__gift-icon { flex: none; color: #F3DEA6; }
+  .kk-sso__gift-copy { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.3; }
+  .kk-sso__gift-copy small { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #F3DEA6; font-weight: 600; }
+  .kk-sso__gift::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,240,194,.35), rgba(255,255,255,0)); transform: skewX(-20deg); }
+  .kk-ss__slide--offer.is-active .kk-sso__gift { animation: kk-sso-up .8s .9s ease-out both; }
+  .kk-ss__slide--offer.is-active .kk-sso__gift::after { animation: kk-sso-sweep 3.6s 2.2s ease-in-out infinite; }
+  .kk-ss__slide--offer.is-active .kk-sso__gift-icon { animation: kk-sso-wiggle 2.8s 1.8s ease-in-out infinite; }
+  @keyframes kk-sso-wiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-12deg) scale(1.1); } 82% { transform: rotate(10deg) scale(1.1); } 88% { transform: rotate(-6deg); } 94% { transform: rotate(4deg); } }
 
   /* Offer slide effects: play each time the slide comes into view */
   .kk-sso__num { background-size: 220% 100%; }
@@ -323,6 +370,9 @@
     .kk-sso__code { padding: 11px 14px; font-size: 14px; }
     .kk-sso__btn { padding: 13px 22px; }
     .kk-sso__fine { font-size: 11px; margin-top: 12px; }
+    .kk-sso__gift { margin-top: 12px; padding: 8px 12px; gap: 10px; }
+    .kk-sso__gift-copy { font-size: 13px; }
+    .kk-sso__gift-copy small { font-size: 9px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .kk-ss__slide.is-active .kk-ss__media img { animation: none; transform: none; }
@@ -371,7 +421,14 @@
         { "type": "text", "id": "code", "label": "Discount code (blank for an automatic discount)", "default": "WELCOME10" },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
         { "type": "text", "id": "redirect", "label": "Send shoppers to (path)", "default": "/collections/all" },
-        { "type": "text", "id": "fine_print", "label": "Fine print", "default": "Min. order ₹799 · Once per customer" }
+        { "type": "text", "id": "fine_print", "label": "Fine print", "default": "Min. order ₹799 · Once per customer" },
+        { "type": "header", "content": "Extra offer on this slide (optional)" },
+        { "type": "text", "id": "gift_slide_label", "label": "Slide label while the extra offer is on" },
+        { "type": "text", "id": "gift_label", "label": "Extra offer small label" },
+        { "type": "text", "id": "gift_text", "label": "Extra offer text (blank to hide)" },
+        { "type": "text", "id": "gift_link", "label": "Extra offer link (path)" },
+        { "type": "text", "id": "gift_starts", "label": "Show extra offer from (YYYY-MM-DD HH:MM:SS +0530)" },
+        { "type": "text", "id": "gift_ends", "label": "Hide extra offer after (YYYY-MM-DD HH:MM:SS +0530)" }
       ]
     }
   ],

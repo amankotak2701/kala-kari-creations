@@ -25,7 +25,13 @@
             "code": "WELCOME10",
             "button_label": "Shop now",
             "redirect": "/collections/all",
-            "fine_print": "Min. order ₹799 · Once per customer"
+            "fine_print": "On orders of ₹799 & above · Once per customer",
+            "gift_slide_label": "New Year Gift Fest",
+            "gift_label": "Free gift · Till 31 Jan",
+            "gift_text": "A handmade phone lanyard free on orders of ₹2,000 & above",
+            "gift_link": "/collections/lanyards",
+            "gift_starts": "2026-12-26 00:00:00 +0530",
+            "gift_ends": "2027-01-31 23:59:59 +0530"
           }
         },
         "s_latest": {
