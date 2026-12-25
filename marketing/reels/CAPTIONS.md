@@ -442,7 +442,7 @@ File: `kalakari-reel-new-year-gift-fest.mp4` (21 s, 1080×1920). Script: `gift_f
 Music: the reference reel's track, extended on the beat (`music/new-year-gift-fest.wav`).
 Offer (live on the website as an automatic discount, 26 Dec 2026 12:00 am – 31 Jan 2027 11:59 pm IST): one free phone lanyard
 (any of the 4) on orders of ₹2,000 or more, excluding the lanyard. The customer adds the lanyard to the cart and checkout
-makes it free. WELCOME10 (10% off the first order, min ₹799) stays as it is.
+makes it free. WELCOME10 (10% off the first order, min ₹799, code entered by the customer) works on its own at any order value and can be combined with the free lanyard on ₹2,000+ orders.
 
 > 🎁 The New Year Gift Fest is HERE! 🎁
 >
