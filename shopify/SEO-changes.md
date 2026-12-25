@@ -1120,3 +1120,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## Discounts clean-up (23 Dec)
 - Deleted expired discounts at owner request: Navratri NAV10 (code) and Diwali Dhamaka Sale 20% (automatic). WELCOME10 remains active.
+
+## SEO tweaks (25 Dec)
+- Mul Cotton collection image: black pants → Baby Pink Pure Mul Cotton Floral Print Anarkali 3-Piece Suit Set photo (alt: "Mul cotton suit sets for women - baby pink pure mul cotton floral print Anarkali 3-piece suit set").
+- Featured collection (421902581968) hidden from search engines (seo.hidden=1) to avoid near-duplicate with Handpicked Favourites. Still works on the homepage and by link.
