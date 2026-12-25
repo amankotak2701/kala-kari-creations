@@ -1137,7 +1137,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 25 Dec 2026 – Gift Fest: blog lines, cart reminder, lanyard page note
 - Scheduled blog posts (New Year 27 Dec, Phone Lanyard 3 Jan, Uttarayan 10 Jan, Republic Day 17 Jan): added a "New Year Gift Fest" line after the intro (free lanyard on ₹2,000 & above till 31 Jan, add one to the cart). Still scheduled for the same dates; SEO descriptions unchanged.
-- Theme copy "Kala Kari - Gift Fest Cart Reminder":
+- Theme copy "Kala Kari - Gift Fest Cart Reminder" (published by owner 25 Dec; live check OK):
   - New snippets/kk-gift-progress.liquid, shown in cart page and cart drawer (via snippets/cart-summary.liquid), 26 Dec–31 Jan only. Clothing under ₹2,000: "Add ₹X more of clothing to get a handmade lanyard free" + progress bar. ₹2,000+ without a lanyard: "You've unlocked a free handmade lanyard! Add one to your cart →". With a lanyard: "Your free lanyard is in the cart. It becomes free at checkout." Lanyards don't count towards ₹2,000.
   - Tested on the copy with the start date temporarily set to today: ₹799 cart → "Add Rs. 1,201 more"; + ₹2,449 suit → unlocked; + lanyard → "in the cart". Start date restored to 26 Dec 00:00 IST (checksum verified).
   - New blocks/kk-gift-note.liquid, added under the price on the 4 lanyard product pages (templates/product.accessory.json): "New Year Gift Fest – This lanyard is free with orders of ₹2,000 & above till 31 Jan…", dated 26 Dec–31 Jan.
