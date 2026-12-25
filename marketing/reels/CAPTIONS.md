@@ -434,3 +434,27 @@ the wish builds. The kite then lands as the diamond in the Kala Kari logo, with 
 > 🌐 www.kalakaricreations.com
 >
 > #KaiPoChe #MakarSankranti #Uttarayan #HappyUttarayan #MakarSankranti2027 #KiteFestival #FestiveVibes #KalaKariCreations
+
+---
+
+## "New Year Gift Fest" offer reel
+File: `kalakari-reel-new-year-gift-fest.mp4` (21 s, 1080×1920). Script: `gift_fest_reel.py`.
+Music: the reference reel's track, extended on the beat (`music/new-year-gift-fest.wav`).
+Offer (live on the website as an automatic discount, 26 Dec 2026 12:00 am – 31 Jan 2027 11:59 pm IST): one free phone lanyard
+(any of the 4) on orders of ₹2,000 or more, excluding the lanyard. The customer adds the lanyard to the cart and checkout
+makes it free. WELCOME10 (10% off the first order, min ₹799) stays as it is.
+
+> 🎁 The New Year Gift Fest is HERE! 🎁
+>
+> Starting tonight at 12 AM till 31st January:
+> ✨ Shop for ₹2,000 or more and get a handcrafted phone lanyard FREE: pick any one of our four!
+> ✨ Plus, enjoy an extra 10% OFF your first order with code WELCOME10
+>
+> How to claim: add your outfits and any one lanyard to your cart, and the lanyard becomes free at checkout. 🛍️
+>
+> Suits, co-ords, kurtis… start the new year in something handcrafted 💛
+>
+> 🌐 www.kalakaricreations.com
+> 📞 WhatsApp: +91 94081 14592
+>
+> #NewYearGiftFest #NewYearSale #FreeGift #KalaKariCreations #JaipuriSuits #CoordSets #ChikankariKurti #HandblockPrint #ShopHandmade #NewYear2027
