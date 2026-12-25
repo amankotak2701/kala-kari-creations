@@ -1130,3 +1130,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Homepage 10% OFF slide: same slide, label switches to "New Year Gift Fest" from 26 Dec to 31 Jan and shows a gift strip "Free gift · Till 31 Jan – A handmade phone lanyard free on orders of ₹2,000 & above" (links to Lanyards). Fine print now "On orders of ₹799 & above · Once per customer". Gift strip hides itself after 31 Jan.
 - Top bar (all pages): one bar only. Until 25 Dec midnight: WELCOME10 bar. 26 Dec–31 Jan: "New Year Gift Fest – 10% off on ₹799 & above + a free lanyard on ₹2,000 & above · Use code WELCOME10". From 1 Feb: WELCOME10 bar again (no end date).
 - Announcement line reworded to "₹799 & above".
+
+## 25 Dec 2026 – Hide "New here?" announcement during Gift Fest (theme copy "Kala Kari - Gift Fest Clean Top Bar")
+- sections/kk-announce.liquid: each rotating message can now have optional "Hide from" / "Hide until" dates.
+- Message a1 ("New here? Get 10% off… WELCOME10") hidden 26 Dec 00:00 – 31 Jan 23:59 IST, since the Gift Fest top bar already shows WELCOME10. It comes back automatically on 1 Feb. The other 3 messages keep rotating.
