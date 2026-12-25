@@ -413,3 +413,24 @@ It ends on an "All at ₹799" collage page, closes to the back cover, and the KK
 > Pieces are limited, so grab yours before they're gone 💛
 >
 > #CoordSet #JaipuriCoordSet #CottonCoordSet #TheCoordEdit #NewArrivals #EthnicWear #NewYear2027 #KalaKariCreations
+
+---
+
+## "Kai Po Che!" Makar Sankranti / Uttarayan greeting reel
+File: `kalakari-reel-kai-po-che.mp4` (29.4 s, 1080×1920). Script: `kai_po_che_reel.py`.
+Music: the audio from the reference reel (`music/kai-po-che.wav`). Post it close to 14 January 2027.
+A marigold iris opens on a warm Uttarayan sky. A Jaipur rooftop skyline rises with women and kids flying patangs, a rival kite
+is cut ("Kai po che!"), the camera tilts up after our maroon-and-gold kite, and it becomes the "O" in KAI PO CHE before
+the wish builds. The kite then lands as the diamond in the Kala Kari logo, with the website.
+
+> Kai po che! 🪁
+> Patang, pehnava aur dher saari khushiyan ✨
+>
+> Wishing you and your family a very Happy & Safe Makar Sankranti and Uttarayan! May your spirits soar as high as your kites 💛
+> Fly safe, and please be kind to the birds: say no to sharp manjha 🕊️
+>
+> With love,
+> Team Kala Kari Creations
+> 🌐 www.kalakaricreations.com
+>
+> #KaiPoChe #MakarSankranti #Uttarayan #HappyUttarayan #MakarSankranti2027 #KiteFestival #FestiveVibes #KalaKariCreations
