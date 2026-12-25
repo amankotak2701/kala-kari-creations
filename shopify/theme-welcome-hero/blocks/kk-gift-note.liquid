@@ -1,0 +1,48 @@
+{%- liquid
+  assign kk_n_now = 'now' | date: '%s' | plus: 0
+  assign kk_n_live = true
+  if block.settings.starts != blank
+    assign kk_n_start = block.settings.starts | date: '%s' | plus: 0
+    if kk_n_now < kk_n_start
+      assign kk_n_live = false
+    endif
+  endif
+  if block.settings.ends != blank
+    assign kk_n_end = block.settings.ends | date: '%s' | plus: 0
+    if kk_n_now > kk_n_end
+      assign kk_n_live = false
+    endif
+  endif
+  if request.design_mode
+    assign kk_n_live = true
+  endif
+-%}
+{%- if kk_n_live and block.settings.text != blank -%}
+  <div class="kk-gift-note" {{ block.shopify_attributes }}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-1.5-3-5-4.5-6-2.5S8.5 9 12 9zM12 9c1.5-3 5-4.5 6-2.5S15.5 9 12 9z"/></svg>
+    <div class="kk-gift-note__copy">
+      {%- if block.settings.label != blank -%}<small>{{ block.settings.label }}</small>{%- endif -%}
+      <span>{{ block.settings.text }}</span>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .kk-gift-note { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: #F7EFE0; border: 1px solid #CDA85C; color: #2B2320; font-size: 14px; line-height: 1.45; }
+  .kk-gift-note > svg { flex: none; margin-top: 2px; color: #752C39; }
+  .kk-gift-note__copy { display: flex; flex-direction: column; gap: 2px; }
+  .kk-gift-note__copy small { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #9C7A35; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kala Kari gift note",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "New Year Gift Fest" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Free with orders of ₹2,000 & above till 31 Jan." },
+    { "type": "text", "id": "starts", "label": "Show from (YYYY-MM-DD HH:MM:SS +0530)" },
+    { "type": "text", "id": "ends", "label": "Hide after (YYYY-MM-DD HH:MM:SS +0530)" }
+  ],
+  "presets": [{ "name": "Kala Kari gift note" }]
+}
+{% endschema %}
