@@ -1149,3 +1149,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Cart reminder: "get any one handmade lanyard free", "You've unlocked one free handmade lanyard!", and with 2+ lanyards: "One lanyard becomes free at checkout. The others are charged as usual."
   - Lanyard page note: "Get any one lanyard free with orders of ₹2,000 & above till 31 Jan. Just add your favourite to the cart along with your outfit. One free lanyard per order."
   - Tested in the copy with test carts (₹799, unlocked, 1 lanyard, 2 lanyards); all correct.
+
+## 26 Dec 2026 – Theme library cleanup
+- Owner removed all old theme copies (including the Gift Fest Cart Reminder backup). Only the live theme "Kala Kari - Gift Fest One Lanyard Wording" remains. Local copies of changed files stay in this repo.
