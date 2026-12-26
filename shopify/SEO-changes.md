@@ -1145,7 +1145,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## 26 Dec 2026 – Gift Fest: "one lanyard" wording
 - Owner reminder: only ONE lanyard (customer's choice of the 4) is free on ₹2,000+. Discount already set that way (1 item, 100% off, once per order, the 4 lanyards).
 - Lanyard blog post (3 Jan): "any one of our handmade lanyards is free… Choose your favourite of the four… One free lanyard per order; any extra lanyards are charged as usual." Still scheduled.
-- New theme copy "Kala Kari - Gift Fest One Lanyard Wording" (139682021584):
+- New theme copy "Kala Kari - Gift Fest One Lanyard Wording" (139682021584; published by owner 26 Dec, live check OK):
   - Cart reminder: "get any one handmade lanyard free", "You've unlocked one free handmade lanyard!", and with 2+ lanyards: "One lanyard becomes free at checkout. The others are charged as usual."
   - Lanyard page note: "Get any one lanyard free with orders of ₹2,000 & above till 31 Jan. Just add your favourite to the cart along with your outfit. One free lanyard per order."
   - Tested in the copy with test carts (₹799, unlocked, 1 lanyard, 2 lanyards); all correct.
