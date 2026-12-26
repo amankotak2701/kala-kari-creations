@@ -17,9 +17,11 @@
   assign kk_g_min = 200000
   assign kk_g_spend = 0
   assign kk_g_has_lanyard = false
+  assign kk_g_lanyards = 0
   for item in cart.items
     if item.product.type == 'Lanyards'
       assign kk_g_has_lanyard = true
+      assign kk_g_lanyards = kk_g_lanyards | plus: item.quantity
     else
       assign kk_g_spend = kk_g_spend | plus: item.final_line_price
     endif
@@ -32,12 +34,14 @@
     <div class="kk-gift-progress__copy">
       <small>New Year Gift Fest</small>
       {%- if kk_g_short > 0 -%}
-        <span>Add {{ kk_g_short | money_without_trailing_zeros }} more of clothing to get a handmade lanyard free.</span>
+        <span>Add {{ kk_g_short | money_without_trailing_zeros }} more of clothing to get any one handmade lanyard free.</span>
         <span class="kk-gift-progress__bar" aria-hidden="true"><span style="width: {{ kk_g_spend | times: 100 | divided_by: kk_g_min }}%"></span></span>
+      {%- elsif kk_g_lanyards > 1 -%}
+        <span>One lanyard becomes free at checkout. The others are charged as usual.</span>
       {%- elsif kk_g_has_lanyard -%}
         <span>Your free lanyard is in the cart. It becomes free at checkout.</span>
       {%- else -%}
-        <span>You've unlocked a free handmade lanyard! <a href="/collections/lanyards">Add one to your cart &rarr;</a></span>
+        <span>You've unlocked one free handmade lanyard! <a href="/collections/lanyards">Add one to your cart &rarr;</a></span>
       {%- endif -%}
     </div>
   </div>

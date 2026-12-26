@@ -1141,3 +1141,11 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - New snippets/kk-gift-progress.liquid, shown in cart page and cart drawer (via snippets/cart-summary.liquid), 26 Dec–31 Jan only. Clothing under ₹2,000: "Add ₹X more of clothing to get a handmade lanyard free" + progress bar. ₹2,000+ without a lanyard: "You've unlocked a free handmade lanyard! Add one to your cart →". With a lanyard: "Your free lanyard is in the cart. It becomes free at checkout." Lanyards don't count towards ₹2,000.
   - Tested on the copy with the start date temporarily set to today: ₹799 cart → "Add Rs. 1,201 more"; + ₹2,449 suit → unlocked; + lanyard → "in the cart". Start date restored to 26 Dec 00:00 IST (checksum verified).
   - New blocks/kk-gift-note.liquid, added under the price on the 4 lanyard product pages (templates/product.accessory.json): "New Year Gift Fest – This lanyard is free with orders of ₹2,000 & above till 31 Jan…", dated 26 Dec–31 Jan.
+
+## 26 Dec 2026 – Gift Fest: "one lanyard" wording
+- Owner reminder: only ONE lanyard (customer's choice of the 4) is free on ₹2,000+. Discount already set that way (1 item, 100% off, once per order, the 4 lanyards).
+- Lanyard blog post (3 Jan): "any one of our handmade lanyards is free… Choose your favourite of the four… One free lanyard per order; any extra lanyards are charged as usual." Still scheduled.
+- New theme copy "Kala Kari - Gift Fest One Lanyard Wording" (139682021584):
+  - Cart reminder: "get any one handmade lanyard free", "You've unlocked one free handmade lanyard!", and with 2+ lanyards: "One lanyard becomes free at checkout. The others are charged as usual."
+  - Lanyard page note: "Get any one lanyard free with orders of ₹2,000 & above till 31 Jan. Just add your favourite to the cart along with your outfit. One free lanyard per order."
+  - Tested in the copy with test carts (₹799, unlocked, 1 lanyard, 2 lanyards); all correct.
