@@ -496,7 +496,7 @@
                       "type": "text",
                       "name": "t:names.heading",
                       "settings": {
-                        "text": "<h6>Fabric & craft</h6>",
+                        "text": "<h6>Materials & craft</h6>",
                         "width": "100%",
                         "max_width": "narrow",
                         "type_preset": "paragraph",
@@ -521,7 +521,7 @@
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
-                        "text": "<p>Natural fabrics like cotton, mul and silk, hand-embroidered or hand-block printed by artisans in small batches. Slight variations in colour and print are part of the handmade charm.</p>",
+                        "text": "<p>Hand-braided or hand-strung in small batches using cotton cord, faux pearls, beads and charms, with a silver-tone clasp and a clear phone tab. Tiny variations are part of the handmade charm.</p>",
                         "width": "100%",
                         "wrap": "pretty"
                       },
@@ -591,7 +591,7 @@
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
-                        "text": "<p>Gentle hand wash in cold water or dry clean. Wash separately, dry in shade and iron on the reverse. <a href=\"/blogs/journal/how-to-care-for-chikankari\">Read our care guide</a></p>",
+                        "text": "<p>Spot-clean braided cotton gently with a damp cloth and dry flat. Wipe pearls, beads and charms with a soft, dry cloth, and keep them away from water, perfume and sprays.</p>",
                         "width": "100%",
                         "wrap": "pretty"
                       },
@@ -706,7 +706,7 @@
                       "type": "text",
                       "name": "t:names.heading",
                       "settings": {
-                        "text": "<h6>Size exchange</h6>",
+                        "text": "<h6>Returns</h6>",
                         "width": "100%",
                         "max_width": "narrow",
                         "type_preset": "paragraph",
@@ -731,7 +731,7 @@
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
-                        "text": "<p>One-time size exchange for the same design in another size, within 3 days of delivery, if your new size is in stock. ₹99 exchange fee covers the pickup; we ship your new size free. Item must be unworn, unwashed and with tags. No returns or refunds; Final Sale and altered items excluded. <a href=\"/pages/size-exchange\">Request an exchange</a> · <a href=\"/pages/refund-policy\">Full policy</a></p>",
+                        "text": "<p>One size fits all, so size exchange does not apply. If your piece arrives damaged, defective or different from what you ordered, contact us within 48 hours of delivery with your order number and photos (an unboxing video helps). <a href=\"/pages/refund-policy\">Full policy</a></p>",
                         "width": "100%",
                         "wrap": "pretty"
                       },
