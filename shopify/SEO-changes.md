@@ -1171,7 +1171,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 28 Dec 2026 – 2 new lanyards (drafts, waiting for photos)
 - Created as DRAFT, ₹349, type Lanyards, accessory template, category Mobile Phone Lanyards & Straps, stock untracked, 0.06 kg, same tags as other lanyards:
-  - Pink Lily Bud Faux Pearl Phone Lanyard (/products/pink-lily-bud-faux-pearl-phone-lanyard), SKU KK-AC-LNY-005, gid 8581004361936.
-  - Golden Starfish Faux Pearl Phone Lanyard (/products/golden-starfish-faux-pearl-phone-lanyard), SKU KK-AC-LNY-006, gid 8581004460240.
+  - Lily Bud Pearl Phone Lanyard (/products/lily-bud-pearl-phone-lanyard; renamed from Pink Lily Bud Faux Pearl Phone Lanyard), SKU KK-AC-LNY-005, gid 8581004361936.
+  - Starfish Pearl Phone Lanyard (/products/starfish-pearl-phone-lanyard; renamed from Golden Starfish Faux Pearl Phone Lanyard), SKU KK-AC-LNY-006, gid 8581004460240.
 - Descriptions, SEO titles and descriptions (≤160) set. No photos yet: I can't generate photos; owner to make them with the prompts in shopify/lanyard-photo-prompts.md.
 - At launch: add photos + alt text, set Active, publish to sales channels, and add both to the New Year Gift Fest discount's free-lanyard product list (currently the 4 original lanyards).

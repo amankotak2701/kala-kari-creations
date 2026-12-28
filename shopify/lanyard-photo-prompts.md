@@ -4,7 +4,7 @@ These match the look of the existing 4 lanyard photos. Make every photo **portra
 
 ---
 
-## 1. Pink Lily Bud Faux Pearl Phone Lanyard
+## 1. Lily Bud Pearl Phone Lanyard
 
 **Photo 1: worn crossbody (main photo)**
 > Photorealistic fashion photo, portrait 4:5. A young Indian woman, cropped from her smiling lower face down to mid-thigh, walking in a sunlit Rajasthani heritage courtyard with carved sandstone arches and potted palms. She wears a pastel pink cotton Chikankari short kurti with white pants and small silver jhumkas. A long phone lanyard is worn crossbody from her left shoulder to her right hip. It is made of small round ivory faux pearls, with soft pink round glass beads every few centimetres, each with two tiny green glass leaves on either side. At the bottom is a silver swivel clasp holding an iPhone in a clear case. Soft natural daylight, shallow depth of field. No text.
@@ -20,7 +20,7 @@ These match the look of the existing 4 lanyard photos. Make every photo **portra
 
 ---
 
-## 2. Golden Starfish Faux Pearl Phone Lanyard
+## 2. Starfish Pearl Phone Lanyard
 
 **Photo 1: worn crossbody (main photo)**
 > Photorealistic fashion photo, portrait 4:5. A young Indian woman, cropped from her smiling lower face down to mid-thigh, walking in a sunlit Rajasthani heritage courtyard with carved sandstone arches and potted palms. She wears a white cotton Chikankari kurti with white pants and small gold earrings. A long phone lanyard is worn crossbody from her left shoulder to her right hip. It is made of small round ivory faux pearls. Near the bottom, both strands have larger accent pearls and small gold-tone textured starfish charms. A silver swivel clasp holds an iPhone in a clear case. Soft natural daylight, shallow depth of field. No text.
