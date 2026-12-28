@@ -1156,3 +1156,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## 28 Dec 2026 – Checkout required fields
 - Owner set in Settings > Checkout: contact by email, full name required, address line 2 (flat/apartment) required, shipping phone required.
 - Verified with a test checkout (no order): email, first/last name, address, apartment line, city, state, PIN code and phone all required.
+
+## 28 Dec 2026 – Care guide links by craft (from Shopify insights email)
+- Reviewed Shopify's "5 things worth doing" email. Skipped: Accessories link (collection is published with 4 lanyards, works), Jaipuri size charts (every product page already shows the size chart), payments trust block (disabled on purpose, replaced by newer band), artisan process section (disabled on purpose, overlaps craft regions/Our Story).
+- Done: new theme copy "Kala Kari - Care Guide Links" (139707842768). New blocks/kk-care-text.liquid replaces the Care row text in templates/product.json. Chikankari products → Chikankari care guide; Jaipuri prints / Kutchi work → "How to Wash and Care for Hand-Block Printed Cotton"; other products (plain mul, Chanderi etc.) show the care text without a guide link (previously all linked to the Chikankari guide).
+- Verified in the copy: Chikankari suit, Jaipuri co-ord, Ajrakh kurti, white mul pants all render correctly, no Liquid errors.

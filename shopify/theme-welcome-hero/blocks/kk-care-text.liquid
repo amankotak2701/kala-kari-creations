@@ -1,0 +1,27 @@
+{%- comment -%}
+  Kala Kari: care text for the product page "Care" row.
+  Links to the right care guide for the product's craft:
+  Chikankari -> Chikankari care guide; Jaipuri / Kutchi prints -> hand-block printed cotton guide.
+{%- endcomment -%}
+{%- liquid
+  assign kk_p = closest.product
+  assign kk_handles = kk_p.collections | map: 'handle'
+  assign kk_guide = ''
+  if kk_handles contains 'chikankari'
+    assign kk_guide = '/blogs/journal/how-to-care-for-chikankari'
+  elsif kk_handles contains 'jaipuri-prints' or kk_handles contains 'kutchi-work'
+    assign kk_guide = '/blogs/journal/how-to-care-for-hand-block-printed-cotton'
+  endif
+-%}
+<div class="kk-care-text rte" {{ block.shopify_attributes }}>
+  <p>{{ block.settings.text }}{% if kk_guide != blank %} <a href="{{ kk_guide }}">Read our care guide</a>{% endif %}</p>
+</div>
+{% schema %}
+{
+  "name": "Kala Kari care text",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Care text", "default": "Gentle hand wash in cold water or dry clean. Wash separately, dry in shade and iron on the reverse." }
+  ],
+  "presets": [{ "name": "Kala Kari care text" }]
+}
+{% endschema %}
