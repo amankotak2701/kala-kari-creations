@@ -1225,3 +1225,12 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Shop / collection pages: "Jewellery & Accessories" added to the collection quick-links row.
 - Cart page: "Our bestsellers" row replaced by "Add a little extra" showing accessories (bow charms, lanyards) – easy add-ons, helps reach ₹2,000 for the free lanyard.
 - Preview checked: home, /collections/all, /collections/co-ord-sets, /cart – 0 Liquid errors.
+
+## 28 Dec 2026 – SEO checker report (theme "Kala Kari - SEO Tags", 139710496976, unpublished – owner to publish)
+- Checked each item on the live site:
+  - robots.txt and sitemap.xml both exist (200); robots.txt lists the sitemap. The checker's bot gets 403 from Shopify's bot protection, so it reports them missing (false alarm).
+  - Canonical tag was already on every page, split over several lines; now on one line so simple checkers can read it.
+  - Encoding: the server already sends "charset=utf-8" in the HTTP header and the theme's first head tag is <meta charset>; Shopify inserts its own script above it, which can't be changed. No real problem.
+  - Twitter/X card: added twitter:image + twitter:image:alt (same image as the Facebook/WhatsApp preview).
+  - H1 (74 chars, warning only): left as is – no length limit for Google, and editing the 56KB header file isn't worth the risk.
+- Preview checked on home, product, collection and blog post: canonical + twitter:image present, 0 Liquid errors.
