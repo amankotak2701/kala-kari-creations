@@ -1195,3 +1195,9 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - 28 collections: none empty; fixed short-kurtis SEO description 161 → 158 chars ("Shipped" → "Ships"). handpicked-favourites unpublished (left as is).
 - 22 blog posts: 19 live, 3 scheduled (3, 10, 17 Jan), all with cover image + alt.
 - Suggested to owner: mention wrist lanyards on Phone Lanyards / New Arrivals collection text and in the 3 Jan lanyard blog post; homepage lanyard slide button for wrist lanyards (theme copy).
+
+## 28 Dec 2026 – Wrist lanyard mentions (owner: "Add wrist mentions")
+- Phone Lanyards collection: "Prefer it on your wrist? See our handmade wrist lanyards" link (replaces "more accessories coming soon").
+- New Arrivals collection text: "handmade phone and wrist lanyards".
+- Blog "How to Wear a Phone Lanyard" (scheduled 3 Jan): new "Bonus: wear it on your wrist" section linking both wrist lanyards (₹249, gift applies to phone lanyards only), list item "Quick errands and keys", "Shop wrist lanyards →" link; Gift Fest line now says "phone lanyards". Title kept "6 Stylish Ways".
+- Theme copy "Kala Kari - Wrist Mentions" (139710169296) templates/index.json: lanyard slide → "Handmade lanyards," with ₹349 phone / ₹249 wrist text and 2nd button "Shop wrist lanyards"; homepage reel → "New: phone & wrist lanyards" from jewellery-accessories (8); Accessories tile note "New · Phone & wrist lanyards". Preview: 0 Liquid errors. Awaiting owner publish.
