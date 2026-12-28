@@ -1152,3 +1152,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 26 Dec 2026 – Theme library cleanup
 - Owner removed all old theme copies (including the Gift Fest Cart Reminder backup). Only the live theme "Kala Kari - Gift Fest One Lanyard Wording" remains. Local copies of changed files stay in this repo.
+
+## 28 Dec 2026 – Checkout required fields
+- Owner set in Settings > Checkout: contact by email, full name required, address line 2 (flat/apartment) required, shipping phone required.
+- Verified with a test checkout (no order): email, first/last name, address, apartment line, city, state, PIN code and phone all required.
