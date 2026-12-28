@@ -1239,3 +1239,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Added Hindi (hi) and Tamil (ta) to the store, UNPUBLISHED (hidden) until translated.
 - Theme "Kala Kari - Language Switcher" (139710529744, unpublished): header language selector turned on (show_language). It only appears once a language is published.
 - Owner steps: install free "Translate & Adapt" app → auto-translate Hindi and Tamil (free for 2 languages) → review key words → Settings → Languages → publish both → publish the Language Switcher theme.
+- 28 Dec: owner auto-translated everything in Translate & Adapt (products, collections, menus, pages, blogs, theme). Added Hindi + Tamil to kalakaricreations.com (and myshopify domain) web presence → live at /hi/ and /ta/; hreflang tags present.
+- Fixed: Hindi auto-translation turned the code WELCOME10 into "वेलकम10" in 6 theme settings (offer slide, top bars, shop page banner) → registered "WELCOME10" as the Hindi value. Tamil was fine.
+- Language Switcher theme (139710529744) was copied before translating, so it lacks the 343 homepage/section translations → do NOT publish it. Owner turns on the language selector in the live theme instead (Customize → Header → Language selector).
