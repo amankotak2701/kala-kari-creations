@@ -1168,3 +1168,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## 28 Dec 2026 – Lanyard prices unified
 - Owner: all 4 lanyards ₹349. Ivory Hand-Braided Cotton Phone Lanyard changed ₹299 → ₹349 (others already ₹349). No product/blog/page text mentioned the old price. Theme still says "From ₹300" on the homepage lanyard tile and "from ₹300" on lanyard pages (pending owner OK for a theme copy).
 - Theme copy "Kala Kari - Lanyard Price Text" (139709481168; published by owner 28 Dec, live check OK): homepage lanyard slide "From ₹300." → "₹349 each."; lanyard pages "Pair it with another lanyard" subheading "from ₹300" → "₹349 each". Diffed against live: only these 2 lines changed. Preview: no Liquid errors.
+
+## 28 Dec 2026 – 2 new lanyards (drafts, waiting for photos)
+- Created as DRAFT, ₹349, type Lanyards, accessory template, category Mobile Phone Lanyards & Straps, stock untracked, 0.06 kg, same tags as other lanyards:
+  - Pink Lily Bud Faux Pearl Phone Lanyard (/products/pink-lily-bud-faux-pearl-phone-lanyard), SKU KK-AC-LNY-005, gid 8581004361936.
+  - Golden Starfish Faux Pearl Phone Lanyard (/products/golden-starfish-faux-pearl-phone-lanyard), SKU KK-AC-LNY-006, gid 8581004460240.
+- Descriptions, SEO titles and descriptions (≤160) set. No photos yet: I can't generate photos; owner to make them with the prompts in shopify/lanyard-photo-prompts.md.
+- At launch: add photos + alt text, set Active, publish to sales channels, and add both to the New Year Gift Fest discount's free-lanyard product list (currently the 4 original lanyards).
