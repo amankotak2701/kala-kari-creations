@@ -1234,3 +1234,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Twitter/X card: added twitter:image + twitter:image:alt (same image as the Facebook/WhatsApp preview).
   - H1 (74 chars, warning only): left as is – no length limit for Google, and editing the 56KB header file isn't worth the risk.
 - Preview checked on home, product, collection and blog post: canonical + twitter:image present, 0 Liquid errors.
+
+## 28 Dec 2026 – Hindi & Tamil languages (owner chose)
+- Added Hindi (hi) and Tamil (ta) to the store, UNPUBLISHED (hidden) until translated.
+- Theme "Kala Kari - Language Switcher" (139710529744, unpublished): header language selector turned on (show_language). It only appears once a language is published.
+- Owner steps: install free "Translate & Adapt" app → auto-translate Hindi and Tamil (free for 2 languages) → review key words → Settings → Languages → publish both → publish the Language Switcher theme.
