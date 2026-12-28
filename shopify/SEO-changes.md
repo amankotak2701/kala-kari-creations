@@ -1213,3 +1213,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 28 Dec 2026 – Gift guide: bow charms section
 - Blog "Handcrafted Ethnic Wear Gifts for Her Under ₹2,000": new "Bow charms" section (owner: "keep it as bow charms only instead of small gifts") featuring the Silver Bow Bag Charm (₹199, 8 colours). Personality table row "Cute little extras → A silver bow bag charm"; footer link "Bow charms →" (/collections/bag-charms). An earlier "Small gifts under ₹500" version with lanyards was replaced.
+
+## 28 Dec 2026 – Renamed "Silver Bow Bag Charm" → "Bow Bag Charm" (owner approved; avoids implying real silver)
+- Title, handle /products/bow-bag-charm (301 from /products/silver-bow-bag-charm, checked), SEO title "Bow Bag Charm in 8 Colours | Kala Kari", description now "silver-tone bow". 4 photo alt texts renamed.
+- Bag Charms + Jewellery & Accessories collection text/SEO, gift guide blog post (link + table row) updated; no "Silver Bow" left on live pages except Judge.me reviews app's hidden product name cache (updates on its own sync).
