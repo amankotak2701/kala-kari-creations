@@ -1164,3 +1164,6 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 28 Dec 2026 – Sold-out product hidden
 - Order #1007 sold the only Lime Green Ikat Print Jaipuri Cotton Co-Ord Set (M). Set to Draft (owner approved) and added 301 redirect /products/lime-green-ikat-print-jaipuri-cotton-co-ord-set → /collections/co-ord-sets. Active products: 107.
+
+## 28 Dec 2026 – Lanyard prices unified
+- Owner: all 4 lanyards ₹349. Ivory Hand-Braided Cotton Phone Lanyard changed ₹299 → ₹349 (others already ₹349). No product/blog/page text mentioned the old price. Theme still says "From ₹300" on the homepage lanyard tile and "from ₹300" on lanyard pages (pending owner OK for a theme copy).
