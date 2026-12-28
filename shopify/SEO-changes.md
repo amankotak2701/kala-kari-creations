@@ -1178,3 +1178,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - **Launched (28 Dec):** owner sent 8 photos (4 each). Uploaded as JPGs with descriptive file names and alt text (crossbody, with phone, full length, close-up). Both set ACTIVE and published to Online Store, Facebook & Instagram, Google & YouTube. Live check: both pages 200, no Liquid errors, ₹349, 4 photos each, both in /collections/lanyards (now 6 lanyards).
 - New Year Gift Fest discount: owner said add both. Free-lanyard list now 6 products (still 1 per order, ends 31 Jan). Test carts (₹2,399 suit + 2× each new lanyard): one lanyard ₹0, the other ₹349, total ₹2,748. Correct.
 - Blog "How to Wear a Phone Lanyard" (scheduled 3 Jan, date kept): "of the four" → "of the six"; added Starfish (holidays) and Lily Bud (pastel kurtis) lines and list items.
+
+## 28 Dec 2026 – Wrist lanyards (new category, DRAFT until owner says launch)
+- Created as DRAFT, ₹249 each (owner set ₹200 then corrected to ₹249), type "Wrist Lanyards", tag "Wrist Lanyard" (not "Lanyards", so they stay out of the phone-lanyard collection and Gift Fest), accessory template, stock untracked, 0.04 kg:
+  - Green Seashell Pearl Braided Wrist Lanyard (/products/green-seashell-pearl-braided-wrist-lanyard), SKU KK-AC-WRL-001, gid 8581074878672.
+  - Rainbow Bow Pearl Braided Wrist Lanyard (/products/rainbow-bow-pearl-braided-wrist-lanyard), SKU KK-AC-WRL-002, gid 8581074944208.
+- Descriptions (phone / keys / pouch use), SEO title + description, 4 photos each with alt text (worn on wrist, with phone, full length, close-up).
+- At launch: create "Wrist Lanyards" collection (product type = Wrist Lanyards) under Accessories menu; set ACTIVE + publish; the accessory template shows "Pair it with another lanyard" and the Gift Fest free-lanyard note, so give wrist lanyards their own template or hide the gift note for them (they are not in the free-gift offer).
