@@ -1167,3 +1167,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 
 ## 28 Dec 2026 – Lanyard prices unified
 - Owner: all 4 lanyards ₹349. Ivory Hand-Braided Cotton Phone Lanyard changed ₹299 → ₹349 (others already ₹349). No product/blog/page text mentioned the old price. Theme still says "From ₹300" on the homepage lanyard tile and "from ₹300" on lanyard pages (pending owner OK for a theme copy).
+- Theme copy "Kala Kari - Lanyard Price Text" (139709481168): homepage lanyard slide "From ₹300." → "₹349 each."; lanyard pages "Pair it with another lanyard" subheading "from ₹300" → "₹349 each". Diffed against live: only these 2 lines changed. Preview: no Liquid errors.
