@@ -1217,3 +1217,11 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 ## 28 Dec 2026 – Renamed "Silver Bow Bag Charm" → "Bow Bag Charm" (owner approved; avoids implying real silver)
 - Title, handle /products/bow-bag-charm (301 from /products/silver-bow-bag-charm, checked), SEO title "Bow Bag Charm in 8 Colours | Kala Kari", description now "silver-tone bow". 4 photo alt texts renamed.
 - Bag Charms + Jewellery & Accessories collection text/SEO, gift guide blog post (link + table row) updated; no "Silver Bow" left on live pages except Judge.me reviews app's hidden product name cache (updates on its own sync).
+
+## 28 Dec 2026 – New products showcase (theme "Kala Kari - New Showcase", 139710365904, unpublished – owner to publish)
+- Homepage slideshow: "Latest drop" slide now shows the new Jaipuri cotton co-ord sets (lemon yellow photo, "New Jaipuri co-ord sets, easy, breezy, everyday." ₹799, buttons Latest drop / All co-ord sets); new slide "A little bow for everything you carry." for Bow Bag Charms (₹199, 8 colours) after it. Order: offer, co-ords, bow charms, lanyards, tops, craft slides.
+- Accessories tile on homepage now uses the bow charm photo.
+- Announcement bar: new message "New: Bow Bag Charms in 8 colours, ₹199" → /collections/bag-charms.
+- Shop / collection pages: "Jewellery & Accessories" added to the collection quick-links row.
+- Cart page: "Our bestsellers" row replaced by "Add a little extra" showing accessories (bow charms, lanyards) – easy add-ons, helps reach ₹2,000 for the free lanyard.
+- Preview checked: home, /collections/all, /collections/co-ord-sets, /cart – 0 Liquid errors.
