@@ -1250,3 +1250,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Kept the About page's Hindi line explaining the name's meaning (कलाकारी).
 - Live check: /hi and /ta homepage, products, FAQ, refund, collections, blog all show 0 wrong spellings.
 - Note: if English text changes later, Translate & Adapt may re-translate it; recheck the brand name then.
+- Tamil title of Rust Self-Stripe co-ord set: "grey" (சாம்பல்) corrected to "rust" (துரு); English "sleeves" removed from Tamil SEO description.
