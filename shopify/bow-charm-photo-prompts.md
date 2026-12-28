@@ -21,7 +21,7 @@ Please check charm 5 (pink cord). It looks like pink lips or a pink shell in the
 
 ---
 
-## Part A: 4 main photos (shared by all colours)
+## The 4 photos (no separate photo per colour)
 
 **Photo 1: on a handbag (main photo)**
 > Photorealistic product lifestyle photo, portrait 4:5. A cream textured-leather shoulder bag on a soft peach background, with a few small dried white flowers at the edge. Hanging from the bag's metal strap ring is a handmade bag charm: a thin brown cord loop, a short silver chain and lobster clasp, a small tan bone charm, and a puffy high-shine silver bow pendant with a silver ball in the centre. Soft natural daylight, gentle shadows. No text.
@@ -37,14 +37,4 @@ Please check charm 5 (pink cord). It looks like pink lips or a pink shell in the
 
 ---
 
-## Part B: 1 photo per colour (8 photos)
-
-Use this same prompt 8 times. Replace **[CORD]** and **[CHARM]** with each row from the table, and attach that colour's reference photo.
-
-> Photorealistic product photo, portrait 4:5, on a soft cream linen background with a small sprig of dried white flowers in one corner. A single handmade bow charm lies flat in the centre: a thin **[CORD]** cord loop, a short silver chain and silver lobster clasp, a small **[CHARM]**, and a puffy high-shine silver bow pendant about 4 cm wide with a small silver ball in the centre. Soft even daylight, gentle shadow, sharp detail. No text.
-
-**Example (colour 1):** [CORD] = sky blue, [CHARM] = gold smiley-face coin charm.
-
----
-
-**Name the files** like this, so I can match them to colours: `bow-1-main.jpg`, `bow-2-keys.jpg`, `bow-3-jeans.jpg`, `bow-4-all.jpg`, then `bow-sky-blue.jpg`, `bow-red.jpg`, `bow-brown.jpg`, `bow-lilac.jpg`, `bow-baby-pink.jpg`, `bow-green.jpg`, `bow-hot-pink.jpg`, `bow-yellow.jpg`. Sending them in this order works too.
+**Name the files** `bow-1-main.jpg`, `bow-2-keys.jpg`, `bow-3-jeans.jpg`, `bow-4-all.jpg`, or just send them in this order.
