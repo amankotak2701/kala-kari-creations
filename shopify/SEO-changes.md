@@ -1243,3 +1243,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Fixed: Hindi auto-translation turned the code WELCOME10 into "वेलकम10" in 6 theme settings (offer slide, top bars, shop page banner) → registered "WELCOME10" as the Hindi value. Tamil was fine.
 - Language Switcher theme (139710529744) was copied before translating, so it lacks the 343 homepage/section translations → do NOT publish it. Owner turns on the language selector in the live theme instead (Customize → Header → Language selector).
 - Instead of theme-editor steps: made fresh copy "Kala Kari - Languages" (139710595280) of the live theme AFTER translating (all 5,123 Hindi theme translations incl. fixed WELCOME10 copied) with header language selector on. Preview: selector shows हिन्दी / தமிழ், Hindi homepage slides translated, WELCOME10 correct, 0 errors. Published by owner 28 Dec, live check OK. "Language Switcher" (139710529744) is obsolete – can be deleted.
+
+## Brand name fixed in Hindi & Tamil translations (Dec 2026)
+- Replaced transliterated brand names (काला कारी, कला कारी, கலா கரி, etc.) with "Kala Kari" / "Kala Kari Creations" across Hindi and Tamil translations: product titles and SEO text, collections, pages (About, FAQ, Refund), policies, blog articles, homepage theme text, menu ("About Kala Kari").
+- Cleaned junk/mistranslated words in Tamil text (e.g. சிகன்காரி spelling, broken words in the Featured collection).
+- Kept the About page's Hindi line explaining the name's meaning (कलाकारी).
+- Live check: /hi and /ta homepage, products, FAQ, refund, collections, blog all show 0 wrong spellings.
+- Note: if English text changes later, Translate & Adapt may re-translate it; recheck the brand name then.
