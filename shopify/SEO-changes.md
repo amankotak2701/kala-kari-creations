@@ -1226,7 +1226,7 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Cart page: "Our bestsellers" row replaced by "Add a little extra" showing accessories (bow charms, lanyards) – easy add-ons, helps reach ₹2,000 for the free lanyard.
 - Preview checked: home, /collections/all, /collections/co-ord-sets, /cart – 0 Liquid errors.
 
-## 28 Dec 2026 – SEO checker report (theme "Kala Kari - SEO Tags", 139710496976, unpublished – owner to publish)
+## 28 Dec 2026 – SEO checker report (theme "Kala Kari - SEO Tags", 139710496976 – published by owner 28 Dec, live check OK)
 - Checked each item on the live site:
   - robots.txt and sitemap.xml both exist (200); robots.txt lists the sitemap. The checker's bot gets 403 from Shopify's bot protection, so it reports them missing (false alarm).
   - Canonical tag was already on every page, split over several lines; now on one line so simple checkers can read it.
