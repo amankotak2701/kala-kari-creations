@@ -458,3 +458,24 @@ makes it free. WELCOME10 (10% off the first order, min ₹799, code entered by t
 > 📞 WhatsApp: +91 94081 14592
 >
 > #NewYearGiftFest #NewYearSale #FreeGift #KalaKariCreations #JaipuriSuits #CoordSets #ChikankariKurti #HandblockPrint #ShopHandmade #NewYear2027
+
+---
+
+## "New Year Launch: New in Accessories" reel (Bow Charms, Wrist Lanyards, Lily & Starfish lanyards)
+File: `kalakari-reel-new-in-accessories.mp4` (23 s, 1080×1920). Script: `accessories_launch_reel.py`.
+Music: the merchant's chosen upbeat track, first 23 s (`music/accessories-launch.wav`). Photos in `../product-photos/accessories-launch/`.
+Post it once the products are live on the website: the ending says they are available now.
+
+> ✨ New Year Launch: NEW IN ACCESSORIES ✨
+>
+> Starting 2027 with a little something extra for your phone, bag & keys 🎀
+>
+> 🎀 Bow Charms: our new category! Shiny silver bows with colourful cords and cute little charms. Hang them on your bag, keys, pouch or even your jeans.
+> 💗 Wrist Lanyards: our new category! Hand-braided wristlets in Rainbow Pearl Bow and Sage Green Shell. Wear it, clip it, carry it: phone, keys or pouch.
+> 🌷 Lily Phone Lanyard: pearls with sweet pink-and-green flower beads
+> ⭐ Starfish Pearl Lanyard: classic pearls with golden starfish
+>
+> Now available in the Accessories section on our website 🛍️
+> 🌐 www.kalakaricreations.com · link in bio
+>
+> #KalaKariCreations #NewYearLaunch #NewInAccessories #BowCharms #BagCharms #WristLanyard #PhoneLanyard #PhoneCharm #CuteAccessories #GiftIdeas
