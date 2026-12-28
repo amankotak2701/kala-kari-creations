@@ -1175,3 +1175,5 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Starfish Pearl Phone Lanyard (/products/starfish-pearl-phone-lanyard; renamed from Golden Starfish Faux Pearl Phone Lanyard), SKU KK-AC-LNY-006, gid 8581004460240.
 - Descriptions, SEO titles and descriptions (≤160) set. No photos yet: I can't generate photos; owner to make them with the prompts in shopify/lanyard-photo-prompts.md.
 - At launch: add photos + alt text, set Active, publish to sales channels, and add both to the New Year Gift Fest discount's free-lanyard product list (currently the 4 original lanyards).
+- **Launched (28 Dec):** owner sent 8 photos (4 each). Uploaded as JPGs with descriptive file names and alt text (crossbody, with phone, full length, close-up). Both set ACTIVE and published to Online Store, Facebook & Instagram, Google & YouTube. Live check: both pages 200, no Liquid errors, ₹349, 4 photos each, both in /collections/lanyards (now 6 lanyards).
+- Open: New Year Gift Fest discount still lists only the 4 original lanyards; asked owner whether to add the 2 new ones (their pages show the gift note).
