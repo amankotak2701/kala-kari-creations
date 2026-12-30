@@ -500,3 +500,28 @@ Scenes: merchant's Gemini images (Sea Link, India Gate, Taj Mahal, Victoria Memo
 > 📞 WhatsApp: +91 94081 14592
 >
 > #GiftFest #KalaKariCreations #NewYearSale #FreeGift #JaipuriSuits #CoordSets #ChikankariKurti #HandblockPrint #ShopHandmade #MadeInIndia
+
+---
+
+## Pongal reel: "Pongal is a feeling" (post on 15 January)
+
+File: `kalakari-reel-pongal.mp4` (30 s, 1080x1920). Script: `pongal_reel.py`. Music: `music/pongal-violin.wav` (the Carnatic violin track the merchant supplied, first 30 s with a fade out).
+
+Pieces (all chosen because they had not appeared in an earlier reel or post): maroon Lucknowi chikankari long kurti, mustard mul cotton paisley suit, yellow Jaipuri suit, lime-green Lucknowi chikankari long kurti, rust mirror-work sleeveless suit, cream jamdani silk paisley suit, patchwork-yoke handblock suit, teal-blue Jaipuri angrakha suit, beige mul chanderi zari suit.
+
+Flow: a rice-flour kolam draws itself under a mango-leaf thoranam, "Pongal is a feeling." · "Mornings drawn in kolam." · "Sweet pongal on the plate." · "Sugarcane, sunshine & smiles." · "Malli poo in my hair." · family polaroids, "Family pictures, all day long." · "Happy Pongal" + Tamil greeting + logo.
+
+### Caption
+
+Pongal is more than a festival; it's a feeling 🌾✨
+
+Kolam at sunrise, sweet pongal bubbling over, sugarcane by the door and malli poo in your hair... every little moment deserves an outfit that feels just as special 💛
+
+Celebrate your roots this harvest season in handcrafted Jaipuri suits, chikankari kurtis and festive sets from Kala Kari Creations.
+
+இனிய பொங்கல் நல்வாழ்த்துக்கள்! May your home overflow with joy, just like the pongal pot 🍯🌼
+
+🛍️ Shop your Pongal favourites at www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+#KalaKariCreations #HappyPongal #Pongal2027 #PongalLookbook #MakarSankranti #HarvestFestival #FestiveWear #JaipuriSuits #ChikankariKurti #HandblockPrint #EthnicWear #SuitSets #ShopSmall #MadeInIndia
