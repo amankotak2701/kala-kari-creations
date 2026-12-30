@@ -1268,3 +1268,9 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Hindi "/ea" price-per-unit label → "/पीस".
 - Found: on /hi and /ta, the "More 3-piece suit sets" and "More tunics & short tops" reels are empty. The reels match by product type, and product types are translated in those languages. Needs a theme change (pending owner OK).
 - Reels fix in duplicate theme "Kala Kari - Reels Fix" (139739988176, published by owner 2026-12-30; verified live): in templates/index.json the "More 3-piece suit sets" reel now draws from the 3-piece-dresses collection, and the "More tunics & short tops" reel from tunics-shirts-shrugs (both were new-arrivals filtered by product type, which fails when product types are translated). Preview: all 4 reels full in English, Hindi and Tamil (8/9/8/8 pieces), 1 active frame each, no JS or Liquid errors. The tunics reel now also includes shirts and shrugs (8 shown instead of 2).
+
+## 2026-12-30 – Post-publish check
+- Live sweep of 13 key pages × 3 languages (home, shop, kurtis, lanyards, bag charms, wrist lanyards, a product, contact, FAQ, cart, search, journal): all 200, no Liquid errors, no translated settings, no missing translations.
+- No sold-out clothing; WELCOME10 and New Year Gift Fest active.
+- All 5 new accessories have full Hindi and Tamil translations.
+- Fixed Hindi title typo: "स्टारफिश पर्ल फ़ोन लैयर्ड" → "स्टारफिश पर्ल फ़ोन लैनयार्ड".
