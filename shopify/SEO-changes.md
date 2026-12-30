@@ -1251,3 +1251,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Live check: /hi and /ta homepage, products, FAQ, refund, collections, blog all show 0 wrong spellings.
 - Note: if English text changes later, Translate & Adapt may re-translate it; recheck the brand name then.
 - Tamil title of Rust Self-Stripe co-ord set: "grey" (சாம்பல்) corrected to "rust" (துரு); English "sleeves" removed from Tamil SEO description.
+
+## Homepage daily product shuffle (Dec 2026)
+- New theme copy "Kala Kari - Daily Shuffle" (gid 139739529424), for the owner to publish.
+- "Handpicked for you" tabs (Featured, Kurtis, 2-Piece Sets, 3-Piece Suit Sets): each tab now loads every in-stock piece in its collection (up to 50) and shows 12, in a new order each day.
+- "Latest drop" reels (latest drop, 3-piece suits, tunics, accessories): each reel draws from up to 3x its size and shows a different set and order each day.
+- The day changes at midnight India time. Everyone sees the same order all day. Sold-out pieces stay hidden as before.
+- Tested on preview: no script errors, 12 cards per tab, 1 active frame per reel, the order differs on the next day and stays the same within a day.
