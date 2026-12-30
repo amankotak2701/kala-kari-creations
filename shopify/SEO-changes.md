@@ -1282,3 +1282,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Found (needs theme change, pending owner OK):
   - Titles show the brand twice ("… | Kala Kari – Kala Kari Creations", 60–78 characters).
   - /collections/all has the title "Products – Kala Kari Creations" and no meta description.
+- SEO titles fix in duplicate theme "Kala Kari - SEO Titles" (139740152016, unpublished; owner to publish). Edited snippets/meta-tags.liquid:
+  - The " – Kala Kari Creations" suffix is added only when the title doesn't already contain "Kala Kari". Titles now read e.g. "Sage Dotted Leaf Jaipuri Cotton Co-Ord Set | Kala Kari" (54, was 76).
+  - /collections/all gets its own title and meta description in en/hi/ta ("Shop All Handcrafted Ethnic Wear | Kala Kari"; was "Products – Kala Kari Creations" with no description). Its breadcrumb name is "Shop All".
+  - og:title, og:description and twitter tags follow the same values.
+  - Preview checked on 16 URLs across 3 languages (incl. page 2, cart, search): no Liquid errors; all titles ≤62 characters.
