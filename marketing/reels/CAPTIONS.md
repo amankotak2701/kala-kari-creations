@@ -525,3 +525,28 @@ Celebrate your roots this harvest season in handcrafted Jaipuri suits, chikankar
 📞 WhatsApp: +91 94081 14592
 
 #KalaKariCreations #HappyPongal #Pongal2027 #PongalLookbook #MakarSankranti #HarvestFestival #FestiveWear #JaipuriSuits #ChikankariKurti #HandblockPrint #EthnicWear #SuitSets #ShopSmall #MadeInIndia
+
+---
+
+## Republic Day reel: "Bharat, in every thread" (post on 26 January)
+
+File: `kalakari-reel-republic-day.mp4` (35 s, 1080x1920). Script: `republic_day_reel.py`. Music: `music/republic-day-sitar.wav` (the merchant's "Indian Zen Atmosphere / Calm Sitar Flow" track from 0:11, faded).
+
+Images: the reference slides the merchant supplied (craft map + Toda, Ajrakh, Dokra, Tangaliya, Block Print, Dongaria, Jamdani, Chikankari photos), cropped from the screenshots and cleaned with LaMa (Instagram UI, counters and old labels removed). They come from another brand's post (@jaypore); credit them in the caption.
+
+### Caption
+
+This Republic Day, let's celebrate Bharat 🇮🇳
+
+From Toda embroidery in the Nilgiris to Ajrakh in Kutch, Dokra in Odisha, Jamdani in Bengal and Chikankari in Lucknow, every craft carries the story of the hands that made it. 🧵✨
+
+At Kala Kari Creations, we're proud to celebrate these artisans and the handcrafted traditions that make India truly special.
+
+हर धागे में भारत. In every thread, a story of Bharat. 🧡🤍💚
+
+Happy Republic Day from all of us at Kala Kari Creations!
+
+📸 Craft images: @jaypore
+🛍️ www.kalakaricreations.com (link in bio)
+
+#KalaKariCreations #HappyRepublicDay #RepublicDay2027 #26January #CraftsOfIndia #Handmade #HandcraftedInIndia #VocalForLocal #Ajrakh #Chikankari #Jamdani #BlockPrint #Toda #Dokra #IndianTextiles #SupportArtisans
