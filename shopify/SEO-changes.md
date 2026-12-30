@@ -1258,3 +1258,4 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - "Latest drop" reels (latest drop, 3-piece suits, tunics, accessories): each reel draws from up to 3x its size and shows a different set and order each day.
 - The day changes at midnight India time. Everyone sees the same order all day. Sold-out pieces stay hidden as before.
 - Tested on preview: no script errors, 12 cards per tab, 1 active frame per reel, the order differs on the next day and stays the same within a day.
+- Published by owner; verified on the live homepage (no errors, shuffle works, same order all day).
