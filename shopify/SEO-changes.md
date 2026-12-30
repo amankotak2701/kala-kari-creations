@@ -1259,3 +1259,11 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - The day changes at midnight India time. Everyone sees the same order all day. Sold-out pieces stay hidden as before.
 - Tested on preview: no script errors, 12 cards per tab, 1 active frame per reel, the order differs on the next day and stays the same within a day.
 - Published by owner; verified on the live homepage (no errors, shuffle works, same order all day).
+
+## 2026-12-30 – Hindi/Tamil homepage text clean-up (live theme "Kala Kari - Daily Shuffle")
+- Fixed 61 Hindi/Tamil homepage strings on the live theme via translationsRegister:
+  - Tamil: "Kutchi" had been rendered as Kunchi/Kachi; Chikankari/Jaipuri spellings fixed; Kurtis was "கர்டிஸ்", now குர்திகள்; lanyards/bag charms had been mistranslated as "neck straps / bag decorations"; "hands-free" had been translated as "without hands"; "Featured", "Secure checkout", "Just landed", mul cotton and the gift-offer line corrected.
+  - Hindi: Kutchi had been rendered as "कुंची"; "Pants" had been "पेंट" (paint), now पैंट; "Just landed" had been "उतरा हूँ" ("I landed"), now अभी-अभी आए; grammar fix in "No machine rushes it" line; lanyard spellings made consistent; "Drawn" step title.
+  - Settings that must stay in English had been translated, which broke photo positions and one link. Reset to their English values: photo positions ("center top", "center 45%"…) on homepage slides, style tiles and the shop-page offer banner; the gift-line link (/collections/lanyards).
+  - Hindi "/ea" price-per-unit label → "/पीस".
+- Found: on /hi and /ta, the "More 3-piece suit sets" and "More tunics & short tops" reels are empty. The reels match by product type, and product types are translated in those languages. Needs a theme change (pending owner OK).
