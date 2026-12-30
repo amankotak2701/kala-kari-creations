@@ -1,136 +1,180 @@
 """'Gift Fest is now live' hot-air-balloon reel (9:16, 22 s).
 
-Kala Kari hot-air balloons, each carrying a kraft gift bag that says GIFT FEST, float over Indian landmarks.
-The scenes cut on the music, then a white card ("GIFT FEST is now live") and the Kala Kari logo reveal.
-Scene photos: marketing/reels/assets/balloon-fest/<name>.jpg (see SCENES).
-Music: music/balloon-fest.wav (the reference reel's track).
+Kala Kari balloons carrying GIFT FEST bags over six landmarks (Gemini scenes in assets/balloon-fest/),
+cut exactly where the reference reel cuts, on its music. In each scene the main balloon is cut out
+(<scene>.mask.png) and floats toward the camera a little faster than the slow background push-in,
+so it feels alive. Then a white "GIFT FEST is now live" card and the Kala Kari logo reveal.
+
+Music: music/balloon-fest.wav (the reference reel's track, 22.08 s).
 Usage: python3 balloon_fest_reel.py OUT.mp4     KK_PREVIEW="t1,t2" saves still frames instead.
 """
 import math, os, subprocess, sys
 from functools import lru_cache
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ASSETS = os.path.join(HERE, "assets", "balloon-fest")
-LOGO_DIR = os.path.join(ROOT, "brand", "logo")
+LOGO = os.path.join(ROOT, "brand", "logo", "kalakari-logo-horizontal.png")
 MUSIC = os.path.join(HERE, "music", "balloon-fest.wav")
 FONTS = os.environ.get("KK_FONTS", "/tmp/claude-0/s/859702147752/scratchpad/fonts")
+RUPEE_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "kalakari-reel-gift-fest-balloons.mp4")
 
-W, H, FPS = 1080, 1920, 30
-DUR = 22.08
-MAROON = (117, 44, 57); ROSE = (196, 38, 88); CREAM = (250, 244, 234); GOLD = (214, 172, 92)
+W, H, FPS, DUR = 1080, 1920, 30, 22.08
+ROSE = (172, 34, 76); MAROON = (117, 44, 57); GOLDT = (150, 112, 52); PAPER = (253, 251, 249)
 
-@lru_cache(None)
-def F(n, s): return ImageFont.truetype(os.path.join(FONTS, n), s)
+# scene file, start, end (reference cut times)
+SCENES = [("1-sealink", 0.00, 2.47), ("2-india-gate", 2.47, 5.13), ("3-taj-mahal", 5.13, 7.93),
+          ("4-victoria-memorial", 7.93, 10.80), ("5-beach", 10.80, 13.47), ("6-hawa-mahal", 13.47, 16.97)]
+T_CARD, T_LOGO = 16.97, 19.55
+
 def clamp(x, a=0.0, c=1.0): return max(a, min(c, x))
 def ease_out(x): x = clamp(x); return 1 - (1 - x) ** 3
 def ease_io(x): x = clamp(x); return x * x * (3 - 2 * x)
 
-def paste_c(img, sp, cx, cy, scale=1.0, rot=0.0, alpha=1.0):
-    if alpha <= 0.003 or scale <= 0.01: return
-    if abs(scale - 1) > 1e-3:
-        sp = sp.resize((max(1, int(sp.width * scale)), max(1, int(sp.height * scale))), Image.BICUBIC)
-    if rot: sp = sp.rotate(rot, resample=Image.BICUBIC, expand=True)
+# ------------------------------------------------------------------ scene layers
+@lru_cache(None)
+def scene(name):
+    img = cv2.cvtColor(cv2.imread(os.path.join(ASSETS, name + ".jpg")), cv2.COLOR_BGR2RGB)
+    m = cv2.imread(os.path.join(ASSETS, name + ".mask.png"), 0)
+    # clean plate: balloon removed (only seen in thin slivers the moving balloon uncovers)
+    hole = cv2.dilate((m > 20).astype(np.uint8) * 255, np.ones((25, 25), np.uint8))
+    small = cv2.resize(img, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+    hs = cv2.resize(hole, (small.shape[1], small.shape[0]), interpolation=cv2.INTER_NEAREST)
+    fill = cv2.inpaint(small, hs, 9, cv2.INPAINT_TELEA)
+    fill = cv2.resize(fill, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_CUBIC)
+    hm = cv2.GaussianBlur(hole, (31, 31), 0)[..., None] / 255.0
+    plate = (img * (1 - hm) + fill * hm).astype(np.uint8)
+    rgba = np.dstack([img, m])
+    ys, xs = np.nonzero(m > 128)
+    env_y = ys.min() + (ys.max() - ys.min()) * 0.28          # envelope centre: scale anchor
+    anchor = (float(xs.mean()), float(env_y))
+    return plate, rgba, anchor
+
+def warp(src, M, border):
+    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=border)
+
+def scene_frame(name, u, t):
+    plate, rgba, (ax, ay) = scene(name)
+    sh, sw = plate.shape[:2]
+    k = W / sw
+    zb = 1.015 + 0.055 * u                                    # slow camera push-in
+    cx = sw / 2 + (ax - sw / 2) * 0.12 * u; cy = sh / 2 + (ay - sh / 2) * 0.10 * u
+    half_w, half_h = sw / (2 * zb), sh / (2 * zb)
+    cx = clamp(cx, half_w, sw - half_w); cy = clamp(cy, half_h, sh - half_h)
+    s = k * zb
+    Mb = np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]])
+    out = warp(plate, Mb, cv2.BORDER_REFLECT).astype(np.float32)
+    # balloon: extra scale about its envelope, gentle rise and bob
+    sb = 1.0 + 0.075 * u
+    dy = -26 * u + 5 * math.sin(t * 2 * math.pi / 2.4)
+    dx = 4 * math.sin(t * 2 * math.pi / 3.1)
+    Mbal = np.float32([[s * sb, 0, W / 2 + s * (ax - sb * ax + dx - cx)],
+                       [0, s * sb, H / 2 + s * (ay - sb * ay + dy - cy)]])
+    lay = warp(rgba, Mbal, cv2.BORDER_CONSTANT).astype(np.float32)
+    a = lay[..., 3:4] / 255.0
+    out = out * (1 - a) + lay[..., :3] * a
+    return out
+
+# ------------------------------------------------------------------ text
+@lru_cache(None)
+def F(n, s): return ImageFont.truetype(os.path.join(FONTS, n) if "/" not in n else n, s)
+
+@lru_cache(None)
+def text_img(s, font, size, fill, track=0):
+    f = F(font, size); fr = F(RUPEE_FONT, int(size * 0.86)); asc, desc = f.getmetrics()
+    w = int(sum((fr if c == "₹" else f).getlength(c) + track for c in s)) + 80
+    im = Image.new("RGBA", (w, asc + desc + 80), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 40
+    for c in s:
+        ff = fr if c == "₹" else f
+        d.text((x, 40 + asc), c, font=ff, fill=fill + (255,), anchor="ls"); x += ff.getlength(c) + track
+    return im.crop(im.getbbox())
+
+def put(img, sp, cx, cy, scale=1.0, alpha=1.0, blur=0.0):
+    if alpha <= 0.003: return
+    if abs(scale - 1) > 1e-3: sp = sp.resize((int(sp.width * scale), int(sp.height * scale)), Image.LANCZOS)
+    if blur > 0.3:
+        pad = int(blur * 3); big = Image.new("RGBA", (sp.width + 2 * pad, sp.height + 2 * pad), (0, 0, 0, 0))
+        big.alpha_composite(sp, (pad, pad)); sp = big.filter(ImageFilter.GaussianBlur(blur))
     if alpha < 1:
         a = np.array(sp); a[..., 3] = (a[..., 3] * alpha).astype(np.uint8); sp = Image.fromarray(a)
     img.alpha_composite(sp, (int(cx - sp.width / 2), int(cy - sp.height / 2)))
 
-# ------------------------------------------------------------------ balloon sprite
-def _env_halfwidth(v):
-    """envelope half-width (0..1) at height v (0 = crown, 1 = mouth)."""
-    if v < 0.62:   # round top: an ellipse
-        y = (v - 0.62) / 0.62
-        return math.sqrt(max(0.0, 1 - y * y))
-    u = (v - 0.62) / 0.38   # taper to the mouth
-    return 1 - 0.80 * (u ** 1.15)
+def card_frame(t):
+    img = Image.new("RGBA", (W, H), PAPER + (255,)); u = t - T_CARD
+    fade = 1 - ease_io((t - 19.22) / 0.22)
+    put(img, text_img("GIFT FEST", "pf600.ttf", 196, ROSE), 540, 880, 1.07 - 0.07 * ease_out(u / 0.45),
+        clamp(u / 0.25) * fade, 22 * (1 - ease_out(u / 0.4)))
+    put(img, text_img("IS NOW LIVE!", "mo700.ttf", 34, ROSE, 8), 540, 1010, 1, clamp((u - 0.25) / 0.2) * fade)
+    put(img, text_img("Free lanyard on orders above ₹2,000", "cg600i.ttf", 54, MAROON), 540, 1110, 1,
+        clamp((u - 0.7) / 0.3) * fade, 8 * (1 - ease_out((u - 0.7) / 0.3)))
+    put(img, text_img("TILL 31 JANUARY", "mo700.ttf", 26, GOLDT, 7), 540, 1180, 1, clamp((u - 1.0) / 0.3) * fade)
+    return img
 
-@lru_cache(None)
-def balloon(size=600, label=True, bag=True):
-    """RGBA sprite of a hot-air balloon with a hanging GIFT FEST bag; size = envelope width."""
-    S = 2  # supersample
-    R = size * S / 2
-    env_h = int(size * S * 1.18)
-    Wd = int(size * S * 1.15); Hd = int(env_h + size * S * (1.05 if bag else 0.42))
-    cx = Wd / 2; top = int(size * S * 0.04)
-    yy, xx = np.mgrid[0:env_h, 0:Wd].astype(np.float32)
-    v = yy / env_h
-    hw = np.array([_env_halfwidth(float(t)) for t in np.linspace(0, 1, env_h)], np.float32)[:, None] * R
-    inside = np.abs(xx - cx) <= hw
-    nx = np.clip((xx - cx) / np.maximum(hw, 1), -1, 1)      # -1..1 across the envelope
-    # gores: 12 panels across the visible half -> stripes in asin space
-    ang = np.arcsin(nx)
-    gore = np.cos(ang * 7.0) ** 2
-    # base colour with lighting from upper left
-    light = 0.55 + 0.45 * np.cos(ang + 0.55) * (1 - 0.35 * v)
-    light += 0.10 * (1 - gore) * 0
-    seam = np.abs(np.sin(ang * 7.0)) < 0.06
-    hseam = (np.abs(((v * 9.0) % 1.0) - 0.5) > 0.47) & (v > 0.08)
-    col = np.zeros((env_h, Wd, 4), np.float32)
-    base = np.array(ROSE, np.float32); deep = np.array((128, 18, 52), np.float32)
-    mix = np.clip(1 - light, 0, 1)[..., None]
-    rgb = base * (1 - mix) + deep * mix
-    rgb *= (0.92 + 0.08 * gore)[..., None]
-    rgb[seam] *= 0.80; rgb[hseam & inside] *= 0.88
-    # specular highlight
-    hl = np.exp(-(((nx + 0.42) / 0.20) ** 2) - (((v - 0.30) / 0.22) ** 2))
-    rgb += (255 - rgb) * (0.38 * hl)[..., None]
-    col[..., :3] = np.clip(rgb, 0, 255); col[..., 3] = inside * 255
-    env = Image.fromarray(col.astype(np.uint8), "RGBA")
-    # soften the edge
-    a = env.getchannel("A").filter(ImageFilter.GaussianBlur(1.2)); env.putalpha(a)
-    im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
-    im.alpha_composite(env, (0, top))
-    d = ImageDraw.Draw(im)
-    if label:   # "KALA KARI" wrapped around the envelope (horizontal squeeze toward the edges)
-        f = F("cinzel600.ttf", int(R * 0.33))
-        t = Image.new("RGBA", (int(R * 2.2), int(R * 0.6)), (0, 0, 0, 0))
-        ImageDraw.Draw(t).text((t.width / 2, t.height / 2), "KALA KARI", font=f, fill=(255, 246, 236, 255), anchor="mm")
-        t = t.crop(t.getbbox())
-        tw = int(R * 1.50); t = t.resize((tw, int(t.height * tw / t.width)), Image.LANCZOS)
-        src = np.array(t); out = np.zeros_like(src)
-        for x in range(tw):     # map output column to source column via sin (cylinder wrap)
-            u = (x / (tw - 1)) * 2 - 1
-            sx = int(((math.asin(u * 0.92) / math.asin(0.92)) * 0.5 + 0.5) * (tw - 1))
-            out[:, x] = src[:, sx]
-        t = Image.fromarray(out)
-        ty = top + int(env_h * 0.40)
-        im.alpha_composite(t, (int(cx - tw / 2), ty))
-        # small gold rule under the word
-        d.line([(cx - R * 0.42, ty + t.height + R * 0.10), (cx + R * 0.42, ty + t.height + R * 0.10)], fill=GOLD + (255,), width=int(S * 3))
-    # mouth / skirt
-    mouth_y = top + env_h - 2; mhw = R * 0.20
-    skirt = [(cx - mhw, mouth_y), (cx + mhw, mouth_y), (cx + mhw * 0.78, mouth_y + R * 0.20), (cx - mhw * 0.78, mouth_y + R * 0.20)]
-    d.polygon(skirt, fill=(232, 214, 190, 255)); d.line(skirt[2:] , fill=(180, 150, 120, 255), width=S * 2)
-    # ropes and basket
-    by = mouth_y + R * 0.46; bw = R * 0.30; bh = R * 0.24
-    for k in (-1, -0.35, 0.35, 1):
-        d.line([(cx + k * mhw * 0.78, mouth_y + R * 0.20), (cx + k * bw * 0.48, by)], fill=(120, 90, 70, 255), width=S * 2)
-    d.rounded_rectangle((cx - bw / 2, by, cx + bw / 2, by + bh), radius=S * 6, fill=(168, 118, 70, 255))
-    for i in range(1, 5):   # wicker
-        yv = by + bh * i / 5; d.line([(cx - bw / 2 + 3, yv), (cx + bw / 2 - 3, yv)], fill=(132, 88, 48, 255), width=S)
-    for i in range(1, 8):
-        xv = cx - bw / 2 + bw * i / 8; d.line([(xv, by + 2), (xv, by + bh - 2)], fill=(146, 100, 58, 160), width=S)
-    d.rounded_rectangle((cx - bw / 2 - 4, by - 6, cx + bw / 2 + 4, by + 6), radius=S * 4, fill=(110, 72, 42, 255))
-    if bag:     # kraft gift bag hanging on two cords
-        gy = by + bh + R * 0.34; gw = R * 0.62; gh = R * 0.72
-        for k in (-1, 1):
-            d.line([(cx + k * bw * 0.3, by + bh), (cx + k * gw * 0.22, gy - R * 0.10)], fill=(90, 70, 55, 255), width=S * 2)
-        d.arc((cx - gw * 0.22, gy - R * 0.17, cx + gw * 0.22, gy + R * 0.12), 180, 360, fill=(120, 84, 52, 255), width=S * 4)
-        bagbox = (cx - gw / 2, gy, cx + gw / 2, gy + gh)
-        d.rectangle(bagbox, fill=(214, 182, 140, 255))
-        d.polygon([(cx + gw / 2, gy), (cx + gw / 2 + gw * 0.10, gy + gh * 0.04), (cx + gw / 2 + gw * 0.10, gy + gh * 0.98), (cx + gw / 2, gy + gh)], fill=(178, 146, 106, 255))
-        d.line([(cx - gw / 2, gy + gh * 0.08), (cx + gw / 2, gy + gh * 0.08)], fill=(196, 162, 120, 255), width=S * 2)
-        if label:
-            for wtxt, fy, fs in (("GIFT", 0.36, 0.30), ("FEST", 0.66, 0.30)):
-                d.text((cx, gy + gh * fy), wtxt, font=F("cg700.ttf", int(gw * fs)), fill=MAROON + (255,), anchor="mm")
-    im = im.crop(im.getbbox())
-    return im.resize((im.width // S, im.height // S), Image.LANCZOS)
+# ------------------------------------------------------------------ logo reveal
+_L = Image.open(LOGO).convert("RGBA")
+EMB = _L.crop((14, 13, 186, 287)); WORD = _L.crop((245, 13, 1000, 287))
+LW = 900 / 986                                   # final logo scale (whole logo 900 px wide)
+EMB_FX = 540 - 450 + (14 - 14 + 172 / 2) * LW    # final emblem centre x
+WORD_X0 = 540 - 450 + (245 - 14) * LW            # final wordmark left x
+LOGO_Y = 930
 
-if __name__ == "__main__" and os.environ.get("KK_SPRITE"):
-    sky = Image.new("RGBA", (900, 1100), (150, 190, 230, 255))
-    paste_c(sky, balloon(520), 450, 560)
-    paste_c(sky, balloon(160, label=True), 140, 200)
-    sky.convert("RGB").save(os.environ["KK_SPRITE"]); sys.exit()
+def logo_frame(t):
+    img = Image.new("RGBA", (W, H), PAPER + (255,)); u = t - T_LOGO
+    # emblem appears big, drawn upward, then settles into the lockup
+    big = 2.55; p = ease_io((u - 0.75) / 0.55)
+    sc = big + (LW - big) * p
+    x = 540 + (EMB_FX - 540) * p
+    e = EMB.resize((int(EMB.width * sc), int(EMB.height * sc)), Image.LANCZOS)
+    rev = ease_out(u / 0.65)                      # bottom-to-top reveal, soft edge
+    a = np.array(e).astype(np.float32); hh = a.shape[0]
+    edge = hh * (1 - rev * 1.15)
+    ramp = np.clip((np.arange(hh)[:, None] - edge) / (hh * 0.15), 0, 1)
+    a[..., 3] *= ramp; e = Image.fromarray(a.astype(np.uint8))
+    put(img, e, x, LOGO_Y, 1, clamp(u / 0.15), 6 * (1 - ease_out(u / 0.5)))
+    # wordmark wipes in left to right
+    wp = ease_out((u - 1.05) / 0.6)
+    if wp > 0:
+        wd = WORD.resize((int(WORD.width * LW), int(WORD.height * LW)), Image.LANCZOS)
+        a = np.array(wd).astype(np.float32); ww = a.shape[1]
+        edge = ww * wp * 1.2
+        ramp = np.clip((edge - np.arange(ww)[None, :]) / (ww * 0.2), 0, 1)
+        a[..., 3] *= ramp
+        img.alpha_composite(Image.fromarray(a.astype(np.uint8)), (int(WORD_X0), int(LOGO_Y - wd.height / 2)))
+    put(img, text_img("kalakaricreations.com", "mo700.ttf", 34, MAROON, 4), 540, 1130, 1, clamp((u - 1.7) / 0.3))
+    return img
+
+# ------------------------------------------------------------------ finish
+_rng = np.random.default_rng(3)
+GRAIN = _rng.normal(0, 3.0, (H, W, 1)).astype(np.float32)
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIGN = (1 - 0.16 * (((_xx - W / 2) / (W * 0.75)) ** 2 + ((_yy - H / 2) / (H * 0.75)) ** 2))[..., None].astype(np.float32)
+
+def frame(t):
+    for name, t0, t1 in SCENES:
+        if t0 <= t < t1:
+            out = scene_frame(name, (t - t0) / (t1 - t0), t) * VIGN + GRAIN
+            return np.clip(out, 0, 255).astype(np.uint8)
+    img = card_frame(t) if t < T_LOGO else logo_frame(t)
+    return np.array(img.convert("RGB"))
+
+def main():
+    if os.environ.get("KK_PREVIEW"):
+        for ts in os.environ["KK_PREVIEW"].split(","):
+            Image.fromarray(frame(float(ts))).save(os.path.join(os.path.dirname(os.path.abspath(OUT)), "prev_%s.jpg" % ts), quality=88)
+        return
+    n = int(round(DUR * FPS))
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
+                          "-r", str(FPS), "-i", "-", "-i", MUSIC, "-map", "0:v", "-map", "1:a",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", OUT], stdin=subprocess.PIPE)
+    for i in range(n):
+        p.stdin.write(np.ascontiguousarray(frame(i / FPS)).tobytes())
+    p.stdin.close(); p.wait()
+    print("wrote", OUT)
+
+if __name__ == "__main__":
+    main()

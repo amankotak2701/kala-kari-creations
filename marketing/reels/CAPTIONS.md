@@ -479,3 +479,24 @@ Post it once the products are live on the website: the ending says they are avai
 > 🌐 www.kalakaricreations.com · link in bio
 >
 > #KalaKariCreations #NewYearLaunch #NewInAccessories #BowCharms #BagCharms #WristLanyard #PhoneLanyard #PhoneCharm #CuteAccessories #GiftIdeas
+
+---
+
+## "Gift Fest is now live" hot-air-balloon reel
+File: `kalakari-reel-gift-fest-balloons.mp4` (22 s, 1080×1920). Script: `balloon_fest_reel.py`.
+Scenes: merchant's Gemini images (Sea Link, India Gate, Taj Mahal, Victoria Memorial, beach, Hawa Mahal) in `assets/balloon-fest/`, sparkle removed. Music: the reference reel's track (`music/balloon-fest.wav`).
+
+> 🎈 Something special is floating your way… the GIFT FEST is now LIVE! 🎁
+>
+> From Mumbai to Jaipur, our balloons are carrying gifts across India ✨
+>
+> 🎁 Shop for ₹2,000 or more and get a handcrafted phone lanyard FREE
+> 💛 New here? Get an extra 10% OFF your first order with code WELCOME10 (on orders above ₹799)
+> 📅 Till 31st January
+>
+> Add your favourites and any one lanyard to your cart, and the lanyard is on us! 🛍️
+>
+> 🌐 www.kalakaricreations.com · link in bio
+> 📞 WhatsApp: +91 94081 14592
+>
+> #GiftFest #KalaKariCreations #NewYearSale #FreeGift #JaipuriSuits #CoordSets #ChikankariKurti #HandblockPrint #ShopHandmade #MadeInIndia
