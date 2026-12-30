@@ -550,3 +550,27 @@ Happy Republic Day from all of us at Kala Kari Creations!
 🛍️ www.kalakaricreations.com (link in bio)
 
 #KalaKariCreations #HappyRepublicDay #RepublicDay2027 #26January #CraftsOfIndia #Handmade #HandcraftedInIndia #VocalForLocal #Ajrakh #Chikankari #Jamdani #BlockPrint #Toda #Dokra #IndianTextiles #SupportArtisans
+
+---
+
+## Gift Fest "departures board" reel
+
+File: `kalakari-reel-gift-fest-departures.mp4` (10 s, 1080x1920). Script: `gift_fest_departures_reel.py`. Music: `music/gift-fest-departures.m4a` (the reference reel's audio).
+
+Recreates the reference split-flap departures board exactly (layout, colours, flip timing measured per tile, footer at 7.9 s) with our offer: FREE LANYARD / ON ₹2,000+ · GIFT FEST / NOW BOARDING · EXTRA 10% OFF → WELCOME10* · GATE / KALA KARI / CREATIONS.COM.
+
+### Caption
+
+✈️ Now boarding: the Kala Kari Gift Fest!
+
+🎁 FREE lanyard on orders above ₹2,000
+💸 Extra 10% OFF with code WELCOME10 (on orders above ₹799)
+
+Handcrafted Jaipuri suits, chikankari kurtis, co-ord sets & more are ready for take-off. Grab your favourites before the gate closes on 31 January! 🛫
+
+🛍️ Shop now: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+*Free lanyard valid till 31 Jan on orders above ₹2,000. WELCOME10 valid on orders above ₹799.
+
+#KalaKariCreations #GiftFest #NowBoarding #FreeGift #WELCOME10 #JaipuriSuits #ChikankariKurti #CoordSets #EthnicWear #ShopNow #NewYearSale #ShopSmall
