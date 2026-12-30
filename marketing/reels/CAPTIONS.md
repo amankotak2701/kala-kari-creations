@@ -484,7 +484,7 @@ Post it once the products are live on the website: the ending says they are avai
 
 ## "Gift Fest is now live" hot-air-balloon reel
 File: `kalakari-reel-gift-fest-balloons.mp4` (22 s, 1080×1920). Script: `balloon_fest_reel.py`.
-Scenes: merchant's Gemini images (Sea Link, India Gate, Taj Mahal, Victoria Memorial, beach, Hawa Mahal) in `assets/balloon-fest/`, sparkle removed. Music: the reference reel's track (`music/balloon-fest.wav`).
+Scenes: merchant's Gemini images (Sea Link, India Gate, Taj Mahal, Victoria Memorial, beach, Hawa Mahal) in `assets/balloon-fest/`, sparkle removed. Every balloon is cut out (`*.mask.png`, `*.small*.png`) over a LaMa clean plate (`*.plate.jpg`) so each one drifts with the wind. Music: the reference reel's track (`music/balloon-fest.wav`).
 
 > 🎈 Something special is floating your way… the GIFT FEST is now LIVE! 🎁
 >

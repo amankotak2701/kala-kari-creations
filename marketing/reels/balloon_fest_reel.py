@@ -8,7 +8,7 @@ so it feels alive. Then a white "GIFT FEST is now live" card and the Kala Kari l
 Music: music/balloon-fest.wav (the reference reel's track, 22.08 s).
 Usage: python3 balloon_fest_reel.py OUT.mp4     KK_PREVIEW="t1,t2" saves still frames instead.
 """
-import math, os, subprocess, sys
+import json, math, os, subprocess, sys
 from functools import lru_cache
 import cv2
 import numpy as np
@@ -36,47 +36,72 @@ def ease_out(x): x = clamp(x); return 1 - (1 - x) ** 3
 def ease_io(x): x = clamp(x); return x * x * (3 - 2 * x)
 
 # ------------------------------------------------------------------ scene layers
+# Per scene: main balloon drift (fraction of frame width/height over the scene), its scale change,
+# and the wind for the small balloons (+1 drifts right, -1 left). Matched to how the reference moves.
+MOTION = {"1-sealink": (0.13, 0.03, 1.06, +1), "2-india-gate": (-0.07, 0.015, 1.04, -1),
+          "3-taj-mahal": (0.07, 0.035, 0.95, +1), "4-victoria-memorial": (-0.12, 0.02, 1.04, -1),
+          "5-beach": (0.012, 0.06, 1.10, +1), "6-hawa-mahal": (0.045, -0.03, 1.04, +1)}
+
 @lru_cache(None)
 def scene(name):
+    """clean plate (every balloon removed, LaMa fill), main balloon RGBA, small balloon sprites."""
     img = cv2.cvtColor(cv2.imread(os.path.join(ASSETS, name + ".jpg")), cv2.COLOR_BGR2RGB)
+    plate = cv2.cvtColor(cv2.imread(os.path.join(ASSETS, name + ".plate.jpg")), cv2.COLOR_BGR2RGB)
     m = cv2.imread(os.path.join(ASSETS, name + ".mask.png"), 0)
-    # clean plate: balloon removed (only seen in thin slivers the moving balloon uncovers)
-    hole = cv2.dilate((m > 20).astype(np.uint8) * 255, np.ones((25, 25), np.uint8))
-    small = cv2.resize(img, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
-    hs = cv2.resize(hole, (small.shape[1], small.shape[0]), interpolation=cv2.INTER_NEAREST)
-    fill = cv2.inpaint(small, hs, 9, cv2.INPAINT_TELEA)
-    fill = cv2.resize(fill, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_CUBIC)
-    hm = cv2.GaussianBlur(hole, (31, 31), 0)[..., None] / 255.0
-    plate = (img * (1 - hm) + fill * hm).astype(np.uint8)
-    rgba = np.dstack([img, m])
     ys, xs = np.nonzero(m > 128)
-    env_y = ys.min() + (ys.max() - ys.min()) * 0.28          # envelope centre: scale anchor
-    anchor = (float(xs.mean()), float(env_y))
-    return plate, rgba, anchor
+    x0, y0, x1, y1 = max(0, xs.min() - 8), max(0, ys.min() - 8), min(m.shape[1], xs.max() + 9), min(m.shape[0], ys.max() + 9)
+    main = (np.dstack([img, m])[y0:y1, x0:x1].copy(), (x0, y0))
+    anchor = (float(xs.mean()), float(ys.min() + (ys.max() - ys.min()) * 0.28))
+    smalls = []
+    rng = np.random.default_rng(sum(map(ord, name)))
+    wind = MOTION[name][3]
+    for k, info in enumerate(json.load(open(os.path.join(ASSETS, name + ".smalls.json"))), 1):
+        spr = cv2.cvtColor(cv2.imread(os.path.join(ASSETS, "%s.small%d.png" % (name, k)), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA)
+        near = clamp(info["h"] / 260.0, 0.25, 1.0)                 # bigger (nearer) balloons drift farther
+        vx = wind * rng.uniform(0.035, 0.09) * near * (1 if rng.random() > 0.15 else -0.6)
+        vy = -rng.uniform(0.008, 0.035) * near
+        smalls.append((spr, tuple(info["box"][:2]), vx, vy, rng.uniform(0, 6.28), rng.uniform(2.0, 3.4)))
+    return plate, main, anchor, smalls
 
-def warp(src, M, border):
-    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=border)
+def paste_warp(out, rgba, M):
+    """alpha-composite an RGBA sprite into out (float HxWx3) with affine M (sprite px -> frame px)."""
+    h, w = rgba.shape[:2]
+    pts = np.array([[0, 0, 1], [w, 0, 1], [0, h, 1], [w, h, 1]], np.float32) @ M.T
+    bx0, by0 = int(max(0, math.floor(pts[:, 0].min()))), int(max(0, math.floor(pts[:, 1].min())))
+    bx1, by1 = int(min(W, math.ceil(pts[:, 0].max()) + 1)), int(min(H, math.ceil(pts[:, 1].max()) + 1))
+    if bx1 <= bx0 or by1 <= by0: return
+    M2 = M.copy(); M2[0, 2] -= bx0; M2[1, 2] -= by0
+    lay = cv2.warpAffine(rgba, M2, (bx1 - bx0, by1 - by0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(np.float32)
+    a = lay[..., 3:4] / 255.0
+    reg = out[by0:by1, bx0:bx1]
+    out[by0:by1, bx0:bx1] = reg * (1 - a) + lay[..., :3] * a
 
 def scene_frame(name, u, t):
-    plate, rgba, (ax, ay) = scene(name)
+    plate, (mrgba, (mx0, my0)), (ax, ay), smalls = scene(name)
     sh, sw = plate.shape[:2]
     k = W / sw
-    zb = 1.015 + 0.055 * u                                    # slow camera push-in
-    cx = sw / 2 + (ax - sw / 2) * 0.12 * u; cy = sh / 2 + (ay - sh / 2) * 0.10 * u
+    zb = 1.015 + 0.05 * u                                     # slow camera push-in
+    cx = sw / 2 + (ax - sw / 2) * 0.10 * u; cy = sh / 2 + (ay - sh / 2) * 0.08 * u
     half_w, half_h = sw / (2 * zb), sh / (2 * zb)
     cx = clamp(cx, half_w, sw - half_w); cy = clamp(cy, half_h, sh - half_h)
     s = k * zb
-    Mb = np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]])
-    out = warp(plate, Mb, cv2.BORDER_REFLECT).astype(np.float32)
-    # balloon: extra scale about its envelope, gentle rise and bob
-    sb = 1.0 + 0.075 * u
-    dy = -26 * u + 5 * math.sin(t * 2 * math.pi / 2.4)
-    dx = 4 * math.sin(t * 2 * math.pi / 3.1)
-    Mbal = np.float32([[s * sb, 0, W / 2 + s * (ax - sb * ax + dx - cx)],
-                       [0, s * sb, H / 2 + s * (ay - sb * ay + dy - cy)]])
-    lay = warp(rgba, Mbal, cv2.BORDER_CONSTANT).astype(np.float32)
-    a = lay[..., 3:4] / 255.0
-    out = out * (1 - a) + lay[..., :3] * a
+    out = cv2.warpAffine(plate, np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]]), (W, H),
+                         flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    def cam(px, py): return W / 2 + s * (px - cx), H / 2 + s * (py - cy)
+    # small balloons drift with the wind, each on its own path, with a gentle bob
+    for spr, (bx, by), vx, vy, ph, per in smalls:
+        ox = vx * sw * u + 2.5 * math.sin(t * 6.283 / per + ph)
+        oy = vy * sh * u + 3.0 * math.sin(t * 6.283 / (per * 1.3) + ph * 0.7)
+        X, Y = cam(bx + ox, by + oy)
+        paste_warp(out, spr, np.float32([[s, 0, X], [0, s, Y]]))
+    # main balloon: drifts across the sky, nearing or receding, bobbing slightly
+    dxf, dyf, sc_end, _ = MOTION[name]
+    sb = 1.0 + (sc_end - 1.0) * u
+    dx = dxf * sw * u + 5 * math.sin(t * 6.283 / 3.1)
+    dy = dyf * sh * u + 6 * math.sin(t * 6.283 / 2.4)
+    # sprite px p -> source: anchor + sb*(p + origin - anchor) + drift -> camera
+    X0, Y0 = cam(ax + sb * (mx0 - ax) + dx, ay + sb * (my0 - ay) + dy)
+    paste_warp(out, mrgba, np.float32([[s * sb, 0, X0], [0, s * sb, Y0]]))
     return out
 
 # ------------------------------------------------------------------ text
