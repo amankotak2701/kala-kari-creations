@@ -1274,3 +1274,11 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - No sold-out clothing; WELCOME10 and New Year Gift Fest active.
 - All 5 new accessories have full Hindi and Tamil translations.
 - Fixed Hindi title typo: "स्टारफिश पर्ल फ़ोन लैयर्ड" → "स्टारफिश पर्ल फ़ोन लैनयार्ड".
+
+## 2026-12-30 – SEO check
+- Audit: all 112 active products, 30+ collections, 8 pages and 22 articles have SEO titles/descriptions, alt text and no duplicates. Sitemaps include en/hi/ta; hreflang (x-default/en/hi/ta), canonicals, 1 H1 per page and Product/Article/Breadcrumb schema are all present. 3 articles are scheduled (3, 10, 17 Jan 2027).
+- Fixed: the Journal blog SEO title was 84 characters after the theme suffix. It is now "Kala Kari Creations Journal: Craft & Styling Guides" (51; the theme adds no suffix to a title that already contains the shop name).
+- Fixed: Tamil homepage meta title (சிகன்கரி→சிகன்காரி, ஜெய்பூரி→ஜெய்ப்பூரி) and meta description (ஜெய்புரி→ஜெய்ப்பூரி; "கோர்ட்ஸ்" (courts) → கோ-ஆர்ட் செட்கள்).
+- Found (needs theme change, pending owner OK):
+  - Titles show the brand twice ("… | Kala Kari – Kala Kari Creations", 60–78 characters).
+  - /collections/all has the title "Products – Kala Kari Creations" and no meta description.
