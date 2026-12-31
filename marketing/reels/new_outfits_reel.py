@@ -106,6 +106,8 @@ def wood_room(hz):
 
 @lru_cache(None)
 def model_plate(which):
+    if which == 1:   # real photo scene (consistent light, no compositing)
+        return np.array(Image.open(os.path.join(A, "2-denim-paisley-coord-scene.jpg")).convert("RGB"))
     fn = ["1-brown-chanderi-shirt.png", "2-denim-paisley-coord.png"][which]
     rgba = cv2.cvtColor(cv2.imread(os.path.join(A, fn), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA)
     al = rgba[..., 3]; rows = np.where(al.max(1) > 128)[0]
@@ -220,7 +222,8 @@ def label_model1(img, a):
 
 def label_model2(img, a):
     sp = text_sprite("co-ords", "mo700.ttf", 92, (255, 255, 255))
-    paste(img, sp, 600, 150, a)
+    sh = Image.new("RGBA", sp.size, (0, 0, 0, 0)); sh.putalpha(sp.split()[3].point(lambda v: v * 0.35)); sh = sh.filter(ImageFilter.GaussianBlur(9))
+    paste(img, sh, 603, 154, a); paste(img, sp, 600, 150, a)
 
 def offer_text(img, t, t_now, t_big, fade=1.0):
     now = decode_text("Now on", t, t_now)
