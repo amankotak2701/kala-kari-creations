@@ -221,9 +221,9 @@ def label_model1(img, a):
     paste(img, sp, 40, 150, a)
 
 def label_model2(img, a):
-    sp = text_sprite("co-ords", "mo700.ttf", 92, (255, 255, 255))
+    sp = text_sprite("co-ords", "mo700.ttf", 76, (255, 255, 255))
     sh = Image.new("RGBA", sp.size, (0, 0, 0, 0)); sh.putalpha(sp.split()[3].point(lambda v: v * 0.35)); sh = sh.filter(ImageFilter.GaussianBlur(9))
-    paste(img, sh, 603, 154, a); paste(img, sp, 600, 150, a)
+    paste(img, sh, 73, 284, a); paste(img, sp, 70, 280, a)
 
 def offer_text(img, t, t_now, t_big, fade=1.0):
     now = decode_text("Now on", t, t_now)
