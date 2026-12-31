@@ -42,78 +42,118 @@ def text_sprite(s, font, size, fill, alpha=255):
     ImageDraw.Draw(im).text((10 - bb[0], 10 - bb[1]), s, font=f, fill=fill + (alpha,))
     return im
 
-# ------------------------------------------------------------------ backdrops
+# ------------------------------------------------------------------ rooms
+def _noise(shape, seed, sig):
+    return cv2.GaussianBlur(np.random.default_rng(seed).normal(0, 1, shape).astype(np.float32), (0, 0), sig)
+
 @lru_cache(None)
-def studio_wall():
+def studio_room(hz):
+    """warm off-white cyclorama: wall curves softly into the floor at hz."""
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    top = np.array((236, 236, 236), np.float32); bot = np.array((222, 223, 224), np.float32)
-    u = (yy / H)[..., None]; img = top * (1 - u) + bot * u
-    img *= (1 - 0.05 * ((xx - W * 0.42) / W) ** 2)[..., None]
-    fl = H * 0.905                          # sweep: floor slightly brighter, soft horizon
-    k = np.clip((yy - fl) / 60, 0, 1)[..., None]
-    img = img * (1 - k) + np.array((232, 232, 231), np.float32) * k
-    img += np.random.default_rng(1).normal(0, 1.2, (H, W, 1))
+    wall_top = np.array((232, 229, 224), np.float32); wall_low = np.array((224, 220, 214), np.float32)
+    u = np.clip(yy / hz, 0, 1)[..., None]
+    wall = wall_top * (1 - u) + wall_low * u
+    # floor: slightly darker at the cove, brightening toward the camera
+    v = np.clip((yy - hz) / (H - hz), 0, 1)[..., None]
+    floor = np.array((214, 209, 202), np.float32) * (1 - v) + np.array((232, 228, 222), np.float32) * v
+    k = np.clip((yy - (hz - 70)) / 140, 0, 1); k = (k * k * (3 - 2 * k))[..., None]   # soft cove, no hard line
+    img = wall * (1 - k) + floor * k
+    img -= 7 * np.exp(-((yy - hz) / 55) ** 2)[..., None]                               # cove shading
+    img *= (1 - 0.10 * ((xx - W * 0.55) / W) ** 2 - 0.05 * (yy / H) ** 2)[..., None]   # gentle key falloff
+    img += _noise((H, W), 1, 0.8)[..., None] * 1.6
     return np.clip(img, 0, 255).astype(np.uint8)
 
 @lru_cache(None)
-def wood_wall():
+def wood_room(hz):
+    """warm vertical wood panelling, cream skirting, light oak floor in perspective from hz."""
     rng = np.random.default_rng(7)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     img = np.zeros((H, W, 3), np.float32)
-    rail = int(H * 0.60); base = int(H * 0.935)
-    # vertical planks above the rail
-    pw = 150; x = -40
+    sk = 34                                   # skirting height
+    top = hz - sk
+    x = -60
     while x < W:
-        w = pw + rng.integers(-20, 21)
-        hue = rng.uniform(-1, 1)
-        c = np.array((150 + 12 * hue, 94 + 8 * hue, 58 + 5 * hue), np.float32)
-        sl = slice(max(0, x), min(W, x + w))
-        xs = xx[:rail, sl]; ys = yy[:rail, sl]
-        wav = np.sin((xs - x) / w * 6.28 * rng.uniform(1.5, 3) + np.sin(ys / rng.uniform(140, 260)) * rng.uniform(1.5, 3.5))
-        fine = np.sin((xs - x) * rng.uniform(0.6, 1.1) + np.sin(ys / 90) * 2.5)
-        shade = 1 + 0.06 * wav + 0.03 * fine
-        img[:rail, sl] = c * shade[..., None]
-        img[:rail, max(0, x):max(0, x) + 2] *= 0.55           # plank gaps
+        w = 168 + int(rng.integers(-18, 19)); hue = rng.uniform(-1, 1)
+        c = np.array((146 + 10 * hue, 90 + 7 * hue, 55 + 5 * hue), np.float32)
+        x0, x1 = max(0, x), min(W, x + w)
+        xs = xx[:top, x0:x1] - x; ys = yy[:top, x0:x1]
+        f1, f2 = rng.uniform(1.4, 2.6), rng.uniform(150, 260)
+        grain = np.sin(xs / w * 6.283 * f1 + np.sin(ys / f2 + hue * 3) * 2.2) * 0.045 \
+              + np.sin(xs * 0.9 + np.sin(ys / 70) * 2.0) * 0.018
+        img[:top, x0:x1] = c * (1 + grain)[..., None]
+        img[:top, x0:x0 + 3] *= 0.62                       # v-groove
+        img[:top, x0 + 3:x0 + 5] *= 1.06
         x += w
-    # lower wainscot: horizontal grain, a touch darker
-    ys = yy[rail:base]; xs = xx[rail:base]
-    wav = np.sin(ys / 9 + np.sin(xs / 210) * 3) * 0.08 + np.sin(ys / 3.1 + xs / 400) * 0.04
-    img[rail:base] = np.array((128, 78, 46), np.float32) * (1 + 0.7 * wav)[..., None]
-    for k in range(1, 4):
-        x0 = int(W * k / 4); img[rail + 40:base - 30, x0:x0 + 3] *= 0.6
-    # cream chair rail and skirting
-    img[rail - 18:rail + 10] = np.array((228, 220, 204), np.float32); img[rail + 10:rail + 16] = np.array((120, 70, 34), np.float32)
-    img[base:] = np.array((206, 198, 186), np.float32)
-    img[base:base + 6] = np.array((235, 230, 220), np.float32)
-    img += rng.normal(0, 2.0, (H, W, 1))
-    # soft key light from the left, gentle falloff to the right
-    img *= (1.08 - 0.22 * (xx / W))[..., None]
-    img = cv2.GaussianBlur(np.clip(img, 0, 255).astype(np.uint8), (0, 0), 1.2)
-    return img
+    img[:top] *= (1 + _noise((top, W), 3, 18)[..., None] * 0.05)
+    img[top:hz] = np.array((226, 218, 204), np.float32)    # skirting
+    img[top:top + 3] = np.array((240, 234, 222), np.float32); img[hz - 3:hz] = np.array((150, 140, 126), np.float32)
+    # matte warm microcement floor with a faint, blurred reflection of the panelling
+    fh = H - hz
+    yy_f = yy[hz:]; d = np.clip((yy_f - hz) / fh, 0, 1)
+    floor = np.array((206, 190, 170), np.float32) * (0.88 + 0.12 * d)[..., None]
+    mott = _noise((fh, W), 11, 40) * 0.035 + _noise((fh, W), 12, 9) * 0.015 + _noise((fh, W), 13, 1.2) * 0.012
+    floor *= (1 + mott)[..., None]
+    refl = img[max(0, top - fh):top][::-1]
+    if refl.shape[0] < fh: refl = np.vstack([refl, np.repeat(refl[-1:], fh - refl.shape[0], 0)])
+    refl = cv2.GaussianBlur(refl, (0, 0), 16)
+    rk = (0.10 * np.exp(-d * 4))[..., None]
+    floor = floor * (1 - rk) + refl * rk
+    img[hz:] = floor
+    img[hz:hz + 22] *= np.linspace(0.78, 1, 22)[:, None, None]   # occlusion where floor meets skirting
+    img *= (1.06 - 0.16 * (xx / W))[..., None]                   # window light from the left
+    img += _noise((H, W), 9, 0.7)[..., None] * 1.8
+    return np.clip(img, 0, 255).astype(np.uint8)
 
 @lru_cache(None)
 def model_plate(which):
-    bg = studio_wall() if which == 0 else wood_wall()
     fn = ["1-brown-chanderi-shirt.png", "2-denim-paisley-coord.png"][which]
     rgba = cv2.cvtColor(cv2.imread(os.path.join(A, fn), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA)
-    top_y, foot_y, cx = (0.045, 0.955, 0.54) if which == 0 else (0.05, 0.96, 0.44)
-    k = (foot_y - top_y) * H / rgba.shape[0]
+    al = rgba[..., 3]; rows = np.where(al.max(1) > 128)[0]
+    rgba = rgba[rows.min():rows.max() + 1]                     # tight crop: bottom row = soles
+    top_y, sole_y, cx = (0.05, 0.925, 0.54) if which == 0 else (0.055, 0.93, 0.45)
+    k = (sole_y - top_y) * H / rgba.shape[0]
     rgba = cv2.resize(rgba, (int(rgba.shape[1] * k), int(rgba.shape[0] * k)), interpolation=cv2.INTER_AREA)
-    mh, mw = rgba.shape[:2]; x0 = int(cx * W - mw / 2); y0 = int(top_y * H)
-    out = bg.astype(np.float32)
-    a = np.zeros((H, W), np.float32)
-    ys, xs = slice(max(0, y0), min(H, y0 + mh)), slice(max(0, x0), min(W, x0 + mw))
-    a[ys, xs] = rgba[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0, 3] / 255.0
-    col = np.zeros((H, W, 3), np.float32); col[ys, xs] = rgba[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0, :3]
-    # soft wall shadow (light from front-left) and contact shadow at the feet
-    sh = np.roll(np.roll(a, 26, 1), 10, 0); sh = cv2.GaussianBlur(sh, (0, 0), 28) * (0.20 if which == 0 else 0.30)
-    contact = np.zeros((H, W), np.float32)
-    cv2.ellipse(contact, (int(cx * W) + 10, int(foot_y * H) - 6), (int(mw * 0.42), 22), 0, 0, 360, 1, -1)
-    contact = cv2.GaussianBlur(contact, (0, 0), 14) * 0.38
-    dark = np.clip(sh + contact, 0, 0.6)[..., None]
-    out = out * (1 - dark) + np.array((40, 30, 25)) * dark
+    mh, mw = rgba.shape[:2]; x0 = int(cx * W - mw / 2); y0 = int(top_y * H); sole = y0 + mh
+    hz = sole - (215 if which == 0 else 250)                    # floor line well behind the feet
+    bg = (studio_room(hz) if which == 0 else wood_room(hz)).astype(np.float32)
+
+    a = np.zeros((H, W), np.float32); col = np.zeros((H, W, 3), np.float32)
+    ys, xs = slice(max(0, y0), min(H, sole)), slice(max(0, x0), min(W, x0 + mw))
+    sub = rgba[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0]
+    a[ys, xs] = sub[..., 3] / 255.0; col[ys, xs] = sub[..., :3]
+
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    feet = a * (yy > sole - mh * 0.06)                           # just the feet / sandals
+    # 1) contact occlusion right under the soles
+    c1 = cv2.GaussianBlur(np.roll(feet, 3, 0), (0, 0), 4) * (0.85 if which == 0 else 0.95)
+    c2 = cv2.GaussianBlur(np.roll(feet, 6, 0), (0, 0), 12) * 0.45
+    # 2) soft cast shadow on the floor: feet-to-knee silhouette flattened back and to the right
+    leg = a * (yy > sole - mh * 0.30)
+    lh = int(mh * 0.30); band = leg[sole - lh:sole]
+    flat = cv2.resize(band[::-1], (W, max(2, int(lh * 0.16))), interpolation=cv2.INTER_AREA)
+    cast = np.zeros((H, W), np.float32); fh = flat.shape[0]
+    cast[sole - fh:sole] = flat[::-1]
+    M = np.float32([[1, 0.9, 0], [0, 1, 0]]); M[0, 2] = -0.9 * sole           # shear: shadow falls to the right
+    cast = cv2.warpAffine(cast, M, (W, H))
+    cast = cv2.GaussianBlur(cast, (0, 0), 14) * 0.32
+    # 3) broad ambient pool under the figure
+    pool = np.zeros((H, W), np.float32)
+    cv2.ellipse(pool, (int(cx * W) + 12, sole - 4), (int(mw * 0.36), 16), 0, 0, 360, 1, -1)
+    pool = cv2.GaussianBlur(pool, (0, 0), 22) * (0.22 if which == 0 else 0.30)
+    floor_only = np.clip((yy - (hz - 40)) / 80, 0, 1)
+    dark = np.clip(c1 + c2 + (cast + pool) * floor_only, 0, 0.82)
+    # 4) faint shadow on the wall behind (person standing ~1 m from it), wall only
+    wall_sh = cv2.GaussianBlur(np.roll(np.roll(a, 34, 1), -6, 0), (0, 0), 40) * (0.10 if which == 0 else 0.16) * (1 - floor_only)
+    dark = np.clip(dark + wall_sh, 0, 0.85)[..., None]
+    tint = np.array((58, 44, 34), np.float32)                     # warm shadow colour, matches the sunlit photos
+    out = bg * (1 - dark) + tint * dark
+    # light wrap: let the background glow just touch the model's edge so she sits in the room
+    edge = np.clip(cv2.GaussianBlur(a, (0, 0), 3) - a, 0, 1)
     out = out * (1 - a[..., None]) + col * a[..., None]
+    glow = cv2.GaussianBlur(bg, (0, 0), 6)
+    out = out * (1 - edge[..., None] * 0.25) + glow * edge[..., None] * 0.25
     return np.clip(out, 0, 255).astype(np.uint8)
+
 
 # ------------------------------------------------------------------ elevator doors
 @lru_cache(None)
