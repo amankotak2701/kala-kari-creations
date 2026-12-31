@@ -596,3 +596,30 @@ From our hand-printed chanderi shirt with coin details to the denim paisley embr
 📞 WhatsApp: +91 94081 14592
 
 #KalaKariCreations #NewOutfits #GiftFest #CoordSet #DenimCoord #ChanderiShirt #HandBlockPrint #TopsAndTunics #EthnicWear #IndianWear #ShopSmall #NewYearShopping
+
+---
+
+## "Pick your Long weekend VIBES" reel
+
+File: `kalakari-reel-long-weekend.mp4` (8.9 s, 1080x1920). Script: `long_weekend_reel.py`. Music: `music/long-weekend.m4a` (the reference reel's audio).
+
+Accordion colour panels, same layout and motion as the reference: Navy Floral Print Jaipuri Cotton Co-Ord Set (blue), Teal Botanical Print Jaipuri Cotton Co-Ord Set (teal), Off-White Deer-Motif Co-Ord Set (sand). None had appeared in earlier reels. Ends on the Kala Kari logo card.
+
+### Caption
+
+A long weekend, dressed in colours worth slowing down for 💙💚🤍
+
+Pick your mood, pick your fit:
+💙 Navy Floral Print Jaipuri Co-ord Set, for easy city strolls
+💚 Teal Botanical Print Co-ord Set, for garden brunches
+🤍 Off-White Deer-Motif Co-ord Set, for slow sunny mornings
+
+Which vibe are you picking this New Year weekend? Tell us below 👇
+
+🎁 Gift Fest: FREE lanyard on orders above ₹2,000 (till 31 Jan)
+💸 Use code WELCOME10 for 10% off on orders above ₹799
+
+🛍️ Shop now: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+#KalaKariCreations #LongWeekend #PickYourVibe #CoordSet #JaipuriCotton #HandBlockPrint #NewYearWeekend #EthnicWear #CottonCoords #ShopSmall #GiftFest
