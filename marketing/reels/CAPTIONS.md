@@ -623,3 +623,24 @@ Which vibe are you picking this New Year weekend? Tell us below 👇
 📞 WhatsApp: +91 94081 14592
 
 #KalaKariCreations #LongWeekend #PickYourVibe #CoordSet #JaipuriCotton #HandBlockPrint #NewYearWeekend #EthnicWear #CottonCoords #ShopSmall #GiftFest
+
+---
+
+## "Rare Threads, Rare Finds" post (denim balloon sleeve top)
+
+File: `posts/kalakari-post-rare-finds-denim.jpg` (1080x1350). Script: `posts/rare_finds_denim_post.py`.
+
+Hang-tag layout: close-up of the Denim Floral Embroidered Balloon Sleeve Top, two hanging tags with full-length and back views, headline and logo.
+
+### Caption
+
+Rare threads, rare finds 🤍💙
+
+Soft denim, hand-embroidered florals, gathered yoke and dreamy balloon sleeves. Our Denim Floral Embroidered Balloon Sleeve Top is the everyday piece that never feels everyday ✨
+
+Pair it with white pants for brunch, or with denims for a tonal look.
+
+🛍️ Shop now: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+#KalaKariCreations #RareFinds #DenimTop #HandEmbroidered #BalloonSleeves #EmbroideredDenim #EthnicFusion #EverydayStyle #IndianFashion #ShopSmall
