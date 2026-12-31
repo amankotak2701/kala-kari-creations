@@ -1287,3 +1287,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - /collections/all gets its own title and meta description in en/hi/ta ("Shop All Handcrafted Ethnic Wear | Kala Kari"; was "Products – Kala Kari Creations" with no description). Its breadcrumb name is "Shop All".
   - og:title, og:description and twitter tags follow the same values.
   - Preview checked on 16 URLs across 3 languages (incl. page 2, cart, search): no Liquid errors; all titles ≤62 characters.
+
+## 2026-12-31 – SEO check (after titles fix)
+- Good: page weight ~100–115 KB compressed, images lazy-loaded except the first screen, Search Console verified, Google Analytics present, Article schema has dates and image, sitemaps/hreflang fine.
+- Tamil meta titles/descriptions run long in characters (Tamil script). Left as is: Google cuts by width and Tamil search volume is small.
+- Found (theme change, pending owner OK):
+  - Product markup has no shippingDetails (₹99 / ₹199 under ₹500, dispatch 1–3 days, delivery 2–10 days, India only) and no return policy. Policy is size exchange only, no refunds, so Google would show it as "no returns".
+  - Article author is typed as Person with the brand name; should be Organization.
