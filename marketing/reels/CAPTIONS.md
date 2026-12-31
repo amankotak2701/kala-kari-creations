@@ -574,3 +574,25 @@ Handcrafted Jaipuri suits, chikankari kurtis, co-ord sets & more are ready for t
 *Free lanyard valid till 31 Jan on orders above ₹2,000. WELCOME10 valid on orders above ₹799.
 
 #KalaKariCreations #GiftFest #NowBoarding #FreeGift #WELCOME10 #JaipuriSuits #ChikankariKurti #CoordSets #EthnicWear #ShopNow #NewYearSale #ShopSmall
+
+---
+
+## "New outfits" elevator reel
+
+File: `kalakari-reel-new-outfits.mp4` (17.7 s, 1080x1920). Script: `new_outfits_reel.py`. Music: `music/new-outfits.m4a` (the reference reel's audio).
+
+Same structure and timing as the reference: elevator doors open, then the Tops & Tunics look (Brown Hand-Printed Chanderi Shirt with Coin Details), then a crossfade to the co-ords look (Denim Paisley Embroidered Co-ord Set) with "Now on / Gift Fest", then the white end card "Find what speaks to your style. Shop the New Year Gift Fest." and the logo. Both products had not appeared in earlier reels.
+
+### Caption
+
+New outfits? Already thinking about them 👀✨
+
+From our hand-printed chanderi shirt with coin details to the denim paisley embroidered co-ord set, there's a style that speaks to you at Kala Kari Creations 🤎💙
+
+🎁 New Year Gift Fest: FREE lanyard on orders above ₹2,000 (till 31 Jan)
+💸 Use code WELCOME10 for 10% off on orders above ₹799
+
+🛍️ Shop now: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+#KalaKariCreations #NewOutfits #GiftFest #CoordSet #DenimCoord #ChanderiShirt #HandBlockPrint #TopsAndTunics #EthnicWear #IndianWear #ShopSmall #NewYearShopping
