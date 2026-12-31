@@ -644,3 +644,27 @@ Pair it with white pants for brunch, or with denims for a tonal look.
 📞 WhatsApp: +91 94081 14592
 
 #KalaKariCreations #RareFinds #DenimTop #HandEmbroidered #BalloonSleeves #EmbroideredDenim #EthnicFusion #EverydayStyle #IndianFashion #ShopSmall
+
+---
+
+## "A few wardrobe resolutions" carousel (6 slides)
+
+Files: `posts/wardrobe-resolutions/kalakari-wardrobe-resolutions-1..6.jpg` (1080x1440). Script: `posts/wardrobe_resolutions_post.py`.
+
+Uses the reference illustrations sent by the merchant (from @pironi.official): original text and app icons removed, backdrop recoloured to Kala Kari maroon, new lines and logo in Kala Kari type. Caption credits the illustrations.
+
+### Caption
+
+Our little wardrobe resolutions for 2027, because getting dressed should always feel like *you* 🤍
+
+Which one are you keeping this year? Tell us 1–6 in the comments 👇
+
+🎁 Gift Fest: FREE lanyard on orders above ₹2,000 (till 31 Jan)
+💸 Use code WELCOME10 for 10% off on orders above ₹799
+
+🛍️ Shop handcrafted styles: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+Illustrations: @pironi.official
+
+#KalaKariCreations #WardrobeResolutions #NewYear2027 #StyleResolutions #NewYearNewStyle #EthnicWear #IllustratedFashion #ShopSmall
