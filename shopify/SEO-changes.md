@@ -1307,3 +1307,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - No sold-out clothing; 112 active products, 1 draft (lime green ikat, drafted on purpose); both offers active.
 - Housekeeping for the owner: 14 themes in the store (Shopify's limit is 20). 12 old unpublished copies can be deleted in Online Store → Themes. I can't delete themes. Suggest keeping the live theme plus "Kala Kari - SEO Titles" as a backup.
 - Owner deleted the 12 old theme copies. Store now has 2 themes: "Kala Kari - Shipping & Returns Data" (live) and "Kala Kari - SEO Titles" (backup).
+- SEO check: all collections, pages and articles have complete, up-to-date Hindi/Tamil translations. Policies, menus and shop text have no brand-name slips.
+- Fixed Journal blog translations (missed in the earlier brand fix):
+  - Hindi blog name "कलाकारी जर्नल" → "Kala Kari जर्नल".
+  - Hindi/Tamil SEO titles were outdated after the English title change; now "Kala Kari Creations जर्नल: शिल्प और स्टाइलिंग गाइड्स" / "Kala Kari Creations இதழ்: கைவினை & ஸ்டைலிங் வழிகாட்டிகள்".
+  - Tamil description: ஜெய்புரி → ஜெய்ப்பூரி.
