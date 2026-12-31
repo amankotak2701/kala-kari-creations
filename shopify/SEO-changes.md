@@ -1301,3 +1301,8 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
     - All values come from the published Shipping and Refund policies.
   - sections/main-blog-post.liquid: Article author changed from Person to Organization "Kala Kari Creations".
   - Preview: all JSON-LD parses on home, product (en/hi), collection, article (en/ta) and FAQ; no Liquid errors.
+
+## 2026-12-31 – Site check
+- 12 key pages × 3 languages: all 200, no Liquid errors or missing translations. All 152 homepage links resolve (only /checkout redirects, as expected).
+- No sold-out clothing; 112 active products, 1 draft (lime green ikat, drafted on purpose); both offers active.
+- Housekeeping for the owner: 14 themes in the store (Shopify's limit is 20). 12 old unpublished copies can be deleted in Online Store → Themes. I can't delete themes. Suggest keeping the live theme plus "Kala Kari - SEO Titles" as a backup.
