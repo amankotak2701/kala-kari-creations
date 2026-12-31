@@ -1294,3 +1294,10 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
 - Found (theme change, pending owner OK):
   - Product markup has no shippingDetails (₹99 / ₹199 under ₹500, dispatch 1–3 days, delivery 2–10 days, India only) and no return policy. Policy is size exchange only, no refunds, so Google would show it as "no returns".
   - Article author is typed as Person with the brand name; should be Organization.
+- Shipping & returns data in duplicate theme "Kala Kari - Shipping & Returns Data" (139752440016, unpublished; owner to publish):
+  - snippets/meta-tags.liquid: the OnlineStore schema now has hasMerchantReturnPolicy and hasShippingService.
+    - Returns: 3-day window, size exchange (ExchangeRefund), ₹99 exchange fee, link to /policies/refund-policy.
+    - Shipping: India only; ₹99 on orders ₹500+, ₹199 under ₹500; handling 1–3 days; transit 2–10 days.
+    - All values come from the published Shipping and Refund policies.
+  - sections/main-blog-post.liquid: Article author changed from Person to Organization "Kala Kari Creations".
+  - Preview: all JSON-LD parses on home, product (en/hi), collection, article (en/ta) and FAQ; no Liquid errors.
