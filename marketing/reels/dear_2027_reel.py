@@ -204,7 +204,7 @@ def card_base():
     pc = (int(CW_ * 0.755), int(CH_ * 0.185)); r = 56
     d.ellipse((pc[0] - r, pc[1] - r, pc[0] + r, pc[1] + r), outline=INK, width=3)
     d.text((pc[0], pc[1] - 20), "JAN", font=F("cinzel600.ttf", 24), fill=INK, anchor="mm")
-    d.text((pc[0], pc[1] + 14), "1 \u00b7 2027", font=F("cg700.ttf", 28), fill=INK, anchor="mm")
+    d.text((pc[0], pc[1] + 14), "28 \u00b7 2027", font=F("cg700.ttf", 24), fill=INK, anchor="mm")
     for k in range(4):
         y = pc[1] - 30 + k * 20; pts = [(pc[0] - r - 150 + x, y + 6 * math.sin(x / 11)) for x in range(0, 150, 3)]
         d.line(pts, fill=INK, width=3)
