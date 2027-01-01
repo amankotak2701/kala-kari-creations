@@ -1,6 +1,6 @@
 // ---- Ninni Aa Gayi / Hindi Lullaby (1 hour). Song scenes: all motion periodic in HND/20 so the 260.4 s song loops seamlessly.
 // Music-box scenes: 12 s loops (ph from bs_extra.js).
-const HND=260.4,HNP=HND/20;const hph=(t,k=1)=>TAU*t*k/HNP;
+const HND=260.4;let HNP=HND/20;const hph=(t,k=1)=>TAU*t*k/HNP;
 const HNC0=[[0.6,3.2,'निन्नी आ गई'],[3.2,6.5,'आँखें बंद करो'],[9,12,'निन्नी आ गई'],[12,15,'आँखें बंद करो'],[15,18.3,'चंदा मामा आए'],[18.3,22.2,'सपने सुंदर'],
  [22.5,27,'बेबी सो भी जाओ'],[27,30,'तारे नीचे आए'],[30.5,33.2,'चम चम चम ✨'],[33.2,36.4,'Teddy बोले come come come'],[36.4,39.4,'Soft pillow पे head रखो'],[39.4,42.4,'मम्मा की गोदी में सो'],
  [42.4,45.3,'टिक टिक टिक टिक'],[45.3,51,'चिड़िया रानी भी सोई'],[51,56.5,'बेबी भी अब सो जाए'],
@@ -141,7 +141,13 @@ function hnRooftop(t){const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0
   g.save();g.translate(-20,-70);ell(0,0,28,26,'#FCD9A8');g.fillStyle='#1F2937';ell(-26,10,8,24,'#1F2937');ell(26,10,8,24,'#1F2937');ell(0,-16,30,14,'#1F2937');closedEye(-10,2,5,'#1F2937');closedEye(10,2,5,'#1F2937');ell(0,16,5,3,'#E11D48');rr(-24,24,48,50,14,'#F97316');g.restore();
   g.restore();zz(860,700,t,1)}
 const HNMB={hnmb0:['♪ चंदा मामा लोरी · Chanda Mama Lori',hnPalace],hnmb1:['♪ नन्हा हाथी लोरी · Little Elephant Lori',hnBanyan],hnmb2:['♪ तारों की लोरी · Lori of the Stars',hnMango],hnmb3:['♪ नदिया की लोरी · River Lori',hnRiver],hnmb4:['♪ गुड़िया की लोरी · Little Doll Lori',hnRooftop]};
+// v2 (all-original loris, no title card, calm from the first frame): hv0..hv5, 12 s loops
+const HV={hv0:['♪ झूला लोरी · Jhoola Lori',t=>hnJhoola(t)],hv1:['♪ चंदा मामा लोरी · Chanda Mama Lori',t=>hnPalace(t)],hv2:['♪ नदिया की लोरी · River Lori',t=>hnRiver(t)],
+  hv3:['♪ नन्हा हाथी लोरी · Little Elephant Lori',t=>hnBanyan(t)],hv4:['♪ गुड़िया की लोरी · Little Doll Lori',t=>hnRooftop(t)],hv5:['♪ तारों की लोरी · Lori of the Stars',t=>hnMango(t)]};
 window.draw=function(t){g.setTransform(1,0,0,1,0,0);const m=window.LMODE;
+  if(HV[m]){HNP=12;HV[m][1](t);hnCorner();hnLabel(HV[m][0]);return}
+  if(m==='hvoutro'){HNP=12;hnLotus(t);g.fillStyle='rgba(10,10,40,.5)';g.fillRect(0,0,W,H);popcornLogo(W/2,220,.4,0);title3d('शुभ रात्रि',W/2,480,150,'#FDE68A','#F59E0B',26,'#7C2D12');txt('Sweet dreams · A Popcorn Productions video',W/2,660,50,'#FFF7ED',null);return}
+  if(m==='hvthumbA'||m==='hvthumbB'){HNP=12;hvThumb(m);return}
   if(m==='hn0'){hnJhoola(t);hnCorner();hnCaption(t)}
   else if(m==='hn1'){hnLotus(t);hnCorner();hnCaption(t)}
   else if(HNMB[m]){HNMB[m][1](t);hnCorner();hnLabel(HNMB[m][0])}
@@ -155,3 +161,11 @@ function hnThumb(m){if(m==='hnthumbA'){g.save();g.translate(W/2,H/2);g.scale(1.1
     g.save();g.translate(300,900);g.rotate(.06);rr(-240,-56,480,112,56,'#FDE047');txt('Baby Sleep 🌙',0,4,64,'#7C2D12',null);g.restore()}
   else{hnLotus(4);const sh=g.createLinearGradient(1920,0,900,0);sh.addColorStop(0,'rgba(5,10,40,.85)');sh.addColorStop(1,'rgba(5,10,40,0)');g.fillStyle=sh;g.fillRect(900,0,1020,H);
     popcornLogo(150,130,.28,0);title3d('हिंदी लोरी',1430,330,150,'#FDE68A','#F59E0B',24,'#7C2D12');title3d('BABY SLEEP',1430,500,100,'#BFDBFE','#3B82F6',20,'#172554');g.save();g.translate(1430,660);rr(-200,-56,400,112,56,'#DB2777');g.lineWidth=6;g.strokeStyle='#fff';g.stroke();txt('1 HOUR 💤',0,4,64,'#fff',null);g.restore()}}
+
+function hvThumb(m){if(m==='hvthumbA'){hnPalace(2);const sh=g.createLinearGradient(W,0,700,0);sh.addColorStop(0,'rgba(20,5,35,.9)');sh.addColorStop(1,'rgba(20,5,35,0)');g.fillStyle=sh;g.fillRect(700,0,1220,H);
+    g.save();g.translate(1380,330);g.scale(1.5,1.5);g.translate(-1380,-330);chandaMama(1380,330,150);g.restore();
+    title3d('हिंदी लोरी',1400,640,170,'#FDE68A','#F59E0B',26,'#7C2D12');txt('बाँसुरी · Bansuri Lullaby',1400,790,64,'#FFF7ED',null);
+    g.save();g.translate(1400,930);rr(-210,-58,420,116,58,'#DB2777');g.lineWidth=6;g.strokeStyle='#fff';g.stroke();txt('1 HOUR 💤',0,4,66,'#fff',null);g.restore();popcornLogo(150,130,.28,0)}
+  else{hnRiver(3);const sh=g.createLinearGradient(0,H,0,420);sh.addColorStop(0,'rgba(10,8,40,.9)');sh.addColorStop(1,'rgba(10,8,40,0)');g.fillStyle=sh;g.fillRect(0,420,W,660);
+    title3d('सुकून भरी लोरी',W/2,160,140,'#FDE68A','#F59E0B',24,'#7C2D12');txt('Soft Hindi Lullaby for Baby Sleep',W/2,300,60,'#FFF7ED',null);
+    g.save();g.translate(W/2,990);rr(-220,-56,440,112,56,'#DB2777');g.lineWidth=6;g.strokeStyle='#fff';g.stroke();txt('1 HOUR 💤',0,4,64,'#fff',null);g.restore();popcornLogo(150,130,.28,0)}}

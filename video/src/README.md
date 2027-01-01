@@ -380,3 +380,8 @@ public-domain text. All park scenes use a 1.35x camera zoom.
 - Five **original** instrumental loris (`hn_mb.py`): Chanda Mama Lori (`hchanda`), River Lori (`hnadiya`, Yaman-style), Little Elephant Lori (`hhaathi`), Little Doll Lori (`hgudiya`), Lori of the Stars (`htaare`), with a bansuri-like flute, music box and soft tanpura drone.
 - Scenes (`hn_extra.js`): song scenes (cloth jhoola in a diya-lit courtyard; baby on a lotus leaf) are rendered for the full 260.4 s; lori scenes are 12 s loops (peacock on a palace jharokha, bunny in a boat by the river ghats, baby elephant under a banyan, baby and rag doll on a rooftop charpai, parrots in a mango tree).
 - Build: `bash build_hn.sh`, render with `hnrender.js`, `python hn_compose_audio.py`, `bash hn_compose.sh`.
+
+## Hindi Lori v2 – 1 hour (hindi-lori-1-hour-v2.mp4)
+- Why: v1 averaged 57 s per view (710 of 957 views on upload day, then ~10/day). It opened with a 4 s title card and the sung, rhythmic "Ninni Aa Gayi".
+- v2 is calm from the first frame: no title card, no sung song. Six **original** loris (`hn_mb.py`): Jhoola Lori (`hjhoola`, new, opens the video), Chanda Mama, River, Little Elephant, Little Doll, Lori of the Stars. Scenes are modes `hv0..hv5` in `hn_extra.js` (12 s loops); `hvoutro` is a quiet 8 s "शुभ रात्रि" card; thumbnails `hvthumbA/B`.
+- Build: `bash build_hr_base.sh` (recreates hr.html from anim.html), `bash build_hn.sh`, render with `hnrender.js` (lullrender.js pointed at hn.html), `python hn2_compose_audio.py <dir>`, `bash hn2_compose.sh <dir> out.mp4`.
