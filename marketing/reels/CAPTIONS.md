@@ -668,3 +668,32 @@ Which one are you keeping this year? Tell us 1–6 in the comments 👇
 Illustrations: @pironi.official
 
 #KalaKariCreations #WardrobeResolutions #NewYear2027 #StyleResolutions #NewYearNewStyle #EthnicWear #IllustratedFashion #ShopSmall
+
+---
+
+## "Dear 2027" wish-letter reel
+
+File: `kalakari-reel-dear-2027.mp4` (15 s, 1080x1920). Script: `dear_2027_reel.py`. Music: `music/dear-2027.m4a` (the reference reel's audio).
+
+Maroon backdrop, ivory envelope with a KK wax seal, five outfit polaroids (palm print co-ord, grey silk mirror-work kurti, olive geometric co-ord, black lace-trim co-ord, coffee tulip pintuck tunic), a Kala Kari postcard with the wishes written line by line, polaroids flying back into the envelope, seal stamped, "Happy New Year".
+
+### Caption
+
+Dear 2027, we have a few fashion wishes 💌
+
+✨ More handcrafted favourites
+✨ Fewer 'nothing to wear' days
+✨ New prints to fall in love with
+✨ Colours that feel like you
+✨ An outfit for every mood
+✨ A little more Kala Kari every day
+
+Here's to a beautifully dressed new year with Kala Kari Creations 🤍 What's on your 2027 wishlist? Tell us below 👇
+
+🎁 Gift Fest: FREE lanyard on orders above ₹2,000 (till 31 Jan)
+💸 Use code WELCOME10 for 10% off on orders above ₹799
+
+🛍️ Shop now: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+#KalaKariCreations #Dear2027 #HappyNewYear #NewYear2027 #FashionWishlist #HandBlockPrint #JaipuriCotton #CoordSet #EthnicWear #ShopSmall
