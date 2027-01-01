@@ -697,3 +697,25 @@ Sealed with love, sent your way 🤍 Which wish are you ticking off first?
 📞 WhatsApp: +91 94081 14592
 
 #KalaKariCreations #Dear2027 #FashionWishlist #GiftFest #LastChance #HandBlockPrint #JaipuriCotton #CoordSet #EthnicWear #ShopSmall
+
+---
+
+## Gift Fest "last call" receipt reel (posting 30 Jan 2027)
+
+File: `kalakari-reel-gift-fest-last-call.mp4` (7.4 s, 1080x1920). Script: `gift_fest_last_call_reel.py`. Music: `music/gift-fest-last-call.m4a` (the reference reel's audio).
+
+A wall printer on a maroon wall prints a long slip: The New Year GIFT FEST · FREE LANYARD on orders above ₹2,000 · + extra 10% off with WELCOME10 above ₹799 · ENDS TOMORROW. A maroon rubber stamp stamps "LAST CHANCE · ENDS 31 JAN", then a Kala Kari end card.
+
+### Caption
+
+🚨 Last call, lovelies! Our New Year Gift Fest ends TOMORROW 🚨
+
+🎁 FREE lanyard on every order above ₹2,000
+💸 Plus an extra 10% off with code WELCOME10 (orders above ₹799)
+
+Both work together, so this is the best time to grab that co-ord, kurti or suit sitting in your cart 🛍️ Offer ends 31 Jan at midnight, no extensions ⏳
+
+🛍️ Shop now: www.kalakaricreations.com (link in bio)
+📞 WhatsApp: +91 94081 14592
+
+#KalaKariCreations #GiftFest #LastChance #EndsTomorrow #FreeGift #JaipuriCotton #HandBlockPrint #CoordSet #EthnicWear #ShopSmall
