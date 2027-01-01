@@ -671,15 +671,15 @@ Illustrations: @pironi.official
 
 ---
 
-## "Dear 2027" wish-letter reel
+## "Dear 2027" wish-letter reel (posting 28 Jan 2027)
 
 File: `kalakari-reel-dear-2027.mp4` (15 s, 1080x1920). Script: `dear_2027_reel.py`. Music: `music/dear-2027.m4a` (the reference reel's audio).
 
-Maroon backdrop, ivory envelope with a KK wax seal, five outfit polaroids (palm print co-ord, grey silk mirror-work kurti, olive geometric co-ord, black lace-trim co-ord, coffee tulip pintuck tunic), a Kala Kari postcard with the wishes written line by line, polaroids flying back into the envelope, seal stamped, "Happy New Year".
+Maroon backdrop, ivory envelope with a KK wax seal, five outfit polaroids (palm print co-ord, grey silk mirror-work kurti, olive geometric co-ord, black lace-trim co-ord, coffee tulip pintuck tunic), a Kala Kari postcard postmarked JAN 28 2027 with the wishes written line by line, polaroids flying back into the envelope, seal stamped, "Here's to 2027" sign-off.
 
 ### Caption
 
-Dear 2027, we have a few fashion wishes 💌
+Dear 2027, one month in and our fashion wishes are still going strong 💌
 
 ✨ More handcrafted favourites
 ✨ Fewer 'nothing to wear' days
@@ -688,12 +688,12 @@ Dear 2027, we have a few fashion wishes 💌
 ✨ An outfit for every mood
 ✨ A little more Kala Kari every day
 
-Here's to a beautifully dressed new year with Kala Kari Creations 🤍 What's on your 2027 wishlist? Tell us below 👇
+Sealed with love, sent your way 🤍 Which wish are you ticking off first?
 
-🎁 Gift Fest: FREE lanyard on orders above ₹2,000 (till 31 Jan)
+⏳ Last 3 days of our Gift Fest: FREE lanyard on orders above ₹2,000 (ends 31 Jan)
 💸 Use code WELCOME10 for 10% off on orders above ₹799
 
 🛍️ Shop now: www.kalakaricreations.com (link in bio)
 📞 WhatsApp: +91 94081 14592
 
-#KalaKariCreations #Dear2027 #HappyNewYear #NewYear2027 #FashionWishlist #HandBlockPrint #JaipuriCotton #CoordSet #EthnicWear #ShopSmall
+#KalaKariCreations #Dear2027 #FashionWishlist #GiftFest #LastChance #HandBlockPrint #JaipuriCotton #CoordSet #EthnicWear #ShopSmall

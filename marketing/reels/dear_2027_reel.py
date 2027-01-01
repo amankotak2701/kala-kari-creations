@@ -288,7 +288,7 @@ def frame(t):
     if t >= 14.1:
         a = eio((t - 14.1) / 0.45)
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        d.text((W / 2, 1245), "HAPPY NEW YEAR", font=F("cinzel600.ttf", 64), fill=GOLD + (int(255 * a),), anchor="mm")
+        d.text((W / 2, 1245), "HERE'S TO 2027", font=F("cinzel600.ttf", 64), fill=GOLD + (int(255 * a),), anchor="mm")
         d.text((W / 2, 1325), "love, Kala Kari Creations", font=F("cg600i.ttf", 46), fill=(246, 232, 214, int(255 * a)), anchor="mm")
         img.alpha_composite(lay)
     return np.array(img.convert("RGB"))
