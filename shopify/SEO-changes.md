@@ -1339,3 +1339,15 @@ Owner decision: no size exchanges (shipping through private couriers makes it im
   - `templates/index.valtest.json` was a test page. The API blocks deleting it, so it now holds only the date-limited bar. It is harmless and can be deleted from Shopify admin → Themes → Edit code.
 - Not done: Hindi/Tamil translations of the new Valentine text (it will show in English on /hi and /ta).
 - 2027-01-02: Owner published "Kala Kari - Valentine's Gift Week" (now live). Checked live: 200, no Liquid errors, New Year Gift Fest still showing, Valentine bar hidden until 6 Feb.
+
+## 2027-01-02 — Hindi & Tamil for Hello Valentine + homepage translation fixes
+
+- Added Hindi and Tamil for all Valentine text (32 translations): the top bar (label, 2 messages, dates, "Pick your bow"), the slide gift card (label, title, text, button, slide label), and the welcome bar that comes back on 15 Feb. "Hello Valentine" = हैलो वैलेंटाइन / ஹலோ வேலன்டைன். Brand kept as "Kala Kari".
+- Fixed older auto-translation mistakes on the homepage (checked live on /hi and /ta):
+  - Tamil tunics slide: removed stray Chinese characters (刺绣). Now reads "பின்டக் எம்ப்ராய்டரி … ஷாம்ப்ரே மிடி டிரெஸ்களும்".
+  - Tamil bow charm slide: fixed the broken "ச charm-உடன்". Now "தனி மினி சார்ம்".
+  - Tamil "How it's made" step 4: removed a stray "l".
+  - Tamil Jaipur slide: fixed the misspelled Jaipur (ஜைப்வரின் → ஜெய்ப்பூர்).
+  - Hindi tunics slide: "चेंबरले मिडियां" → "शैम्ब्रे मिडी ड्रेसेस".
+  - Hindi Jaipur slide: "मुलायम कॉटन" (soft cotton) → "मल कॉटन" (mul cotton).
+- The small "Copy" button on the offer bars stays in English, as on all the other bars.
