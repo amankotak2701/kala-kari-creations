@@ -1324,5 +1324,5 @@ Owner decision: no size exchanges (shipping through private couriers makes it im
 - Hindi/Tamil translations updated for Return Policy, FAQ, Size Guide and Terms pages.
 - Hindi/Tamil translations updated for the 7 collections (chikankari, 2-piece-sets, dresses-retired, tunics-retired, cotton-kurtis, long-kurtis, short-kurtis) and 3 blog posts (wedding guest guide, kurti size guide, gifts under 2,000). All now show outdated = false in Translate & Adapt. Live Hindi/Tamil blog, FAQ and size-guide pages checked: no exchange wording.
 - Translation fixes made at the same time: Tamil long-kurtis text used "பட்டுக்குர்தி" (silk kurti) for "long kurti", now "நீளமான குர்தி"; Tamil kurti size guide said "thigh" for hip, now "ஹிப்".
-- Still for the owner: paste the refund policy from shopify/refund-policy-to-paste.md into Settings → Policies → Refund policy (the API can't edit it).
+- Refund policy pasted by owner 2027-01-02 (updated 08:45 UTC); checked via API, matches shopify/refund-policy-to-paste.md word for word. It has no Hindi/Tamil translation (same as shipping policy), so /hi and /ta show the English text.
 - Shopify refund policy (Settings > Policies) could not be edited via API: text for owner to paste in shopify/refund-policy-to-paste.md.
