@@ -1357,3 +1357,11 @@ Owner decision: no size exchanges (shipping through private couriers makes it im
 - Fixed: 31 short fields (titles, SEO titles and descriptions, summaries) and 37 long descriptions across products, collections and blog posts.
 - Fixed: theme text on product pages ("Fabric & craft" blurb) and the Bow Bag Charm "pair with" line.
 - Verified on live /ta pages (home, all products, Chikankari collection, 2 blog posts, a product page): no Chinese characters or bad words left.
+
+## 2027-01-02: Shorter blog SEO titles
+- Shortened Google titles (English, Hindi, Tamil) so they show in full in search results:
+  - real-vs-machine-chikankari: "Real vs Machine Chikankari: How to Spot It | Kala Kari"
+  - leheriya-and-bandhani-explained: "Leheriya vs Bandhani: Tie-Dye Explained | Kala Kari"
+  - mul-cotton-chanderi-silk-fabric-guide: "Mul Cotton vs Chanderi vs Silk: Fabric Guide | Kala Kari"
+  - how-to-style-a-co-ord-set: "How to Style a Co-Ord Set: 5 Easy Looks | Kala Kari"
+- Full SEO audit the same day (112 products, 29 collections, 8 pages, 22 posts, live technical checks): no other issues.
