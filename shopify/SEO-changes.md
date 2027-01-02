@@ -1338,3 +1338,4 @@ Owner decision: no size exchanges (shipping through private couriers makes it im
   - `templates/index.json`: gift2 settings. Image `hello-valentine-slide-square-kala-kari.jpg` is a cut-out Baby Pink Anarkali and Rani Pink Chikankari with the red-heart Bow Bag Charm on a pink heart background.
   - `templates/index.valtest.json` was a test page. The API blocks deleting it, so it now holds only the date-limited bar. It is harmless and can be deleted from Shopify admin → Themes → Edit code.
 - Not done: Hindi/Tamil translations of the new Valentine text (it will show in English on /hi and /ta).
+- 2027-01-02: Owner published "Kala Kari - Valentine's Gift Week" (now live). Checked live: 200, no Liquid errors, New Year Gift Fest still showing, Valentine bar hidden until 6 Feb.
