@@ -1312,3 +1312,14 @@ Sundays 10:00 IST (04:30Z), each with SEO title/description, cover image, tags a
   - Hindi blog name "कलाकारी जर्नल" → "Kala Kari जर्नल".
   - Hindi/Tamil SEO titles were outdated after the English title change; now "Kala Kari Creations जर्नल: शिल्प और स्टाइलिंग गाइड्स" / "Kala Kari Creations இதழ்: கைவினை & ஸ்டைலிங் வழிகாட்டிகள்".
   - Tamil description: ஜெய்புரி → ஜெய்ப்பூரி.
+
+## 2027-01-02: No more size exchanges
+Owner decision: no size exchanges (shipping through private couriers makes it impossible). All sales final except damaged/incorrect items (report within 48 hours).
+- Return Policy page: retitled "Return Policy" and rewritten; new meta title/description.
+- FAQ, Size Guide, Terms pages: exchange wording removed; FAQ now "Returns" + "How do I make sure I order the right size?".
+- Blog posts updated: what-to-wear-indian-wedding-guest, how-to-choose-your-kurti-size, ethnic-wear-gifts-for-her-under-2000.
+- Collections updated (FAQ "Can I exchange the size?" -> "Can I return an item?"): chikankari, 2-piece-sets, dresses-retired, tunics-retired, cotton-kurtis, long-kurtis, short-kurtis.
+- Size Exchange page unpublished; redirect /pages/size-exchange -> /pages/refund-policy. Footer Support menu: removed "Size Exchange Request", renamed to "Return Policy".
+- Theme copy "Kala Kari - No Exchanges" (139775967440): product pages now say "Check your size before ordering", trust badge "Damaged items replaced", section "Returns"; accessory, wrist-lanyard and bag-charm templates updated; Google product data now says returns not permitted (MerchantReturnNotPermitted). Owner to publish.
+- Hindi/Tamil translations updated for Return Policy, FAQ, Size Guide and Terms pages. Still outdated in Hindi/Tamil: the 7 collections and 3 blog posts above.
+- Shopify refund policy (Settings > Policies) could not be edited via API: text for owner to paste in shopify/refund-policy-to-paste.md.
