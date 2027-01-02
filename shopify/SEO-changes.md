@@ -1351,3 +1351,9 @@ Owner decision: no size exchanges (shipping through private couriers makes it im
   - Hindi tunics slide: "चेंबरले मिडियां" → "शैम्ब्रे मिडी ड्रेसेस".
   - Hindi Jaipur slide: "मुलायम कॉटन" (soft cotton) → "मल कॉटन" (mul cotton).
 - The small "Copy" button on the offer bars stays in English, as on all the other bars.
+
+## 2027-01-02: Tamil translation clean-up
+- Fixed Tamil auto-translation glitches: Chinese characters (刺绣), random foreign words, and "glove-less" (கையுறை இல்லாத) used instead of "sleeveless".
+- Fixed: 31 short fields (titles, SEO titles and descriptions, summaries) and 37 long descriptions across products, collections and blog posts.
+- Fixed: theme text on product pages ("Fabric & craft" blurb) and the Bow Bag Charm "pair with" line.
+- Verified on live /ta pages (home, all products, Chikankari collection, 2 blog posts, a product page): no Chinese characters or bad words left.
